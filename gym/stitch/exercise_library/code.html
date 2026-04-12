@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#39383e",
+                        "background": "#131318",
+                        "on-background": "#e4e1e9",
+                        "error": "#ffb4ab",
+                        "on-tertiary-fixed": "#001f25",
+                        "primary-fixed-dim": "#ddb7ff",
+                        "surface-container-high": "#2a292f",
+                        "outline-variant": "#4d4354",
+                        "outline": "#988d9f",
+                        "surface-tint": "#ddb7ff",
+                        "on-surface-variant": "#cfc2d6",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-container": "#002f36",
+                        "surface-variant": "#35343a",
+                        "on-tertiary-fixed-variant": "#004e5a",
+                        "secondary-fixed-dim": "#ffb0cd",
+                        "inverse-surface": "#e4e1e9",
+                        "on-primary": "#490080",
+                        "secondary-container": "#aa0266",
+                        "inverse-on-surface": "#303036",
+                        "primary": "#ddb7ff",
+                        "on-tertiary": "#00363e",
+                        "secondary": "#ffb0cd",
+                        "on-error": "#690005",
+                        "surface-dim": "#131318",
+                        "on-secondary-fixed-variant": "#8c0053",
+                        "surface-container-lowest": "#0e0e13",
+                        "tertiary": "#2fd9f4",
+                        "surface-container-highest": "#35343a",
+                        "on-secondary-container": "#ffbad3",
+                        "on-primary-container": "#400071",
+                        "on-secondary-fixed": "#3e0022",
+                        "inverse-primary": "#842bd2",
+                        "tertiary-container": "#009fb4",
+                        "surface": "#131318",
+                        "on-secondary": "#640039",
+                        "on-primary-fixed": "#2c0051",
+                        "on-primary-fixed-variant": "#6900b3",
+                        "surface-container": "#1f1f25",
+                        "on-surface": "#e4e1e9",
+                        "error-container": "#93000a",
+                        "tertiary-fixed-dim": "#2fd9f4",
+                        "surface-container-low": "#1b1b20",
+                        "primary-fixed": "#f0dbff",
+                        "secondary-fixed": "#ffd9e4",
+                        "tertiary-fixed": "#a2eeff",
+                        "primary-container": "#b76dff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        ::-webkit-scrollbar { display: none; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .kinetic-gradient {
+            background: linear-gradient(135deg, var(--tw-color-primary) 0%, var(--tw-color-primary-container) 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body min-h-screen pb-32">
+<!-- TopAppBar from JSON -->
+<header class="fixed top-0 w-full z-50 bg-[#131318]/80 backdrop-blur-md flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high ring-2 ring-primary/20">
+<img alt="Parth" data-alt="Professional studio headshot of a young man with athletic build, modern short haircut, warm neutral lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6i1NlLX9cpZXj1sLcr7IcNi9liXEyLqI5qNtzzyekyoCQCsCnTcC-8cT1J8_x4nAFOtUAWOBQVCsaziPf9_TvXbKT-UTk72bSOZjUAg4EmilTj_o9AADsT9xdnTU0VjXW1SggIYBlIxyAn5-Nnaa25CLJAOq08ZvGO_qjKR3LVvr693f4mJ-OLv4FuL1qdRjJwTqsJw8uURxLN_0JVwevV8xKOVLCxLvWwkeNdk6gSelewWxRkNc0gkx9uy4gVIacIDiHFYFCm0g"/>
+</div>
+<h1 class="font-['Space_Grotesk'] text-xl font-bold tracking-tight text-on-surface">Good morning, Parth</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-purple-400 hover:text-purple-300 transition-colors scale-95 active:duration-100">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<!-- Content Canvas -->
+<main class="pt-24 px-6 max-w-5xl mx-auto">
+<!-- Search Bar Section -->
+<div class="mb-8">
+<div class="glass-card rounded-full px-6 py-4 flex items-center gap-4 group transition-all duration-300 focus-within:ring-2 focus-within:ring-primary/40">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none outline-none w-full text-on-surface placeholder:text-outline font-body" placeholder="Search exercises, muscles, or equipment..." type="text"/>
+<span class="material-symbols-outlined text-outline">filter_list</span>
+</div>
+</div>
+<!-- Horizontal Category Scroll -->
+<section class="mb-10 overflow-x-auto -mx-6 px-6">
+<div class="flex gap-3 pb-2">
+<button class="px-6 py-2.5 rounded-full kinetic-gradient bg-primary text-on-primary-container font-medium whitespace-nowrap shadow-[0_0_20px_rgba(221,183,255,0.3)]">
+                    All Exercises
+                </button>
+<button class="px-6 py-2.5 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-colors whitespace-nowrap">
+                    Chest
+                </button>
+<button class="px-6 py-2.5 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-colors whitespace-nowrap">
+                    Back
+                </button>
+<button class="px-6 py-2.5 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-colors whitespace-nowrap">
+                    Legs
+                </button>
+<button class="px-6 py-2.5 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-colors whitespace-nowrap">
+                    Cardio
+                </button>
+<button class="px-6 py-2.5 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-colors whitespace-nowrap">
+                    Shoulders
+                </button>
+<button class="px-6 py-2.5 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-colors whitespace-nowrap">
+                    Core
+                </button>
+</div>
+</section>
+<!-- Library Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Featured Card (Asymmetric Layout) -->
+<div class="md:col-span-2 relative group overflow-hidden rounded-lg bg-surface-container-low flex flex-col md:flex-row h-auto md:h-80">
+<div class="w-full md:w-1/2 h-64 md:h-full relative overflow-hidden">
+<img alt="Featured Exercise" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Intense close-up of heavy dumbbells on a dark gym floor with dramatic blue and purple rim lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTwuIyop0_f9rWNJFoWIPcIbT4CHytxYQaahVUJPZz_jNu5T4CUCuGhpZZchb8ZE8yzAhC9_iFEV6-rDZOnnPmib0tpVrxrVz9_BiO4t2dOOSXqtuckntfqL65KTfxAWUyuOAFSkIYaQCzmuelYS8E1pGdRdDCGcP8mrnI1LRSk9UZU8LWMdPge3WLVdZh15HWEVZmRd1kUnNLFOOo5qvpt1UZYGvpw-4488_Xt-OeoEjZyEvPXxRdsyIRqAWRmAmG62QcBGz_VP4"/>
+<div class="absolute inset-0 bg-gradient-to-r from-surface-container-low via-transparent to-transparent hidden md:block"></div>
+</div>
+<div class="p-8 flex flex-col justify-center flex-1">
+<span class="text-tertiary font-label text-xs uppercase tracking-[0.2em] mb-3">Mastery Class</span>
+<h2 class="font-headline text-4xl font-bold mb-4 tracking-tight leading-none">THE PERFECT DEADLIFT</h2>
+<p class="text-on-surface-variant text-sm mb-6 max-w-sm">Master the foundational pull with 4K visual guides and biometric feedback loops.</p>
+<div class="flex gap-4">
+<button class="bg-primary text-on-primary px-6 py-3 rounded-full font-bold text-sm hover:shadow-[0_0_20px_rgba(221,183,255,0.4)] transition-all">START GUIDE</button>
+<button class="glass-card text-on-surface px-6 py-3 rounded-full font-bold text-sm hover:bg-white/10 transition-all">DETAILS</button>
+</div>
+</div>
+</div>
+<!-- Bento Card 1 -->
+<div class="glass-card rounded-lg p-6 group hover:border-primary/30 transition-all">
+<div class="flex justify-between items-start mb-12">
+<div class="p-3 bg-secondary/10 rounded-full text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">fitness_center</span>
+</div>
+<span class="text-outline text-xs font-label">34 Exercises</span>
+</div>
+<h3 class="font-headline text-2xl font-bold mb-2">CHEST &amp; TRICEPS</h3>
+<p class="text-on-surface-variant text-sm mb-4">Hypertrophy focused isolation and compound movements.</p>
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-background bg-surface-container"></div>
+<div class="w-8 h-8 rounded-full border-2 border-background bg-surface-container"></div>
+<div class="w-8 h-8 rounded-full border-2 border-background bg-surface-container flex items-center justify-center text-[10px] text-primary">+12</div>
+</div>
+</div>
+<!-- Bento Card 2 -->
+<div class="bg-surface-container rounded-lg p-6 relative overflow-hidden group">
+<div class="absolute -right-12 -top-12 w-48 h-48 bg-tertiary/5 rounded-full blur-3xl transition-all group-hover:bg-tertiary/20"></div>
+<div class="flex justify-between items-start mb-12">
+<div class="p-3 bg-tertiary/10 rounded-full text-tertiary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<span class="text-outline text-xs font-label">New Content</span>
+</div>
+<h3 class="font-headline text-2xl font-bold mb-2">HIIT EXPLOSION</h3>
+<p class="text-on-surface-variant text-sm mb-4">High intensity interval training for maximum metabolic burn.</p>
+<div class="flex items-center gap-2">
+<span class="px-2 py-1 bg-surface-container-highest rounded-md text-[10px] text-tertiary font-bold tracking-widest">ADVANCED</span>
+</div>
+</div>
+<!-- Standard List items replacement with compact visual cards -->
+<div class="md:col-span-2 grid grid-cols-2 md:grid-cols-3 gap-4">
+<div class="bg-surface-container-low rounded-lg p-4 hover:bg-surface-container transition-colors cursor-pointer">
+<div class="aspect-square rounded-md overflow-hidden mb-3">
+<img alt="Barbell Row" class="w-full h-full object-cover" data-alt="Close up of gym equipment with dramatic lighting and soft blue glow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqC1B3IBhoEpkrXMLxa8CfswXv_RaMmNqraMmEZzsvMqzsk5hglByHdiu0T-HhUJ6ACWrzmt_0tYiU_OTl3R-Loq_uTgPtjREoRcX8PwHzE9DewDj-yGqaf7kLdhHJ_aMK6ZnZErfPhM8iE7ZjqfZmTSXiNtdvTrnsODIjNpi2LUEsvAIAhjiOeY77cHZKnXQCaD68pmU1nqKPAiZ9htgn8tXoBNtOmQRIiWdxFsL0Kx5EZi5xdzbW7qEjtlqpzgIzZdLi_v2AWeE"/>
+</div>
+<h4 class="font-bold text-sm">Bent Over Row</h4>
+<span class="text-xs text-outline">Upper Back</span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-4 hover:bg-surface-container transition-colors cursor-pointer">
+<div class="aspect-square rounded-md overflow-hidden mb-3">
+<img alt="Kettlebell Swing" class="w-full h-full object-cover" data-alt="Detail of a kettlebell sitting on a dark rubber gym floor with cinematic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCagG5x_2FgnJjt2dXU1kp9GQdAV5flCLWlZCDhcWjaMbk11C_pErh4sNc84ngS3fxv64mvUr13KRetCJwmkJ_9hQWoINtaD2QTddAgfL8AY1rmVaXLbk_NYUGYONzNg3R4CmkVFZXnG9--lW9pADPyl-yIqbo920Ep-TJGe_1gWpQM5KaUTookNcxsj789QyCR_Ah8DaCaz7j_oQ2rh-9ofvkf_JugdganHUFsLmcxao3IvOcov6HgH_GtduSIf1h8LL92NBeeM5w"/>
+</div>
+<h4 class="font-bold text-sm">Kettlebell Swing</h4>
+<span class="text-xs text-outline">Full Body</span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-4 hover:bg-surface-container transition-colors cursor-pointer">
+<div class="aspect-square rounded-md overflow-hidden mb-3">
+<img alt="Leg Press" class="w-full h-full object-cover" data-alt="Abstract view of weight plates stacked in a dark gym environment with subtle purple neon highlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDD6L_NZFt2vaIdB4RXL1uR-s5WW4D_y_2ob_4v5Uo4-lNUEt_bfAQyQEfJ8PA0FWa_TFNWBeUC2gHiHL8v-eSBlF6bdWUyCfPtzXyqN6_vk_g6vre2q14FjyGzZYlymsqJgX72_Ao0a9-DRE4K2qiVjf-v0NNRRlG3s4InNdcweZUVJsUYlAJh-PEn_N3OJEH1xpT3GEj65icGcxreFlogzaRitrFl-mzpIPaW7U9bBmAKy-ag8LnxuGIvQgAW4F_Be_M2J3C9lQI"/>
+</div>
+<h4 class="font-bold text-sm">Leg Press</h4>
+<span class="text-xs text-outline">Quads</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar from JSON -->
+<nav class="fixed bottom-6 left-0 right-0 z-50 flex justify-around items-center px-4 py-2">
+<div class="bg-white/5 backdrop-blur-xl fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md rounded-full border border-white/10 shadow-[0_0_40px_-10px_rgba(168,85,247,0.4)] flex justify-around items-center px-6 py-3">
+<button class="flex items-center justify-center text-slate-400 p-3 hover:text-white transition-all scale-110 duration-300 ease-out">
+<span class="material-symbols-outlined">home</span>
+</button>
+<button class="flex items-center justify-center text-slate-400 p-3 hover:text-white transition-all scale-110 duration-300 ease-out">
+<span class="material-symbols-outlined">fitness_center</span>
+</button>
+<button class="flex items-center justify-center text-slate-400 p-3 hover:text-white transition-all scale-110 duration-300 ease-out">
+<span class="material-symbols-outlined">restaurant</span>
+</button>
+<button class="flex items-center justify-center text-slate-400 p-3 hover:text-white transition-all scale-110 duration-300 ease-out">
+<span class="material-symbols-outlined">insights</span>
+</button>
+<button class="flex items-center justify-center bg-purple-500/20 text-purple-400 rounded-full p-3 shadow-[0_0_15px_rgba(168,85,247,0.5)] scale-110 duration-300 ease-out">
+<span class="material-symbols-outlined">local_library</span>
+</button>
+</div>
+</nav>
+</body></html>

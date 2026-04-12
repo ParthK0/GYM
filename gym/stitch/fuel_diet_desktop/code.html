@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#00363e",
+                        "on-secondary": "#640039",
+                        "on-primary-fixed": "#2c0051",
+                        "surface-bright": "#39383e",
+                        "surface": "#131318",
+                        "primary": "#ddb7ff",
+                        "on-primary": "#490080",
+                        "surface-dim": "#131318",
+                        "surface-container-low": "#1b1b20",
+                        "surface-container": "#1f1f25",
+                        "secondary": "#ffb0cd",
+                        "on-primary-container": "#400071",
+                        "on-secondary-fixed": "#3e0022",
+                        "inverse-primary": "#842bd2",
+                        "on-surface-variant": "#cfc2d6",
+                        "on-secondary-container": "#ffbad3",
+                        "on-primary-fixed-variant": "#6900b3",
+                        "on-background": "#e4e1e9",
+                        "tertiary-fixed-dim": "#2fd9f4",
+                        "secondary-fixed-dim": "#ffb0cd",
+                        "tertiary-container": "#009fb4",
+                        "on-tertiary-container": "#002f36",
+                        "primary-container": "#b76dff",
+                        "on-error": "#690005",
+                        "primary-fixed": "#f0dbff",
+                        "surface-container-highest": "#35343a",
+                        "on-error-container": "#ffdad6",
+                        "outline-variant": "#4d4354",
+                        "inverse-surface": "#e4e1e9",
+                        "secondary-container": "#aa0266",
+                        "background": "#131318",
+                        "primary-fixed-dim": "#ddb7ff",
+                        "on-surface": "#e4e1e9",
+                        "tertiary-fixed": "#a2eeff",
+                        "on-tertiary-fixed": "#001f25",
+                        "outline": "#988d9f",
+                        "error-container": "#93000a",
+                        "surface-container-lowest": "#0e0e13",
+                        "error": "#ffb4ab",
+                        "inverse-on-surface": "#303036",
+                        "secondary-fixed": "#ffd9e4",
+                        "tertiary": "#2fd9f4",
+                        "on-tertiary-fixed-variant": "#004e5a",
+                        "surface-tint": "#ddb7ff",
+                        "surface-variant": "#35343a",
+                        "surface-container-high": "#2a292f",
+                        "on-secondary-fixed-variant": "#8c0053"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .neon-glow-purple {
+            filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.4));
+        }
+        .neon-glow-cyan {
+            filter: drop-shadow(0 0 8px rgba(47, 217, 244, 0.4));
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary/30 min-h-screen">
+<!-- Top Navigation Bar (Predicted Shared Component) -->
+<header class="fixed top-0 w-full z-50 bg-[#131318]/80 backdrop-blur-md flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/20">
+<img class="w-full h-full object-cover" data-alt="Portrait of a fit young man with a focused expression in a modern urban setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCX4g0aqixHzVSotYsFjItx24guzvm20DQqD2IW6bmZigaQq4E4cK9Xm5EKs6BcYwPTyMnrNlBlWqpIu-p6nsbFRnX4dD-V_n8rK87qHokRi-qPd5ikPYUe7NLZtDfY90XI2BUXHPoSjg9RTudjjvZfanumDb-fR2M5cknYRVjd1QWgypuC__krutkIlbbeITaiPktPyFD6xDrb-eTv14s06sdsHFqaVuF1wjte1ZaPVTw2AGdZKSbwiGKN2ZNw92CO0VdiST6J9AY"/>
+</div>
+<h1 class="font-['Space_Grotesk'] text-xl font-bold tracking-tight">Good morning, Parth</h1>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-slate-400 hover:text-purple-300 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<div class="flex pt-20 pb-12 min-h-screen">
+<!-- Sidebar Navigation (Desktop Only) -->
+<aside class="hidden md:flex flex-col w-64 fixed left-0 top-20 bottom-0 px-6 py-8 space-y-8 bg-surface-container-lowest/50">
+<nav class="space-y-4">
+<a class="flex items-center gap-4 p-3 text-slate-400 hover:text-white transition-all duration-300" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-['Inter'] text-sm uppercase tracking-widest">Home</span>
+</a>
+<a class="flex items-center gap-4 p-3 text-slate-400 hover:text-white transition-all duration-300" href="#">
+<span class="material-symbols-outlined">fitness_center</span>
+<span class="font-['Inter'] text-sm uppercase tracking-widest">Training</span>
+</a>
+<!-- Active Item -->
+<a class="flex items-center gap-4 bg-purple-500/20 text-purple-400 rounded-full p-3 shadow-[0_0_15px_rgba(168,85,247,0.5)]" href="#">
+<span class="material-symbols-outlined">restaurant</span>
+<span class="font-['Inter'] text-sm uppercase tracking-widest">Fuel &amp; Diet</span>
+</a>
+<a class="flex items-center gap-4 p-3 text-slate-400 hover:text-white transition-all duration-300" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span class="font-['Inter'] text-sm uppercase tracking-widest">Insights</span>
+</a>
+<a class="flex items-center gap-4 p-3 text-slate-400 hover:text-white transition-all duration-300" href="#">
+<span class="material-symbols-outlined">local_library</span>
+<span class="font-['Inter'] text-sm uppercase tracking-widest">Library</span>
+</a>
+</nav>
+<div class="mt-auto">
+<div class="glass-panel p-4 rounded-xl">
+<p class="text-xs text-on-surface-variant mb-2">Water Goal</p>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[65%] neon-glow-cyan"></div>
+</div>
+<p class="text-right text-xs mt-2 text-tertiary font-bold">2.4L / 3.5L</p>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 px-6 md:px-12 max-w-6xl mx-auto w-full">
+<!-- Macro Rings Section -->
+<section class="mb-12">
+<h2 class="font-headline text-3xl font-bold mb-8 tracking-tight">Macro Overview</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Protein Ring -->
+<div class="glass-panel p-8 rounded-lg flex flex-col items-center justify-center relative overflow-hidden group hover:bg-white/5 transition-colors">
+<div class="absolute -top-12 -right-12 w-32 h-32 bg-primary/10 blur-3xl rounded-full"></div>
+<div class="relative w-32 h-32 mb-4">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 100 100">
+<circle class="text-surface-container-highest" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary neon-glow-purple" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="60" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-2xl font-headline font-bold">142g</span>
+<span class="text-[10px] text-on-surface-variant uppercase tracking-widest">Target 180g</span>
+</div>
+</div>
+<span class="font-headline text-xl font-bold tracking-tight">Protein</span>
+</div>
+<!-- Carbs Ring -->
+<div class="glass-panel p-8 rounded-lg flex flex-col items-center justify-center relative overflow-hidden group hover:bg-white/5 transition-colors">
+<div class="absolute -top-12 -right-12 w-32 h-32 bg-tertiary/10 blur-3xl rounded-full"></div>
+<div class="relative w-32 h-32 mb-4">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 100 100">
+<circle class="text-surface-container-highest" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-tertiary neon-glow-cyan" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="100" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-2xl font-headline font-bold">190g</span>
+<span class="text-[10px] text-on-surface-variant uppercase tracking-widest">Target 220g</span>
+</div>
+</div>
+<span class="font-headline text-xl font-bold tracking-tight">Carbs</span>
+</div>
+<!-- Fats Ring -->
+<div class="glass-panel p-8 rounded-lg flex flex-col items-center justify-center relative overflow-hidden group hover:bg-white/5 transition-colors">
+<div class="absolute -top-12 -right-12 w-32 h-32 bg-secondary/10 blur-3xl rounded-full"></div>
+<div class="relative w-32 h-32 mb-4">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 100 100">
+<circle class="text-surface-container-highest" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-secondary" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="180" stroke-linecap="round" stroke-width="8" style="filter: drop-shadow(0 0 8px rgba(255, 176, 205, 0.4));"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-2xl font-headline font-bold">34g</span>
+<span class="text-[10px] text-on-surface-variant uppercase tracking-widest">Target 65g</span>
+</div>
+</div>
+<span class="font-headline text-xl font-bold tracking-tight">Fats</span>
+</div>
+</div>
+</section>
+<!-- Meal Timeline Section -->
+<section class="relative">
+<h2 class="font-headline text-3xl font-bold mb-8 tracking-tight">Meal Timeline</h2>
+<!-- Vertical Line -->
+<div class="absolute left-8 top-20 bottom-0 w-px bg-gradient-to-b from-primary/50 via-tertiary/50 to-transparent"></div>
+<div class="space-y-8 relative">
+<!-- Completed Meal 1 -->
+<div class="flex items-start gap-8 opacity-40 line-through grayscale-[0.5]">
+<div class="w-16 flex flex-col items-center">
+<span class="text-xs font-bold text-on-surface-variant">07:30</span>
+<div class="w-4 h-4 rounded-full bg-primary mt-2 shadow-[0_0_10px_rgba(168,85,247,0.8)]"></div>
+</div>
+<div class="flex-1 glass-panel p-6 rounded-lg flex justify-between items-center bg-surface-container-low">
+<div>
+<h3 class="font-headline text-xl font-bold">Breakfast</h3>
+<p class="text-sm text-on-surface-variant">Oatmeal with whey &amp; berries • 540 kcal</p>
+</div>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<!-- Completed Meal 2 -->
+<div class="flex items-start gap-8 opacity-40 line-through grayscale-[0.5]">
+<div class="w-16 flex flex-col items-center">
+<span class="text-xs font-bold text-on-surface-variant">10:30</span>
+<div class="w-4 h-4 rounded-full bg-primary mt-2 shadow-[0_0_10px_rgba(168,85,247,0.8)]"></div>
+</div>
+<div class="flex-1 glass-panel p-6 rounded-lg flex justify-between items-center bg-surface-container-low">
+<div>
+<h3 class="font-headline text-xl font-bold">Mid-Morning Fuel</h3>
+<p class="text-sm text-on-surface-variant">Greek yogurt &amp; almonds • 210 kcal</p>
+</div>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<!-- Current/Active Action -->
+<div class="flex items-start gap-8">
+<div class="w-16 flex flex-col items-center">
+<span class="text-xs font-bold text-tertiary">13:00</span>
+<div class="w-6 h-6 rounded-full bg-surface border-4 border-tertiary mt-1 relative">
+<div class="absolute inset-0 bg-tertiary/40 rounded-full animate-ping"></div>
+</div>
+</div>
+<div class="flex-1 glass-panel p-8 rounded-lg bg-surface-container relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-full">
+<img class="w-full h-full object-cover opacity-30 mask-gradient-to-l" data-alt="Vibrant healthy salad bowl with grilled chicken and fresh avocado on a dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsKQzbRUzEq5iR9I59INZq0NpygV67d2LqjpBVmrWQXQr71xgTizeqIgNVd17EqEegBZ2nLw-Fb0yt9oE7V3xCIyBNpig_RS-rUi6CZGurbbt6ORvpiMWl2BUJe9V-l-SOUcaO91rBP8qc4KTKAIKgvt7g_EunTEFs7Hngzc3KcT7ioiWSMBKXcO0v5lSDM_12V1zO2Nk5OYLrZwzefXOcxG17cRnjjQ309C1WlFgksBdjOTe0OD0QWnYKw5WatmSBZRh9Xwn53fE"/>
+</div>
+<div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div>
+<span class="text-[10px] text-tertiary uppercase font-black tracking-widest bg-tertiary/10 px-2 py-1 rounded">Next Meal</span>
+<h3 class="font-headline text-2xl font-bold mt-2">Lunch: Power Bowl</h3>
+<p class="text-on-surface-variant max-w-md mt-1">Quinoa, grilled chicken breast, and roasted kale with lemon tahini dressing.</p>
+<div class="flex gap-4 mt-4 text-xs font-mono">
+<span class="text-primary">P: 42g</span>
+<span class="text-tertiary">C: 38g</span>
+<span class="text-secondary">F: 12g</span>
+</div>
+</div>
+<button class="bg-gradient-to-r from-tertiary-container to-tertiary text-on-tertiary font-bold px-8 py-3 rounded-full hover:scale-105 active:scale-95 transition-all shadow-[0_0_20px_rgba(47,217,244,0.3)]">
+                                    Log Meal
+                                </button>
+</div>
+</div>
+</div>
+<!-- Pre-workout High Focus Card -->
+<div class="flex items-start gap-8">
+<div class="w-16 flex flex-col items-center">
+<span class="text-xs font-bold text-on-surface-variant">16:30</span>
+<div class="w-4 h-4 rounded-full border-2 border-outline mt-2"></div>
+</div>
+<div class="flex-1 glass-panel p-8 rounded-lg border-primary/20 bg-gradient-to-br from-surface-container to-surface-container-low group hover:border-primary/40 transition-colors">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">bolt</span>
+<h3 class="font-headline text-2xl font-bold italic tracking-tighter uppercase">Pre-workout</h3>
+</div>
+<p class="text-on-surface-variant mt-1">Banana &amp; Rice cakes with nut butter • 320 kcal</p>
+</div>
+<button class="border border-outline-variant hover:bg-white/5 text-on-surface font-bold px-8 py-3 rounded-full hover:scale-105 active:scale-95 transition-all">
+                                    Log Meal
+                                </button>
+</div>
+</div>
+</div>
+<!-- Future Meal -->
+<div class="flex items-start gap-8 opacity-60">
+<div class="w-16 flex flex-col items-center">
+<span class="text-xs font-bold text-on-surface-variant">19:30</span>
+<div class="w-4 h-4 rounded-full border-2 border-outline mt-2"></div>
+</div>
+<div class="flex-1 glass-panel p-6 rounded-lg bg-surface-container-lowest">
+<div>
+<h3 class="font-headline text-xl font-bold text-slate-400">Dinner</h3>
+<p class="text-sm text-slate-500">Grilled Salmon &amp; Asparagus • 480 kcal</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Right Side Stats Panel (Desktop Only) -->
+<aside class="hidden xl:block w-80 fixed right-0 top-20 bottom-0 px-8 py-8 space-y-8">
+<div class="glass-panel p-6 rounded-lg">
+<h4 class="font-headline font-bold text-lg mb-4">Daily Calorie Delta</h4>
+<div class="flex items-end gap-2 mb-2">
+<span class="text-4xl font-headline font-black text-primary tracking-tighter">2,450</span>
+<span class="text-on-surface-variant text-sm mb-1">/ 3,200 kcal</span>
+</div>
+<div class="w-full bg-surface-container-highest h-3 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[76%] neon-glow-purple"></div>
+</div>
+<p class="text-xs text-on-surface-variant mt-4 leading-relaxed">
+                    You have <span class="text-white font-bold">750 kcal</span> remaining for dinner and snacks to hit your bulking target.
+                </p>
+</div>
+<div class="glass-panel p-6 rounded-lg overflow-hidden relative">
+<div class="absolute -bottom-4 -right-4 opacity-10">
+<span class="material-symbols-outlined text-[100px]" style="font-variation-settings: 'FILL' 1;">restaurant_menu</span>
+</div>
+<h4 class="font-headline font-bold text-lg mb-4">Today's Macros</h4>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-xs mb-1">
+<span class="text-primary font-bold">Protein</span>
+<span class="text-on-surface-variant">78%</span>
+</div>
+<div class="h-1 w-full bg-surface-container-highest rounded-full">
+<div class="h-full bg-primary w-[78%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs mb-1">
+<span class="text-tertiary font-bold">Carbs</span>
+<span class="text-on-surface-variant">86%</span>
+</div>
+<div class="h-1 w-full bg-surface-container-highest rounded-full">
+<div class="h-full bg-tertiary w-[86%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs mb-1">
+<span class="text-secondary font-bold">Fats</span>
+<span class="text-on-surface-variant">52%</span>
+</div>
+<div class="h-1 w-full bg-surface-container-highest rounded-full">
+<div class="h-full bg-secondary w-[52%]"></div>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+<!-- Mobile Navigation Bar (Predicted Shared Component) -->
+<nav class="md:hidden fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md rounded-full bg-white/5 backdrop-blur-xl border border-white/10 z-50 flex justify-around items-center px-4 py-2 shadow-[0_0_40px_-10px_rgba(168,85,247,0.4)]">
+<button class="flex items-center justify-center text-slate-400 p-3 hover:text-white transition-all">
+<span class="material-symbols-outlined">home</span>
+</button>
+<button class="flex items-center justify-center text-slate-400 p-3 hover:text-white transition-all">
+<span class="material-symbols-outlined">fitness_center</span>
+</button>
+<button class="flex items-center justify-center bg-purple-500/20 text-purple-400 rounded-full p-3 shadow-[0_0_15px_rgba(168,85,247,0.5)]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+</button>
+<button class="flex items-center justify-center text-slate-400 p-3 hover:text-white transition-all">
+<span class="material-symbols-outlined">insights</span>
+</button>
+<button class="flex items-center justify-center text-slate-400 p-3 hover:text-white transition-all">
+<span class="material-symbols-outlined">local_library</span>
+</button>
+</nav>
+</body></html>

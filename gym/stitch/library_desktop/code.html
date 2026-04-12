@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pulse Exercise Library</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#00363e",
+                        "on-secondary": "#640039",
+                        "on-primary-fixed": "#2c0051",
+                        "surface-bright": "#39383e",
+                        "surface": "#131318",
+                        "primary": "#ddb7ff",
+                        "on-primary": "#490080",
+                        "surface-dim": "#131318",
+                        "surface-container-low": "#1b1b20",
+                        "surface-container": "#1f1f25",
+                        "secondary": "#ffb0cd",
+                        "on-primary-container": "#400071",
+                        "on-secondary-fixed": "#3e0022",
+                        "inverse-primary": "#842bd2",
+                        "on-surface-variant": "#cfc2d6",
+                        "on-secondary-container": "#ffbad3",
+                        "on-primary-fixed-variant": "#6900b3",
+                        "on-background": "#e4e1e9",
+                        "tertiary-fixed-dim": "#2fd9f4",
+                        "secondary-fixed-dim": "#ffb0cd",
+                        "tertiary-container": "#009fb4",
+                        "on-tertiary-container": "#002f36",
+                        "primary-container": "#b76dff",
+                        "on-error": "#690005",
+                        "primary-fixed": "#f0dbff",
+                        "surface-container-highest": "#35343a",
+                        "on-error-container": "#ffdad6",
+                        "outline-variant": "#4d4354",
+                        "inverse-surface": "#e4e1e9",
+                        "secondary-container": "#aa0266",
+                        "background": "#131318",
+                        "primary-fixed-dim": "#ddb7ff",
+                        "on-surface": "#e4e1e9",
+                        "tertiary-fixed": "#a2eeff",
+                        "on-tertiary-fixed": "#001f25",
+                        "outline": "#988d9f",
+                        "error-container": "#93000a",
+                        "surface-container-lowest": "#0e0e13",
+                        "error": "#ffb4ab",
+                        "inverse-on-surface": "#303036",
+                        "secondary-fixed": "#ffd9e4",
+                        "tertiary": "#2fd9f4",
+                        "on-tertiary-fixed-variant": "#004e5a",
+                        "surface-tint": "#ddb7ff",
+                        "surface-variant": "#35343a",
+                        "surface-container-high": "#2a292f",
+                        "on-secondary-fixed-variant": "#8c0053"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .kinetic-glow:hover {
+            box-shadow: 0 0 40px -10px rgba(168, 85, 247, 0.4);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #131318;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #35343a;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-screen w-20 md:w-64 bg-surface-container-low flex flex-col items-center md:items-start py-8 px-4 z-50 border-r border-outline-variant/10">
+<div class="mb-12 px-4">
+<span class="font-headline font-black tracking-widest text-2xl text-purple-500">PULSE</span>
+</div>
+<nav class="flex-1 w-full space-y-4">
+<!-- Home -->
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-slate-400 hover:text-white transition-all group" href="#">
+<span class="material-symbols-outlined text-2xl">home</span>
+<span class="hidden md:block font-medium tracking-wide">Home</span>
+</a>
+<!-- Workouts -->
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-slate-400 hover:text-white transition-all group" href="#">
+<span class="material-symbols-outlined text-2xl">fitness_center</span>
+<span class="hidden md:block font-medium tracking-wide">Workouts</span>
+</a>
+<!-- Library (Active) -->
+<a class="flex items-center gap-4 px-4 py-4 rounded-xl bg-purple-500/10 text-purple-400 shadow-[0_0_20px_rgba(168,85,247,0.2)] transition-all" href="#">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">local_library</span>
+<span class="hidden md:block font-bold tracking-wide">Library</span>
+</a>
+<!-- Nutrition -->
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-slate-400 hover:text-white transition-all group" href="#">
+<span class="material-symbols-outlined text-2xl">restaurant</span>
+<span class="hidden md:block font-medium tracking-wide">Nutrition</span>
+</a>
+<!-- Insights -->
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-slate-400 hover:text-white transition-all group" href="#">
+<span class="material-symbols-outlined text-2xl">insights</span>
+<span class="hidden md:block font-medium tracking-wide">Insights</span>
+</a>
+</nav>
+<div class="mt-auto w-full px-2">
+<div class="flex items-center gap-3 p-2 bg-surface-container rounded-2xl">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-primary/20">
+<img alt="User" class="w-full h-full object-cover" data-alt="Close-up portrait of a fit young man with a focused expression in a professional studio setting with soft side lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4e14xkDKpKFY50a-nZ6BsCICIfdwRkFv8lSbktASONfwKdx8txu84g0WoSONCR7HLUt6Toa-GL3_7BkuwICyaUV_kchDQlwYkFXvVmgmlpMTnin7jxwbq0VfI9t-ls_SrsrLMkDrSTxe73-XqWA60-YTOtJBsVhEdSW4hPSctwB9rx29Apln7vZwK87lIWJe4wqZGwVEWIPM_WPMpQtn1RJviOYBI-xAlEnTi3N2HAnB4UkIjOqB6Fa_AaYifwOhtYCBcXnwM-rQ"/>
+</div>
+<div class="hidden md:block overflow-hidden">
+<p class="text-xs font-bold truncate">Parth</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Pro Member</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-20 md:ml-64 min-h-screen">
+<!-- Header Section -->
+<header class="sticky top-0 z-40 bg-[#131318]/80 backdrop-blur-md px-8 py-6">
+<div class="max-w-7xl mx-auto flex flex-col gap-6">
+<div class="flex justify-between items-center">
+<div>
+<h1 class="font-headline text-4xl font-bold tracking-tight">Exercise Library</h1>
+<p class="text-on-surface-variant text-sm mt-1">Master your form with 500+ expert-led movements</p>
+</div>
+<button class="material-symbols-outlined text-slate-400 hover:text-purple-400 transition-colors p-2">notifications</button>
+</div>
+<!-- Search and Filters -->
+<div class="flex flex-col lg:flex-row gap-4 items-center">
+<div class="relative w-full lg:flex-1 group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-purple-400 transition-colors">search</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-full py-4 pl-12 pr-6 text-sm focus:ring-2 focus:ring-purple-500/50 transition-all outline-none" placeholder="Search exercises, techniques, or masterclasses..." type="text"/>
+</div>
+<div class="flex gap-2 overflow-x-auto pb-2 lg:pb-0 w-full lg:w-auto no-scrollbar">
+<button class="px-6 py-2 rounded-full bg-purple-500 text-on-primary-container text-xs font-bold uppercase tracking-widest whitespace-nowrap">All</button>
+<button class="px-6 py-2 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-highest transition-colors text-xs font-bold uppercase tracking-widest whitespace-nowrap">Strength</button>
+<button class="px-6 py-2 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-highest transition-colors text-xs font-bold uppercase tracking-widest whitespace-nowrap">Mobility</button>
+<button class="px-6 py-2 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-highest transition-colors text-xs font-bold uppercase tracking-widest whitespace-nowrap">HIIT</button>
+<button class="px-6 py-2 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-highest transition-colors text-xs font-bold uppercase tracking-widest whitespace-nowrap">Recovery</button>
+<button class="px-3 py-2 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-sm">tune</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<!-- Library Grid -->
+<section class="px-8 py-8 max-w-7xl mx-auto">
+<!-- Featured Mastery Class -->
+<div class="relative mb-12 group">
+<div class="absolute -inset-1 bg-gradient-to-r from-purple-600 to-cyan-500 rounded-lg blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
+<div class="relative grid md:grid-cols-2 bg-surface-container-low rounded-lg overflow-hidden border border-outline-variant/10">
+<div class="p-8 md:p-12 flex flex-col justify-center">
+<span class="text-purple-400 font-headline font-bold uppercase tracking-[0.3em] text-xs mb-4">Mastery Series</span>
+<h2 class="font-headline text-5xl font-black mb-6 leading-tight">The Perfect Deadlift</h2>
+<p class="text-on-surface-variant text-lg mb-8 leading-relaxed max-w-md">Learn the biomechanics, setup, and execution of the ultimate pull. Led by Olympic head coach Marcus Vane.</p>
+<div class="flex items-center gap-6">
+<button class="bg-primary text-on-primary px-8 py-4 rounded-full font-bold uppercase tracking-widest text-sm hover:scale-105 active:scale-95 transition-all shadow-[0_0_20px_rgba(221,183,255,0.4)]">Start Class</button>
+<div class="flex items-center gap-2 text-sm font-medium text-on-surface-variant">
+<span class="material-symbols-outlined text-purple-400">schedule</span>
+                                45 Minutes
+                            </div>
+</div>
+</div>
+<div class="relative min-h-[300px]">
+<img alt="Deadlift" class="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-700" data-alt="Cinematic shot of a professional athlete performing a deadlift in a moody industrial gym with dramatic overhead spotlights and dust particles in the air" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvl5c3vsTnmOTKmyQa02fKEoXRVUantgL5E8dvIt6mha0fT_kE_IgJmC7iIM_rAfKqv5tq4iUOakX31bnlkCTPAx-GKMern4FuqNCcnCNZtJTe8XrAibgetqdV6FKZDbPtZuwtDl26M2Z3zeI8LL7BYI3NH6igMUsomO-omGIbXYMiADG_owt2NQQmc8KCQ3xaLFF6E8aBEssYv_sx3geHIIKKSmnQMtgwcHnrM31boOAvPtuSumzolABRL95OtELPwzfLx8yTha4"/>
+<div class="absolute inset-0 bg-gradient-to-r from-surface-container-low via-transparent to-transparent"></div>
+</div>
+</div>
+</div>
+<!-- Bento Grid of Exercises -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Card 1: HIIT -->
+<div class="group bg-surface-container-low rounded-lg overflow-hidden transition-all duration-500 kinetic-glow border border-outline-variant/5">
+<div class="aspect-[4/3] overflow-hidden relative">
+<img alt="HIIT" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Energetic shot of a woman doing box jumps in a high-intensity gym, vibrant cyan lighting and motion blur effect" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOASbec1Hj9_5Vhzrl0_8ZI9Yn6R8YGAglCTzBwBczHowuJi76zMUN5woFO64e96oITRIDNlmLMHt8alMtHQO8jhHecw9ypCQZ6HTD-il2AYrbKvT02GJ3eVdp1ZKbfpH_CakFPwgLYT4Dnjc1Vq2QT9SUazaFyp7LFi0Qxj456_8u35zgpiVUYSWc7ZHONEhAs_o_PBGxGvcfxW3S9VPlBTvR2nqfwPGRzGxj8_m0m3EwIhN9IU3Bn0rOXnJQ3JDgJ6OM2ofzPuU"/>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="px-3 py-1 rounded-full bg-black/50 backdrop-blur-md text-[10px] font-bold uppercase tracking-widest text-tertiary">HIIT</span>
+</div>
+</div>
+<div class="p-6">
+<h3 class="font-headline text-xl font-bold mb-2">HIIT Explosion</h3>
+<p class="text-on-surface-variant text-sm line-clamp-2">High-velocity interval training designed to maximize metabolic rate and explosive power.</p>
+<div class="mt-6 flex justify-between items-center">
+<span class="text-xs font-headline font-bold text-slate-500">24 MOVEMENTS</span>
+<span class="material-symbols-outlined text-purple-400 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Card 2: Chest & Tri -->
+<div class="group bg-surface-container-low rounded-lg overflow-hidden transition-all duration-500 kinetic-glow border border-outline-variant/5">
+<div class="aspect-[4/3] overflow-hidden relative">
+<img alt="Chest" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Close-up of a weightlifter performing bench press with heavy plates, dramatic contrast and deep shadows, focus on muscle definition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArF5VOySTaQDXkM_A5DVEdw5UmLsag7ebrjgcz54-yAuGg0vOHITvetLlSbPCPv2v0hYtNN1BezNSGk-r9ahW0407sc3iHSBBffDv6aBje9gC2eJ5u30WcGoltVzjXOKMs_tfiEvZbW1lRuVltf7Q9OjdG3g1SLg4Xx4zxPtaAw1DhSZR07n6DtWQMg6-klrY2z9V2CYGg6-QSPKma2eDaG1jbZvx_ArNRl2tmCJpusoUuxQZwr4_HoFoH3SYcjq6illWGUKpa6QI"/>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="px-3 py-1 rounded-full bg-black/50 backdrop-blur-md text-[10px] font-bold uppercase tracking-widest text-secondary">Strength</span>
+</div>
+</div>
+<div class="p-6">
+<h3 class="font-headline text-xl font-bold mb-2">Chest &amp; Triceps</h3>
+<p class="text-on-surface-variant text-sm line-clamp-2">Hypertrophy-focused protocol targeting the upper body push chain with advanced mechanical drop sets.</p>
+<div class="mt-6 flex justify-between items-center">
+<span class="text-xs font-headline font-bold text-slate-500">18 MOVEMENTS</span>
+<span class="material-symbols-outlined text-purple-400 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Card 3: Mobility -->
+<div class="group bg-surface-container-low rounded-lg overflow-hidden transition-all duration-500 kinetic-glow border border-outline-variant/5">
+<div class="aspect-[4/3] overflow-hidden relative">
+<img alt="Mobility" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Peaceful yoga studio with sunlight streaming through large windows, a person in a deep lizard lunge pose, calm and minimalist aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYxsBGKEeflNafJLQ_QVO6uO8j8t80i_M9qKF408OeYfhsJxzFrP8hNMXUUU7tF9EiW_qX4w557jt2t9-OUesMIlHZ3oKh2Zfeqb2hxmCkbDIP8E6RFaebnXfpcIDpQ4NUCYRDNbzp8gFwujRJz6tauB3Xpn76-fiGpQWiZhoc6QcEg3jOFYYdaFiC_IuxUs4_0gjYZBEWCsgbFw3nRZ-7yUCoPco6UecPL5e_lcqhl_oydrxzK_BhKJ-FWByP44YPzLoRz3qppfI"/>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="px-3 py-1 rounded-full bg-black/50 backdrop-blur-md text-[10px] font-bold uppercase tracking-widest text-purple-400">Mobility</span>
+</div>
+</div>
+<div class="p-6">
+<h3 class="font-headline text-xl font-bold mb-2">Primal Flow</h3>
+<p class="text-on-surface-variant text-sm line-clamp-2">A fluid series of ground-based movements to unlock hip mobility and thoracic rotation.</p>
+<div class="mt-6 flex justify-between items-center">
+<span class="text-xs font-headline font-bold text-slate-500">12 MOVEMENTS</span>
+<span class="material-symbols-outlined text-purple-400 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Card 4: Pull Day -->
+<div class="group bg-surface-container-low rounded-lg overflow-hidden transition-all duration-500 kinetic-glow border border-outline-variant/5">
+<div class="aspect-[4/3] overflow-hidden relative">
+<img alt="Back" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Low angle shot of a man doing pull-ups on a metal bar outdoors, urban sunset lighting, strong silhouette and definition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAo6gcDK1uCjIEnG7IBdtHaOc99b0KHS3EY-JKnJWWQzaJecCdOHo-uoP3p3Y75Z8b49wxO6aLuxCHlZR0LVOBms5qWhbCwnzgKMIizOVLLQdRRSkWXUa62TPYGScYe9iwBGXtyoMuAx9HkqvAtZqnZsyMuSBbQy-fZI1KYlaGxv9cBdTO-uArFpxCDZjcD4se-84g7JDKfJBqGK3AogJxOSc6LXsXEszuXyUX9NLNulyrN0-5iG2A_VlTrdIqEaRNjNEfoFeVHXvw"/>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="px-3 py-1 rounded-full bg-black/50 backdrop-blur-md text-[10px] font-bold uppercase tracking-widest text-secondary">Strength</span>
+</div>
+</div>
+<div class="p-6">
+<h3 class="font-headline text-xl font-bold mb-2">The V-Taper Pull</h3>
+<p class="text-on-surface-variant text-sm line-clamp-2">Maximize lat width and mid-back thickness with this volume-heavy pulling sequence.</p>
+<div class="mt-6 flex justify-between items-center">
+<span class="text-xs font-headline font-bold text-slate-500">15 MOVEMENTS</span>
+<span class="material-symbols-outlined text-purple-400 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Card 5: Core Master -->
+<div class="group bg-surface-container-low rounded-lg overflow-hidden transition-all duration-500 kinetic-glow border border-outline-variant/5">
+<div class="aspect-[4/3] overflow-hidden relative">
+<img alt="Core" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Top-down view of an athlete performing a hollow body hold on a black rubber mat, professional athlete lighting with sharp highlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgQtONqfZBTowF1nkPsoT6iuo2WjLdQL52OLsORFgtVNnTzWtbw8N0Cbk6nxe8GoX-ZpAIHgTA4J-AC-LW3hn5Ld0LsadqNdm-IVeWASY9oSgjaaPZ8hxVgMvmP_XjK69CWMTC8dzJB0OEQTxwiPoQqZOGeiV2a9IiD5DjWZIn5v8iPqPE-umhhC8rsnzuQRUkrgmqASQgRSqve5MCID4elJ6_omoryMUcEQvSsOiej9-VynKxTHplflokGWcKbAewOzU3ZmWOQyM"/>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="px-3 py-1 rounded-full bg-black/50 backdrop-blur-md text-[10px] font-bold uppercase tracking-widest text-tertiary">HIIT</span>
+</div>
+</div>
+<div class="p-6">
+<h3 class="font-headline text-xl font-bold mb-2">Steel Core Series</h3>
+<p class="text-on-surface-variant text-sm line-clamp-2">Functional stability exercises that build a core that looks great and performs under load.</p>
+<div class="mt-6 flex justify-between items-center">
+<span class="text-xs font-headline font-bold text-slate-500">30 MOVEMENTS</span>
+<span class="material-symbols-outlined text-purple-400 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Card 6: Recovery -->
+<div class="group bg-surface-container-low rounded-lg overflow-hidden transition-all duration-500 kinetic-glow border border-outline-variant/5">
+<div class="aspect-[4/3] overflow-hidden relative">
+<img alt="Recovery" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Close-up of a percussion massage gun being used on a quad muscle, soft focused background, clean health and wellness aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbFqDfOQ4bLDDn6sY6CJjw6jp0XOVIy1jKJ-n5cUrWg6IoxstsK52MZrCi4XQ4-X0rnsN618-GkUWZ_txc-uCNOVnKdw_3MiM1IaAC5Sz0prfBKm3Ycs4TcvGgNUbibiNGMPnDfTrX0s1XrzNCUHs6__cDPGALL5t3YMQdb9UlCSrT9gG9Irh5fCHMDN8fcZT7pfZd4ODpvjMncW6zXRPVDYtM0ufVZ3rWYp470pP6hOO2Tu1nRTFvFRKENbiswa7jlQ-p89sPWFk"/>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="px-3 py-1 rounded-full bg-black/50 backdrop-blur-md text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Recovery</span>
+</div>
+</div>
+<div class="p-6">
+<h3 class="font-headline text-xl font-bold mb-2">Total Reset</h3>
+<p class="text-on-surface-variant text-sm line-clamp-2">Post-workout protocols combining SMR, static stretching, and controlled breathing.</p>
+<div class="mt-6 flex justify-between items-center">
+<span class="text-xs font-headline font-bold text-slate-500">8 MOVEMENTS</span>
+<span class="material-symbols-outlined text-purple-400 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Load More Indicator -->
+<div class="mt-16 flex justify-center">
+<button class="flex flex-col items-center gap-4 text-on-surface-variant hover:text-purple-400 transition-colors group">
+<span class="text-xs font-bold uppercase tracking-[0.4em]">Browse More</span>
+<span class="material-symbols-outlined animate-bounce">expand_more</span>
+</button>
+</div>
+</section>
+<!-- Footer Decoration -->
+<footer class="py-20 px-8 opacity-20 pointer-events-none select-none">
+<div class="flex justify-between items-end border-t border-outline-variant/10 pt-8">
+<span class="font-headline text-8xl font-black text-outline-variant/20 tracking-tighter">PERFORM</span>
+<div class="text-right">
+<p class="font-headline text-2xl font-bold uppercase tracking-widest">Library v2.4</p>
+<p class="text-sm">Built for high velocity.</p>
+</div>
+</div>
+</footer>
+</main>
+<!-- FAB (Suppressed on Library Page as per shell logic for task focus, but adding a functional filter button for desktop if needed) -->
+<!-- Mobile Bottom Navigation (Hidden on MD up) -->
+<nav class="md:hidden fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md bg-white/5 backdrop-blur-xl rounded-full border border-white/10 shadow-[0_0_40px_-10px_rgba(168,85,247,0.4)] z-50 flex justify-around items-center px-4 py-2">
+<a class="flex items-center justify-center text-slate-400 p-3 hover:text-white transition-all" href="#"><span class="material-symbols-outlined text-2xl">home</span></a>
+<a class="flex items-center justify-center text-slate-400 p-3 hover:text-white transition-all" href="#"><span class="material-symbols-outlined text-2xl">fitness_center</span></a>
+<a class="flex items-center justify-center text-slate-400 p-3 hover:text-white transition-all" href="#"><span class="material-symbols-outlined text-2xl">restaurant</span></a>
+<a class="flex items-center justify-center bg-purple-500/20 text-purple-400 rounded-full p-3 shadow-[0_0_15px_rgba(168,85,247,0.5)]" href="#"><span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">local_library</span></a>
+<a class="flex items-center justify-center text-slate-400 p-3 hover:text-white transition-all" href="#"><span class="material-symbols-outlined text-2xl">insights</span></a>
+</nav>
+</body></html>

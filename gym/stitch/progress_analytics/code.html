@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ELEVATE Fitness OS - Progress</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Space+Grotesk:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#39383e",
+                    "background": "#131318",
+                    "on-background": "#e4e1e9",
+                    "error": "#ffb4ab",
+                    "on-tertiary-fixed": "#001f25",
+                    "primary-fixed-dim": "#ddb7ff",
+                    "surface-container-high": "#2a292f",
+                    "outline-variant": "#4d4354",
+                    "outline": "#988d9f",
+                    "surface-tint": "#ddb7ff",
+                    "on-surface-variant": "#cfc2d6",
+                    "on-error-container": "#ffdad6",
+                    "on-tertiary-container": "#002f36",
+                    "surface-variant": "#35343a",
+                    "on-tertiary-fixed-variant": "#004e5a",
+                    "secondary-fixed-dim": "#ffb0cd",
+                    "inverse-surface": "#e4e1e9",
+                    "on-primary": "#490080",
+                    "secondary-container": "#aa0266",
+                    "inverse-on-surface": "#303036",
+                    "primary": "#ddb7ff",
+                    "on-tertiary": "#00363e",
+                    "secondary": "#ffb0cd",
+                    "on-error": "#690005",
+                    "surface-dim": "#131318",
+                    "on-secondary-fixed-variant": "#8c0053",
+                    "surface-container-lowest": "#0e0e13",
+                    "tertiary": "#2fd9f4",
+                    "surface-container-highest": "#35343a",
+                    "on-secondary-container": "#ffbad3",
+                    "on-primary-container": "#400071",
+                    "on-secondary-fixed": "#3e0022",
+                    "inverse-primary": "#842bd2",
+                    "tertiary-container": "#009fb4",
+                    "surface": "#131318",
+                    "on-secondary": "#640039",
+                    "on-primary-fixed": "#2c0051",
+                    "on-primary-fixed-variant": "#6900b3",
+                    "surface-container": "#1f1f25",
+                    "on-surface": "#e4e1e9",
+                    "error-container": "#93000a",
+                    "tertiary-fixed-dim": "#2fd9f4",
+                    "surface-container-low": "#1b1b20",
+                    "primary-fixed": "#f0dbff",
+                    "secondary-fixed": "#ffd9e4",
+                    "tertiary-fixed": "#a2eeff",
+                    "primary-container": "#b76dff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .neon-pulse-pink {
+        box-shadow: 0 0 20px -5px rgba(255, 176, 205, 0.4);
+      }
+      .neon-text-pink {
+        text-shadow: 0 0 10px rgba(255, 176, 205, 0.5);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#131318]/80 backdrop-blur-md flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-primary/20">
+<img alt="Parth" class="w-full h-full object-cover" data-alt="Close up portrait of a young athletic man with short hair and modern urban style, soft dramatic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpiWtzNXkCXsBto1YXHNNHMIZYBRvbUvS2SUKmovBP_TE7-zPD_L6lhl1sCYQpxt_yipYtBLDpQy1725Y_Ernb3Xh2PBEH7KgOKc4aOq66P6qhmAcFSXiu-ROtuACFYVnxgwUJdhfLhaf559u0YzpKFQggiQHkOMmklxfKI-T6B6tTad3EpaVXc1rATK-ioKAnD9YGfIrTcO9EVWeBoNSZP2njO1nTMnfVdmBmDiP5ut_tsozsVl2EP3K2M61bxNq97HGbaYP0F6k"/>
+</div>
+<h1 class="font-headline text-xl font-bold tracking-tight text-on-surface">Good morning, Parth</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-slate-400 hover:text-purple-300 transition-colors">notifications</button>
+</div>
+</header>
+<main class="pt-24 px-6 max-w-5xl mx-auto space-y-10">
+<!-- Metrics Bento Grid Section -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Weight Analytics Card (Spans 2 columns) -->
+<div class="md:col-span-2 surface-container-low rounded-lg p-8 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-8">
+<span class="text-secondary font-headline text-4xl font-black tracking-tighter neon-text-pink">76.4<span class="text-sm font-normal ml-1">kg</span></span>
+</div>
+<div class="space-y-1 mb-8">
+<h2 class="font-headline text-2xl font-bold tracking-tight">Weight Trends</h2>
+<p class="text-on-surface-variant text-sm">Last 30 days performance</p>
+</div>
+<!-- Chart Placeholder -->
+<div class="h-48 w-full mt-4 relative flex items-end justify-between px-2">
+<div class="absolute inset-0 flex flex-col justify-between opacity-10">
+<div class="border-t border-white w-full"></div>
+<div class="border-t border-white w-full"></div>
+<div class="border-t border-white w-full"></div>
+<div class="border-t border-white w-full"></div>
+</div>
+<!-- Mock Line Chart Path with SVG -->
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 400 100">
+<path d="M0,80 Q50,75 100,60 T200,50 T300,45 T400,30" fill="none" stroke="url(#gradient)" stroke-linecap="round" stroke-width="3"></path>
+<defs>
+<lineargradient id="gradient" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#ddb7ff"></stop>
+<stop offset="100%" stop-color="#2fd9f4"></stop>
+</lineargradient>
+</defs>
+</svg>
+<!-- Floating Data Points -->
+<div class="w-2 h-2 rounded-full bg-tertiary absolute bottom-[70%] left-[25%] shadow-[0_0_10px_#2fd9f4]"></div>
+<div class="w-2 h-2 rounded-full bg-primary absolute bottom-[45%] left-[75%] shadow-[0_0_10px_#ddb7ff]"></div>
+</div>
+<div class="flex justify-between mt-6 text-[10px] uppercase tracking-widest text-outline">
+<span>Week 01</span>
+<span>Week 02</span>
+<span>Week 03</span>
+<span>Week 04</span>
+</div>
+</div>
+<!-- Focus Metric -->
+<div class="surface-container rounded-lg p-8 flex flex-col justify-between border border-white/5">
+<div>
+<span class="material-symbols-outlined text-secondary mb-4 text-3xl">local_fire_department</span>
+<h3 class="font-headline text-lg font-bold">Body Fat %</h3>
+</div>
+<div class="space-y-2">
+<div class="text-4xl font-headline font-black text-on-surface">14.2%</div>
+<div class="flex items-center gap-2 text-tertiary text-xs">
+<span class="material-symbols-outlined text-sm">trending_down</span>
+<span>0.8% decrease this month</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Weekly Photo Vault (2x2 Grid) -->
+<section class="space-y-6">
+<div class="flex justify-between items-end">
+<div class="space-y-1">
+<h2 class="font-headline text-3xl font-bold tracking-tight">Weekly Photo Vault</h2>
+<p class="text-on-surface-variant text-sm">Visual documentation of your kinetic journey</p>
+</div>
+<button class="text-primary text-xs font-bold uppercase tracking-widest flex items-center gap-2 hover:opacity-80 transition-opacity">
+                    View Gallery <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<!-- Current Week Slot -->
+<div class="aspect-square rounded-lg border-2 border-dashed border-white/10 flex flex-col items-center justify-center gap-3 group hover:border-primary/40 transition-all cursor-pointer bg-white/[0.02]">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl">add</span>
+</div>
+<span class="font-label text-[10px] uppercase tracking-tighter text-outline group-hover:text-primary">Week 12 (Current)</span>
+</div>
+<!-- Previous Week Slots -->
+<div class="aspect-square rounded-lg overflow-hidden relative group cursor-pointer shadow-xl">
+<img alt="Progress Photo Week 11" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 scale-110 group-hover:scale-100" data-alt="Atmospheric moody gym mirror selfie showing upper body definition with heavy shadows and highlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPPVtVE7vrysy1L3LhbyDi-41pdwjKOPqto6VoZqzG-b5gFB9YhAAJKacjOlRrnS8kGnawCISpk49fvRzeFt46P5TVPkPxDh0LpeRG0AS1LPQDOW9yHw1msaEljYyZkv3bPwZb2pFxI7fpbTt7bYLrAyGDyw8rSzHtLUL7TObWmOHa9OdKSopFURWRxYoQjyfVPWpr7W6OSxNXXGiO-Z5sEv3vlbzoB3EXFIe_7RYphCoMTViX4vBUzKPn60RfBu7jfk5lN_84D3o"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-4">
+<span class="font-label text-[10px] uppercase tracking-widest text-white/60">Week 11</span>
+</div>
+</div>
+<div class="aspect-square rounded-lg overflow-hidden relative group cursor-pointer shadow-xl">
+<img alt="Progress Photo Week 10" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 scale-110 group-hover:scale-100" data-alt="Artistic close-up of muscles during workout in a dark gym setting with neon purple lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAs66rVUeqxHS5YLUkdIRAYOyl874a8kjb0EyDqbPsSJ-F4bJr7lO6PbD2Hx2QXkZH5nU9VnSQmAj6RRtvWRHppgabjPmSlQFsfpbdPAEkoaZJ-sXcRcpPtdaWl1siEmMztMjD01DE9rFcFoPRka6-bVqY2uMMD3bdOdkmigJb7bWZ3vYDeE6lC6ObDS6KmKDOBlgT3X9JiE2-LNsPsvtF8xarvmbnvT9lJPeyTNPa5O4OeFrPgfA29UlEdYI4ntZSBKAIlIHSMGMI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-4">
+<span class="font-label text-[10px] uppercase tracking-widest text-white/60">Week 10</span>
+</div>
+</div>
+<div class="aspect-square rounded-lg overflow-hidden relative group cursor-pointer shadow-xl">
+<img alt="Progress Photo Week 09" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 scale-110 group-hover:scale-100" data-alt="Runner stretching in an urban environment at dusk, street lights reflecting in the background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4tIUPL670hBP-yrjMZUjPmw-uZ11XcZW0Nx8eSzqSmJ2JU3UuAD7GxtEXVl5ra8oKSIS6gm5uVaxelkmA25gYL3ziCayZcQUlZut9_XiETUe3mNVtXhkdPB5ic5smhHWBW-0NesFBPL6fxe3gv8R3FjVf2VMChDJgYsM_M4fSIFuiMxap0hqTwFxuou7jiseyByRSc4wb82bDkijmiTgcphw4P9H7nhC2msH2C9J_scKt2bmiGodGGUDzw8a5M2WkBVMRUjMEbQ8"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-4">
+<span class="font-label text-[10px] uppercase tracking-widest text-white/60">Week 09</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Milestones & Achievements -->
+<section class="space-y-6">
+<h2 class="font-headline text-3xl font-bold tracking-tight">Kinetic Milestones</h2>
+<div class="space-y-3">
+<!-- Milestone 01 -->
+<div class="surface-container-high rounded-lg p-5 flex items-center justify-between border-l-4 border-secondary neon-pulse-pink">
+<div class="flex items-center gap-5">
+<div class="w-12 h-12 rounded-full bg-secondary-container/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-lg">New Bench PR</h4>
+<p class="text-sm text-on-surface-variant">Surpassed previous record by 5kg</p>
+</div>
+</div>
+<div class="text-right">
+<div class="text-secondary font-headline font-black text-2xl">105 KG</div>
+<div class="text-[10px] uppercase tracking-widest text-outline">Yesterday</div>
+</div>
+</div>
+<!-- Milestone 02 -->
+<div class="surface-container rounded-lg p-5 flex items-center justify-between opacity-80 hover:opacity-100 transition-opacity">
+<div class="flex items-center gap-5">
+<div class="w-12 h-12 rounded-full bg-tertiary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary">bolt</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-lg">30-Day Streak</h4>
+<p class="text-sm text-on-surface-variant">Consistent movement every single day</p>
+</div>
+</div>
+<div class="text-right">
+<div class="text-tertiary font-headline font-black text-2xl">LOCKED</div>
+<div class="text-[10px] uppercase tracking-widest text-outline text-tertiary">2 days left</div>
+</div>
+</div>
+<!-- Milestone 03 -->
+<div class="surface-container rounded-lg p-5 flex items-center justify-between opacity-80">
+<div class="flex items-center gap-5">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">distance</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-lg">Century Club</h4>
+<p class="text-sm text-on-surface-variant">Completed 100 total workouts</p>
+</div>
+</div>
+<div class="text-right">
+<div class="text-primary font-headline font-black text-2xl">92/100</div>
+<div class="text-[10px] uppercase tracking-widest text-outline">On track</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-6 left-0 right-0 z-50 flex justify-around items-center px-4 py-2 bg-white/5 backdrop-blur-xl max-w-md mx-auto rounded-full border border-white/10 shadow-[0_0_40px_-10px_rgba(168,85,247,0.4)]">
+<a class="flex items-center justify-center text-slate-400 p-3 hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined">home</span>
+</a>
+<a class="flex items-center justify-center text-slate-400 p-3 hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined">fitness_center</span>
+</a>
+<a class="flex items-center justify-center text-slate-400 p-3 hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined">restaurant</span>
+</a>
+<a class="flex items-center justify-center bg-purple-500/20 text-purple-400 rounded-full p-3 shadow-[0_0_15px_rgba(168,85,247,0.5)] scale-110 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">insights</span>
+</a>
+<a class="flex items-center justify-center text-slate-400 p-3 hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined">local_library</span>
+</a>
+</nav>
+</body></html>
