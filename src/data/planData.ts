@@ -19,11 +19,11 @@ const monday: DailyPlan = {
   primaryFocus: 'Chest, Shoulders, Triceps',
   cardio: { name: 'Incline Treadmill Walk', duration: '30 min', detail: 'Speed 5–6 kmph · Incline 5–6', imageUrl: '/exercises/incline trademill.jpg' },
   exercises: [
-    { id: 'mon-1', name: 'Dumbbell Bench Press (flat)', targetSets: 3, targetRepsString: '12', restTimerSeconds: 60, instructions: 'Lie flat on bench. Dumbbells at chest level, elbows 45°. Press up and slightly inward. Full stretch at bottom.', proTip: 'More range than machine.', targetMuscle: 'Chest · Front shoulders · Triceps', sets: genSets(3, 12), imageUrl: '/exercises/dumbell bench press.jpg', aiImageUrl: '/ai-exercises/db_bench_press.png', detailedSteps: [
-      "Lie flat on the bench, feet firmly planted on the floor.",
-      "Hold dumbbells at chest level with elbows at a 45-degree angle.",
-      "Press the weights upward and slightly inward toward each other.",
-      "Lower with control until you feel a deep stretch in your pectorals."
+    { id: 'mon-1', name: 'Dumbbell Bench Press (flat)', targetSets: 4, targetRepsString: '12', restTimerSeconds: 60, instructions: 'Lie flat on bench. Press dumbbells upward, squeeze chest. Lower until elbows at 90°.', proTip: 'Squeeze your chest at the top.', targetMuscle: 'Chest · Front Shoulders · Triceps', sets: genSets(4, 12), imageUrl: '/exercises/dumbell bench press.jpg', aiImageUrl: '/ai-exercises/db_bench_press.png', detailedSteps: [
+      "Lie flat on the bench with a dumbbell in each hand, resting on your thighs.",
+      "Kick the weights up and hold them over your chest, arms extended.",
+      "Lower the weights slowly until your elbows are at a 90-degree angle.",
+      "Press the weights back up to the start and squeeze your chest hard."
     ] },
     { id: 'mon-2', name: 'Dumbbell Shoulder Press (seated)', targetSets: 3, targetRepsString: '10', restTimerSeconds: 60, instructions: 'Start light (5–7 kg). Push straight up, don\'t flare elbows too wide. Control the lowering.', proTip: 'Start light.', targetMuscle: 'Front + side deltoids · Upper traps', sets: genSets(3, 10), imageUrl: '/exercises/dumbbell shoulder press.jpg', aiImageUrl: '/ai-exercises/db_shoulder_press.png', detailedSteps: [
       "Sit upright on a supported bench, feet flat.",
@@ -151,7 +151,7 @@ const wednesday: DailyPlan = {
   workoutTitle: 'Cardio + Core + Side Belly',
   workoutDuration: '80 min',
   primaryFocus: 'Core, Obliques, Fat Burn',
-  cardio: { name: 'Incline Treadmill Walk', duration: '40 min', detail: 'Speed 5.5–6.5 kmph · Incline 5–6 — Biggest fat burn of the week', imageUrl: '/exercises/incline trademill.jpg' },
+  cardio: { name: 'Incline Treadmill Walk', duration: '40 min', detail: 'Speed 5.5–6.5 kmph · Incline 5–6 — Biggest fat burn of the week', imageUrl: '/ai-exercises/incline_treadmill.png' },
   exercises: [
     { id: 'wed-1', name: 'Crunches', targetSets: 3, targetRepsString: '20', restTimerSeconds: 30, instructions: 'Hands behind ears, not pulling neck. Exhale on the way up. Control the lowering.', proTip: 'Don\'t pull your neck.', targetMuscle: 'Upper abs', sets: genSets(3, 20), imageUrl: '/exercises/crunches.jpg', aiImageUrl: '/ai-exercises/crunches.png', detailedSteps: [
       "Lie on your back with knees bent and feet flat on the floor.",
@@ -171,35 +171,35 @@ const wednesday: DailyPlan = {
       "Extend the other leg straight out, keeping it off the floor.",
       "Continue alternating sides in a slow, controlled cycling motion."
     ] },
-    { id: 'wed-4', name: 'Russian Twist', targetSets: 3, targetRepsString: '20 (10 each side)', restTimerSeconds: 30, instructions: 'Feet off ground, lean back 45°. Rotate side to side. Use a light weight plate or water bottle.', proTip: 'Use light weight plate.', targetMuscle: 'Obliques — love handles', sets: genSets(3, 20), imageUrl: '/exercises/russian twist.jpg', aiImageUrl: 'https://images.unsplash.com/photo-1549476464-37392f71752a?w=800&q=80', detailedSteps: [
-      "Sit on the floor with knees bent and feet slightly elevated.",
+    { id: 'wed-4', name: 'Russian Twist', targetSets: 3, targetRepsString: '20 (10 each side)', restTimerSeconds: 30, instructions: 'Feet off ground, lean back 45°. Rotate side to side. Use a light weight plate or water bottle.', proTip: 'Use light weight plate.', targetMuscle: 'Obliques — love handles', sets: genSets(3, 20), imageUrl: '/exercises/russian twist.jpg', aiImageUrl: '/ai-exercises/russian_twist.png', detailedSteps: [
+      "Sit on the floor with knees bent and feet slightly elevated or on the floor.",
       "Lean back until your torso is at a 45-degree angle to the floor.",
-      "Clasp your hands together and rotate your torso from side to side.",
-      "Touch the floor on each side of your hips with your hands."
+      "Hold a weight or clasp your hands in front of your chest.",
+      "Rotate your torso from side to side, bringing the weight toward the floor on each side."
     ] },
-    { id: 'wed-5', name: 'Cable Woodchopper', targetSets: 3, targetRepsString: '15 each side', restTimerSeconds: 30, instructions: 'Set cable high. Pull diagonally down across body, rotating torso. Keep arms straight.', proTip: 'Best for love handle area.', targetMuscle: 'Obliques · Side belly', sets: genSets(3, 15), imageUrl: '/exercises/cable woodchopper.jpg', aiImageUrl: 'https://images.unsplash.com/photo-1597452485669-2c7bb5fef90d?w=800&q=80', detailedSteps: [
-      "Stand sideways to a cable machine with the handle set high.",
-      "Grip the handle with both hands and pull it down across your body.",
-      "Rotate your torso and pivot your back foot as you pull.",
-      "Return the handle to the top position with control."
+    { id: 'wed-5', name: 'Cable Woodchopper', targetSets: 3, targetRepsString: '15 each side', restTimerSeconds: 30, instructions: 'Set cable high. Pull diagonally down across body, rotating torso. Keep arms straight.', proTip: 'Best for love handle area.', targetMuscle: 'Obliques · Side belly', sets: genSets(3, 15), imageUrl: '/exercises/cable woodchopper.jpg', aiImageUrl: '/ai-exercises/cable_woodchopper.png', detailedSteps: [
+      "Stand sideways to a cable machine with the handle set at the highest notch.",
+      "Grip the handle with both hands and pull it diagonally down across your body.",
+      "Rotate your torso and pivot your back foot as you move the handle toward your opposite knee.",
+      "Return the handle to the top position slowly to maintain tension."
     ] },
-    { id: 'wed-6', name: 'Side Plank + Oblique Crunches', targetSets: 3, targetRepsString: '25 sec + 15 crunches', restTimerSeconds: 45, instructions: 'Side plank: body straight, one forearm down. Then stand and crunch elbow to same-side knee.', proTip: 'Both in same set.', targetMuscle: 'Obliques · Side core', sets: genSets(3, 15), imageUrl: '/exercises/side plank.jpg', aiImageUrl: 'https://images.unsplash.com/photo-1605296867424-35fc25c9212a?w=800&q=80', detailedSteps: [
-      "Hold a side plank for 25 seconds, keeping your body in a straight line.",
-      "Immediately follow with 15 standing oblique crunches.",
-      "For the crunch, bring your elbow down to meet the knee on the same side.",
-      "Switch sides and repeat for the other half of the set."
+    { id: 'wed-6', name: 'Side Plank + Oblique Crunches', targetSets: 3, targetRepsString: '25 sec + 15 crunches', restTimerSeconds: 45, instructions: 'Side plank: body straight, one forearm down. Then stand and crunch elbow to same-side knee.', proTip: 'Both in same set.', targetMuscle: 'Obliques · Side core', sets: genSets(3, 15), imageUrl: '/exercises/side plank.jpg', aiImageUrl: '/ai-exercises/side_plank.png', detailedSteps: [
+      "Hold a side plank for 25 seconds, keeping your body in a perfectly straight line.",
+      "Support your weight on one forearm and the side of your bottom foot.",
+      "Immediately transition to standing and perform 15 oblique crunches.",
+      "Bring your elbow down to meet your knee on the same side for each crunch."
     ] },
-    { id: 'wed-7', name: 'Plank (forearm)', targetSets: 3, targetRepsString: '40 sec', restTimerSeconds: 45, instructions: 'Straight line from head to heel. Don\'t let hips drop or rise. Breathe steadily.', proTip: 'Head to heel — straight line.', targetMuscle: 'Full core · Deep stability', sets: genSets(3, 1), imageUrl: '/exercises/plank.jpg', aiImageUrl: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80', detailedSteps: [
-      "Place your forearms on the floor with elbows directly under shoulders.",
+    { id: 'wed-7', name: 'Plank (forearm)', targetSets: 3, targetRepsString: '40 sec', restTimerSeconds: 45, instructions: 'Straight line from head to heel. Don\'t let hips drop or rise. Breathe steadily.', proTip: 'Head to heel — straight line.', targetMuscle: 'Full core · Deep stability', sets: genSets(3, 1), imageUrl: '/exercises/plank.jpg', aiImageUrl: '/ai-exercises/plank.png', detailedSteps: [
+      "Place your forearms on the floor with elbows directly under your shoulders.",
       "Extend your legs back and support your weight on your toes.",
       "Keep your body in a perfectly straight line from head to heels.",
-      "Maintain the hold while breathing deeply and engaging your core."
+      "Engage your core and squeeze your glutes to prevent your hips from sagging."
     ] },
-    { id: 'wed-8', name: 'Pallof Press (cable)', targetSets: 3, targetRepsString: '12 each side', restTimerSeconds: 45, instructions: 'Set cable at chest height. Stand sideways. Press straight out and hold 2 sec. Resist rotating.', proTip: 'Incredibly effective for side belly.', targetMuscle: 'Deep core · Anti-rotation', sets: genSets(3, 12), imageUrl: '/exercises/pallof press.jpg', aiImageUrl: 'https://images.unsplash.com/photo-1541534741688-6078c64b52d2?w=800&q=80', detailedSteps: [
-      "Stand sideways to a cable machine, holding the handle at chest height.",
-      "Step away to create tension and stand with feet hip-width apart.",
-      "Press the handle straight out in front of your chest and hold for 2 seconds.",
-      "Bring the handle back to your chest slowly, resisting the cable's pull."
+    { id: 'wed-8', name: 'Pallof Press (cable)', targetSets: 3, targetRepsString: '12 each side', restTimerSeconds: 45, instructions: 'Set cable at chest height. Stand sideways. Press straight out and hold 2 sec. Resist rotating.', proTip: 'Incredibly effective for side belly.', targetMuscle: 'Deep core · Anti-rotation', sets: genSets(3, 12), imageUrl: '/exercises/pallof press.jpg', aiImageUrl: '/ai-exercises/pallof_press.png', detailedSteps: [
+      "Stand sideways to a cable machine with the handle at chest height.",
+      "Grip the handle with both hands and step away to create tension.",
+      "Press the handle straight out in front of your chest until arms are locked.",
+      "Hold for 2 seconds, resisting the cable's pull to twist you, then return slowly."
     ] },
   ],
   meals: [
@@ -220,53 +220,53 @@ const thursday: DailyPlan = {
   primaryFocus: 'Back, Biceps, Rear Delts',
   cardio: { name: 'Elliptical — Steady State', duration: '30 min', detail: 'Resistance 5–7 · Use arm handles actively', imageUrl: '/exercises/elliptical bike.jpg' },
   exercises: [
-    { id: 'thu-1', name: 'Lat Pulldown (cable machine)', targetSets: 4, targetRepsString: '12', restTimerSeconds: 60, instructions: 'Grip wide, pull bar to upper chest. Lean back slightly. Squeeze shoulder blades at bottom.', proTip: 'Squeeze shoulder blades.', targetMuscle: 'Lats · Biceps', sets: genSets(4, 12), imageUrl: '/exercises/Lat Pulldown (cable machine).jpg', aiImageUrl: 'https://images.unsplash.com/photo-1605296867424-35fc25c9212a?w=800&q=80', detailedSteps: [
-      "Sit in the machine and secure your thighs under the pads.",
-      "Grip the bar wider than shoulder-width with palms facing forward.",
-      "Pull the bar down toward your upper chest while driving your elbows down.",
-      "Avoid using momentum; squeeze your back at the bottom of the pull."
+    { id: 'thu-1', name: 'Lat Pulldown (cable machine)', targetSets: 4, targetRepsString: '12', restTimerSeconds: 60, instructions: 'Grip wide, pull bar to upper chest. Lean back slightly. Squeeze shoulder blades at bottom.', proTip: 'Squeeze shoulder blades.', targetMuscle: 'Lats · Biceps', sets: genSets(4, 12), imageUrl: '/exercises/Lat Pulldown (cable machine).jpg', aiImageUrl: '/ai-exercises/lat_pulldown.png', detailedSteps: [
+      "Sit in the machine and secure your thighs firmly under the pads.",
+      "Grip the bar slightly wider than shoulder-width with a secure overhand grip.",
+      "Pull the bar down toward your upper chest while leaning back just slightly.",
+      "Focus on driving your elbows down and squeezing your lats at the bottom."
     ] },
-    { id: 'thu-2', name: 'Seated Cable Row', targetSets: 3, targetRepsString: '12', restTimerSeconds: 60, instructions: 'Sit upright, pull handle to belly button. Elbows drive back — not flared.', proTip: 'Elbows drive back.', targetMuscle: 'Middle back · Rear delts · Biceps', sets: genSets(3, 12), imageUrl: '/exercises/Seated Cable Row.jpg', aiImageUrl: 'https://images.unsplash.com/photo-1597452485669-2c7bb5fef90d?w=800&q=80', detailedSteps: [
-      "Sit with feet on the pads and knees slightly bent.",
-      "Grip the handle and sit upright with your back straight.",
-      "Pull the handle toward your midsection while pulling your shoulder blades together.",
-      "Return the weight slowly without letting your shoulders roll forward."
+    { id: 'thu-2', name: 'Seated Cable Row', targetSets: 3, targetRepsString: '12', restTimerSeconds: 60, instructions: 'Sit upright, pull handle to belly button. Elbows drive back — not flared.', proTip: 'Elbows drive back.', targetMuscle: 'Middle back · Rear delts · Biceps', sets: genSets(3, 12), imageUrl: '/exercises/Seated Cable Row.jpg', aiImageUrl: '/ai-exercises/seated_row.png', detailedSteps: [
+      "Sit at the machine with feet secured and knees slightly bent.",
+      "Grip the handle and sit upright with a neutral spine.",
+      "Pull the handle toward your midsection, driving your elbows back and squeezing your shoulder blades.",
+      "Return the weight with control, allowing your lats to stretch without rounding your back."
     ] },
-    { id: 'thu-3', name: 'Dumbbell Single-Arm Row', targetSets: 3, targetRepsString: '10 each arm', restTimerSeconds: 60, instructions: 'Support on bench with one knee + hand. Pull dumbbell to hip. Elbow close to body.', proTip: 'Elbow close to body throughout.', targetMuscle: 'Mid-back · Lats', sets: genSets(3, 10), imageUrl: '/exercises/Dumbbell Single-Arm Row.jpg', aiImageUrl: 'https://images.unsplash.com/photo-1590239091993-90d0b9f564be?w=800&q=80', detailedSteps: [
-      "Place one knee and one hand on a flat bench for support.",
+    { id: 'thu-3', name: 'Dumbbell Single-Arm Row', targetSets: 3, targetRepsString: '10 each arm', restTimerSeconds: 60, instructions: 'Support on bench with one knee + hand. Pull dumbbell to hip. Elbow close to body.', proTip: 'Elbow close to body throughout.', targetMuscle: 'Mid-back · Lats', sets: genSets(3, 10), imageUrl: '/exercises/Dumbbell Single-Arm Row.jpg', aiImageUrl: '/ai-exercises/one_arm_row.png', detailedSteps: [
+      "Place one knee and one hand on a flat bench for support, keeping your back parallel to the floor.",
       "Hold a dumbbell in the other hand with your arm extended.",
-      "Drive your elbow up and back, pulling the weight toward your hip.",
-      "Keep your torso parallel to the floor throughout the movement."
+      "Drive your elbow up and back, pulling the weight toward your hip rather than your chest.",
+      "Squeeze your lat at the top and lower the weight with a full stretch."
     ] },
-    { id: 'thu-4', name: 'Face Pulls (cable)', targetSets: 3, targetRepsString: '15', restTimerSeconds: 45, instructions: 'Cable at head height. Pull rope to face, elbows flared out.', proTip: 'Critical for shoulder health and posture.', targetMuscle: 'Rear deltoids · Rotator cuff', sets: genSets(3, 15), imageUrl: '/exercises/Face Pulls (cable).jpg', aiImageUrl: 'https://images.unsplash.com/photo-1541534741688-6078c64b52d2?w=800&q=80', detailedSteps: [
-      "Set the cable pulley to forehead height with a rope attachment.",
-      "Hold the rope with palms facing each other and step back.",
-      "Pull the rope toward your face, pulling the ends apart as you do.",
-      "Focus on squeezing your rear deltoids and upper back muscles."
+    { id: 'thu-4', name: 'Face Pulls (cable)', targetSets: 3, targetRepsString: '15', restTimerSeconds: 45, instructions: 'Cable at head height. Pull rope to face, elbows flared out.', proTip: 'Critical for shoulder health and posture.', targetMuscle: 'Rear deltoids · Rotator cuff', sets: genSets(3, 15), imageUrl: '/exercises/Face Pulls (cable).jpg', aiImageUrl: '/ai-exercises/face_pulls.png', detailedSteps: [
+      "Set the cable pulley to forehead height and attach a double-rope handle.",
+      "Grip the rope with your thumbs facing you and step back to create tension.",
+      "Pull the rope toward your face while pulling the ends apart.",
+      "Flare your elbows out and squeeze your rear deltoids at the end of the movement."
     ] },
-    { id: 'thu-5', name: 'Dumbbell Bicep Curl', targetSets: 3, targetRepsString: '12', restTimerSeconds: 45, instructions: 'Elbows pinned to sides. Curl fully, lower slowly (3 seconds down). No swinging.', proTip: '3 seconds on the negative.', targetMuscle: 'Biceps', sets: genSets(3, 12), imageUrl: '/exercises/Dumbbell Bicep Curl.jpg', aiImageUrl: 'https://images.unsplash.com/photo-1581009146145-b5ef03a7403f?w=800&q=80', detailedSteps: [
-      "Stand with a dumbbell in each hand, palms facing forward.",
-      "Keep your elbows locked to your sides and curl the weights up.",
-      "Squeeze your biceps hard at the top of the movement.",
-      "Lower the weights slowly, taking 3 full seconds to return to the start."
+    { id: 'thu-5', name: 'Dumbbell Bicep Curl', targetSets: 3, targetRepsString: '12', restTimerSeconds: 45, instructions: 'Elbows pinned to sides. Curl fully, lower slowly (3 seconds down). No swinging.', proTip: '3 seconds on the negative.', targetMuscle: 'Biceps', sets: genSets(3, 12), imageUrl: '/exercises/Dumbbell Bicep Curl.jpg', aiImageUrl: '/ai-exercises/bicep_curl.png', detailedSteps: [
+      "Stand with a dumbbell in each hand, feet shoulder-width apart.",
+      "Pin your elbows to your sides and curl the weights up toward your shoulders.",
+      "Squeeze your biceps hard at the peak of the contraction.",
+      "Lower the weights slowly over a count of 3 seconds to maximize tension."
     ] },
-    { id: 'thu-6', name: 'Hammer Curl (neutral grip)', targetSets: 3, targetRepsString: '12', restTimerSeconds: 45, instructions: 'Thumbs up grip. Same motion as bicep curl but neutral grip.', proTip: 'Works brachialis for thickness.', targetMuscle: 'Brachialis + Forearm', sets: genSets(3, 12), imageUrl: '/exercises/Hammer Curl (neutral grip).jpg', aiImageUrl: 'https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=800&q=80', detailedSteps: [
-      "Hold dumbbells with your palms facing your body (neutral grip).",
-      "Curl the weights toward your shoulders without rotating your wrists.",
-      "Maintain a strong grip to engage the forearms.",
-      "Lower with control to maintain tension throughout the arm."
+    { id: 'thu-6', name: 'Hammer Curl (neutral grip)', targetSets: 3, targetRepsString: '12', restTimerSeconds: 45, instructions: 'Thumbs up grip. Same motion as bicep curl but neutral grip.', proTip: 'Works brachialis for thickness.', targetMuscle: 'Brachialis + Forearm', sets: genSets(3, 12), imageUrl: '/exercises/Hammer Curl (neutral grip).jpg', aiImageUrl: '/ai-exercises/hammer_curl.png', detailedSteps: [
+      "Hold dumbbells with a neutral grip (palms facing your body).",
+      "Keep your elbows pinned to your sides and curl the weights up.",
+      "Focus on the contraction in the brachialis and forearm.",
+      "Lower the weights slowly to maintain control and tension."
     ] },
-    { id: 'thu-7', name: 'Romanian Deadlift', targetSets: 3, targetRepsString: '10', restTimerSeconds: 60, instructions: 'Hinge at hips, push bum back, feel hamstring stretch. Keep back flat.', proTip: 'Keeps lower body burning 3x a week.', targetMuscle: 'Hamstrings · Glutes · Lower back', sets: genSets(3, 10), imageUrl: '/exercises/romanian deadlift.jpg', aiImageUrl: 'https://images.unsplash.com/photo-1517963879433-6ad2b056d712?w=800&q=80', detailedSteps: [
-      "Stand with feet hip-width apart, holding dumbbells at your thighs.",
-      "Hinge at your hips and push your glutes back as you lower the weights.",
-      "Keep the weights close to your legs and stop when you feel a deep stretch.",
-      "Drive your hips forward to return to a tall standing position."
+    { id: 'thu-7', name: 'Romanian Deadlift', targetSets: 3, targetRepsString: '10', restTimerSeconds: 60, instructions: 'Hinge at hips, push bum back, feel hamstring stretch. Keep back flat.', proTip: 'Keeps lower body burning 3x a week.', targetMuscle: 'Hamstrings · Glutes · Lower back', sets: genSets(3, 10), imageUrl: '/exercises/romanian deadlift.jpg', aiImageUrl: '/ai-exercises/rdl.png', detailedSteps: [
+      "Stand with feet hip-width apart, holding dumbbells in front of your thighs.",
+      "Hinge at your hips and push your glutes back while keeping your back perfectly flat.",
+      "Lower the weights slowly down your legs until you feel a deep stretch in your hamstrings.",
+      "Drive your hips forward to return to the starting position, squeezing your glutes at the top."
     ] },
-    { id: 'thu-8', name: 'Reverse Fly (dumbbell)', targetSets: 3, targetRepsString: '15', restTimerSeconds: 45, instructions: 'Hinge forward 45°. Arms hanging. Raise both arms out to sides, squeezing rear delts.', proTip: 'Very light weight. Slow.', targetMuscle: 'Rear deltoids · Upper back', sets: genSets(3, 15), imageUrl: '/exercises/Reverse Fly (dumbbell).jpg', aiImageUrl: 'https://images.unsplash.com/photo-1533681904393-9ab6eba7b4d3?w=800&q=80', detailedSteps: [
+    { id: 'thu-8', name: 'Reverse Fly (dumbbell)', targetSets: 3, targetRepsString: '15', restTimerSeconds: 45, instructions: 'Hinge forward 45°. Arms hanging. Raise both arms out to sides, squeezing rear delts.', proTip: 'Very light weight. Slow.', targetMuscle: 'Rear deltoids · Upper back', sets: genSets(3, 15), imageUrl: '/exercises/Reverse Fly (dumbbell).jpg', aiImageUrl: '/ai-exercises/reverse_fly.png', detailedSteps: [
       "Hinge forward at the hips until your torso is nearly parallel to the floor.",
-      "Let the dumbbells hang down with palms facing each other.",
-      "Raise your arms out to the sides until they are level with your back.",
-      "Focus on squeezing your shoulder blades together at the top."
+      "Hold a pair of light dumbbells with a neutral grip, arms hanging down naturally.",
+      "Raise your arms out to the sides with a slight bend in the elbows, squeezing your rear delts.",
+      "Lower the weights slowly to the starting position without swinging."
     ] },
   ],
   meals: [
@@ -299,17 +299,17 @@ const friday: DailyPlan = {
       "Squeeze your glutes hard at the top and hold for 2 full seconds.",
       "Lower your hips back down toward the floor slowly."
     ] },
-    { id: 'fri-3', name: 'Walking Lunges', targetSets: 3, targetRepsString: '10 each leg', restTimerSeconds: 60, instructions: 'Step forward, drop back knee toward floor. Knee doesn\'t go past toe.', proTip: 'Step through and continue walking.', targetMuscle: 'Quads · Glutes · Balance', sets: genSets(3, 10), imageUrl: '/exercises/Walking Lunges.jpg', aiImageUrl: 'https://images.unsplash.com/photo-1549476464-37392f71752a?w=800&q=80', detailedSteps: [
-      "Take a large step forward and lower your back knee toward the floor.",
-      "Keep your front knee directly over your ankle, not past your toes.",
-      "Drive through the front heel to step forward into the next lunge.",
-      "Keep your torso upright and core engaged throughout."
+    { id: 'fri-3', name: 'Walking Lunges', targetSets: 3, targetRepsString: '10 each leg', restTimerSeconds: 60, instructions: 'Step forward, drop back knee toward floor. Knee doesn\'t go past toe.', proTip: 'Step through and continue walking.', targetMuscle: 'Quads · Glutes · Balance', sets: genSets(3, 10), imageUrl: '/exercises/Walking Lunges.jpg', aiImageUrl: '/ai-exercises/walking_lunges.png', detailedSteps: [
+      "Stand tall and take a large controlled step forward with your right leg.",
+      "Lower your hips until both knees are bent at approximately a 90-degree angle.",
+      "Your back knee should hover just above the floor without touching it.",
+      "Drive through your front heel to step forward into the next lunge with your left leg."
     ] },
-    { id: 'fri-4', name: 'Leg Extension Machine', targetSets: 3, targetRepsString: '15', restTimerSeconds: 45, instructions: 'Extend fully, hold 1 second at top. Lower slowly. Don\'t use momentum.', proTip: 'Feel the quad burn.', targetMuscle: 'Quads', sets: genSets(3, 15), imageUrl: '/exercises/leg extension.jpg', aiImageUrl: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80', detailedSteps: [
-      "Sit in the machine with the pad against your lower shins.",
-      "Extend your legs fully until they are straight in front of you.",
-      "Hold the contraction at the top for one second to maximize quad engagement.",
-      "Lower the weight slowly to the starting position."
+    { id: 'fri-4', name: 'Leg Extension Machine', targetSets: 3, targetRepsString: '15', restTimerSeconds: 45, instructions: 'Extend fully, hold 1 second at top. Lower slowly. Don\'t use momentum.', proTip: 'Feel the quad burn.', targetMuscle: 'Quads', sets: genSets(3, 15), imageUrl: '/exercises/leg extension.jpg', aiImageUrl: '/ai-exercises/leg_extension.png', detailedSteps: [
+      "Sit in the machine and adjust the pad so it rests comfortably against your lower shins.",
+      "Extend your legs fully until they are straight in front of you, focusing on the quad squeeze.",
+      "Hold the contraction at the peak for one full second.",
+      "Lower the weight slowly under full control to the starting position."
     ] },
     { id: 'fri-5', name: 'Donkey Kicks (bodyweight)', targetSets: 3, targetRepsString: '15 each leg', restTimerSeconds: 45, instructions: 'On hands and knees. Kick one leg back and up, squeeze glute at top. Keep hips level.', proTip: 'Progress to ankle weights at week 3.', targetMuscle: 'Glutes', sets: genSets(3, 15), imageUrl: '/exercises/donkey kicks.png', aiImageUrl: 'https://images.unsplash.com/photo-1594737625785-a49683bb5be3?w=800&q=80', detailedSteps: [
       "Start on all fours with hands under shoulders and knees under hips.",
