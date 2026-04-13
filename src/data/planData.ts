@@ -323,11 +323,6 @@ const friday: DailyPlan = {
       "Avoid pushing off with the foot on the floor; let the top leg do the work.",
       "Lower yourself back down with control, keeping your core engaged."
     ] },
-      "Place one foot firmly on a bench or sturdy box.",
-      "Drive through the heel of the elevated foot to lift your body up.",
-      "Step down slowly with the same foot you used to push up.",
-      "Keep your core tight and avoid pushing off the floor with your back leg."
-    ] },
     { id: 'fri-7', name: 'Hip Abductor Machine', targetSets: 3, targetRepsString: '15', restTimerSeconds: 45, instructions: 'Push knees outward against resistance. Slow and controlled. Full range.', proTip: 'Targets pear-shape area.', targetMuscle: 'Outer thigh · Hip muscles', sets: genSets(3, 15), imageUrl: '/exercises/Leg Press (machine).jpg', aiImageUrl: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80', detailedSteps: [
       "Sit in the machine and place your outer knees against the pads.",
       "Push your knees outward as far as possible against the resistance.",
