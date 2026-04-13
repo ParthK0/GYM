@@ -1,4 +1,4 @@
-import { useState, createContext, useContext, useEffect } from 'react';
+import { useState, createContext, useContext } from 'react';
 import type { ReactNode } from 'react';
 import type { ViewId } from '../../types';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -178,15 +178,11 @@ interface AppLayoutProps {
   children: (activeView: ViewId) => ReactNode;
 }
 
-export default function AppLayout({ children }: AppLayoutProps) {
-  const [activeView, setActiveView] = useState<ViewId>(() => {
-    return (localStorage.getItem('elevate-active-view') as ViewId) || 'home';
-  });
-  const [isFocusMode, setIsFocusMode] = useState(false);
+import { usePersistence } from '../../hooks/usePersistence';
 
-  useEffect(() => {
-    localStorage.setItem('elevate-active-view', activeView);
-  }, [activeView]);
+export default function AppLayout({ children }: AppLayoutProps) {
+  const [activeView, setActiveView] = usePersistence<ViewId>('elevate-active-view', 'home');
+  const [isFocusMode, setIsFocusMode] = useState(false);
 
   return (
     <NavigationContext.Provider value={{ activeView, setActiveView, isFocusMode, setIsFocusMode }}>

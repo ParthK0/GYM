@@ -37,6 +37,25 @@ export default function LibraryView() {
     });
   }, [searchQuery, selectedCategory]);
 
+  // Helper to convert standard video links to embeddable ones
+  const getEmbedUrl = (url: string) => {
+    if (!url) return null;
+    if (url.includes('youtube.com/watch?v=')) {
+      return url.replace('watch?v=', 'embed/');
+    }
+    if (url.includes('youtu.be/')) {
+      const id = url.split('/').pop();
+      return `https://www.youtube.com/embed/${id}`;
+    }
+    if (url.includes('instagram.com/p/')) {
+      const id = url.split('/p/')[1].split('/')[0];
+      return `https://www.instagram.com/p/${id}/embed`;
+    }
+    return url;
+  };
+
+  const embedUrl = selectedExercise ? getEmbedUrl(selectedExercise.youtubeUrl || '') : null;
+
   return (
     <div className="space-y-8 pb-20">
       {/* Header */}
@@ -97,15 +116,17 @@ export default function LibraryView() {
               onClick={() => setSelectedExercise(ex)}
               className="glass rounded-[2rem] p-6 cursor-pointer hover:bg-white/[0.05] transition-all group relative overflow-hidden flex flex-col justify-between aspect-square"
             >
-               {/* Background Thumbnail Blur */}
+               {/* Background Thumbnail */}
               <div className="absolute inset-0 opacity-10 group-hover:opacity-20 transition-opacity">
-                 {ex.imageUrl && <img src={ex.imageUrl} className="w-full h-full object-cover grayscale blur-sm" alt="" />}
+                 {ex.aiImageUrl ? <img src={ex.aiImageUrl} className="w-full h-full object-cover" alt="" /> : ex.imageUrl && <img src={ex.imageUrl} className="w-full h-full object-cover" alt="" />}
               </div>
 
               <div className="relative z-10 flex justify-between items-start">
-                <div className="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center text-on-surface-variant group-hover:scale-110 group-hover:text-primary transition-all shadow-inner overflow-hidden">
-                   {ex.imageUrl ? (
-                     <img src={ex.imageUrl} className="w-full h-full object-cover opacity-60" alt="" />
+                <div className="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center text-on-surface-variant group-hover:scale-110 group-hover:text-primary transition-all shadow-inner overflow-hidden border border-white/5">
+                   {ex.aiImageUrl ? (
+                     <img src={ex.aiImageUrl} className="w-full h-full object-cover opacity-100" alt="" />
+                   ) : ex.imageUrl ? (
+                     <img src={ex.imageUrl} className="w-full h-full object-cover opacity-60 grayscale group-hover:grayscale-0 transition-all" alt="" />
                    ) : (
                     <Dumbbell size={28} />
                    )}
@@ -166,35 +187,35 @@ export default function LibraryView() {
               onClick={e => e.stopPropagation()}
             >
               {/* Visual Domain */}
-              <div className="relative w-full lg:w-1/2 aspect-video lg:aspect-auto flex items-center justify-center overflow-hidden bg-black">
-                {selectedExercise.imageUrl ? (
-                  <img src={selectedExercise.imageUrl} alt="" className="w-full h-full object-cover" />
+              <div className="relative w-full lg:w-1/2 aspect-video lg:aspect-auto flex items-center justify-center overflow-hidden bg-black group-modal shadow-2xl">
+                {embedUrl ? (
+                  <iframe
+                    src={embedUrl}
+                    className="w-full h-full border-0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                ) : selectedExercise.aiImageUrl || selectedExercise.imageUrl ? (
+                  <img 
+                    src={selectedExercise.aiImageUrl || selectedExercise.imageUrl} 
+                    alt="" 
+                    className="w-full h-full object-cover" 
+                  />
                 ) : (
                   <Dumbbell size={120} className="text-primary/10" />
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent" />
                 
-                <div className="absolute top-8 left-8 flex items-center gap-3">
+                <div className="absolute top-8 left-8 flex items-center gap-3 pointer-events-none">
                    <div className="bg-primary p-3 rounded-2xl shadow-xl">
-                      <Sparkles size={24} className="text-white" />
+                      {embedUrl ? <Video size={24} className="text-white" /> : <Sparkles size={24} className="text-white" />}
                    </div>
-                   <div className="text-white">
-                      <p className="text-[10px] font-black uppercase tracking-[0.3em] opacity-60">MOVEMENT PROTOCOL</p>
+                   <div className="text-white drop-shadow-lg">
+                      <p className="text-[10px] font-black uppercase tracking-[0.3em] opacity-60">
+                        {embedUrl ? 'FORM VIDEO' : 'MOVEMENT PROTOCOL'}
+                      </p>
                       <h4 className="font-headline text-2xl font-black">{selectedExercise.name}</h4>
                    </div>
                 </div>
-
-                {selectedExercise.youtubeUrl && (
-                  <motion.a
-                    href={selectedExercise.youtubeUrl}
-                    target="_blank" rel="noopener noreferrer"
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="absolute bottom-8 right-8 px-6 py-3 rounded-2xl bg-white text-black text-xs font-black uppercase tracking-widest flex items-center gap-3 shadow-2xl hover:brightness-90 transition-all"
-                  >
-                    <Video size={18} fill="currentColor" /> ANALYZE FORM
-                  </motion.a>
-                )}
               </div>
 
               {/* Data Domain */}
@@ -210,14 +231,37 @@ export default function LibraryView() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
-                  <div className="flex items-center gap-3">
-                    <Target size={20} className="text-primary" />
-                    <h4 className="font-headline font-black text-xl uppercase tracking-tighter">Execution Roadmap</h4>
+                <div className="space-y-6">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <Target size={20} className="text-primary" />
+                      <h4 className="font-headline font-black text-xl uppercase tracking-tighter">Execution Roadmap</h4>
+                    </div>
                   </div>
-                  <p className="text-on-surface-variant leading-relaxed font-medium">
-                    {selectedExercise.instructions}
-                  </p>
+
+                  {selectedExercise.detailedSteps ? (
+                    <div className="space-y-4">
+                      {selectedExercise.detailedSteps.map((step, idx) => (
+                        <div key={idx} className="flex gap-4 group/step">
+                          <div className="flex flex-col items-center">
+                            <div className="w-6 h-6 rounded-full bg-primary/20 text-primary text-[10px] font-black flex items-center justify-center border border-primary/20">
+                              {idx + 1}
+                            </div>
+                            {idx < selectedExercise.detailedSteps!.length - 1 && (
+                              <div className="w-px flex-1 bg-white/5 my-1" />
+                            )}
+                          </div>
+                          <p className="text-sm text-on-surface-variant font-medium pb-2 group-last/step:pb-0">
+                            {step}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-on-surface-variant leading-relaxed font-medium">
+                      {selectedExercise.instructions}
+                    </p>
+                  )}
                 </div>
 
                 <div className="glass bg-secondary/10 border-secondary/20 rounded-3xl p-6 relative overflow-hidden group/tip">

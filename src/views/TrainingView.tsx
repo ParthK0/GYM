@@ -6,6 +6,7 @@ import {
   BookOpen, Moon} from 'lucide-react';
 import { getTodayPlan, weeklyPlan } from '../data/planData';
 import { useNavigation } from '../components/layout/AppLayout';
+import { usePersistence } from '../hooks/usePersistence';
 import type { WorkoutExercise } from '../types';
 
 /* ─────────── Rest Timer Component ─────────── */
@@ -109,6 +110,16 @@ function FocusWorkoutOverlay({
   const [weight, setWeight] = useState<string>('');
   const [reps, setReps] = useState<string>(activeSet ? activeSet.targetReps.toString() : '0');
 
+  const getEmbedUrl = (url: string) => {
+    if (!url) return null;
+    if (url.includes('youtube.com/watch?v=')) return url.replace('watch?v=', 'embed/');
+    if (url.includes('youtu.be/')) return `https://www.youtube.com/embed/${url.split('/').pop()}`;
+    if (url.includes('instagram.com/p/')) return `https://www.instagram.com/p/${url.split('/p/')[1].split('/')[0]}/embed`;
+    return url;
+  };
+
+  const embedUrl = getEmbedUrl(exercise.youtubeUrl || '');
+
   useEffect(() => {
     if (activeSet) {
       setWeight(activeSet.weightUsed?.toString() || '');
@@ -142,14 +153,31 @@ function FocusWorkoutOverlay({
       <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mt-12">
         {/* Visual Phase */}
         <div className="space-y-6">
-          <div className="aspect-video image-card shadow-2xl">
-            {exercise.imageUrl ? (
-              <img src={exercise.imageUrl} alt={exercise.name} className="w-full h-full object-cover" />
+          <div className="aspect-video image-card shadow-2xl relative group/img overflow-hidden">
+            {embedUrl ? (
+              <iframe
+                src={embedUrl}
+                className="w-full h-full border-0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            ) : exercise.aiImageUrl || exercise.imageUrl ? (
+              <img src={exercise.aiImageUrl || exercise.imageUrl} alt={exercise.name} className="w-full h-full object-cover" />
             ) : (
               <div className="w-full h-full flex items-center justify-center text-primary/20">
                 <Dumbbell size={120} />
               </div>
             )}
+            
+            {/* User execution photo overlay in focus mode */}
+            {exercise.imageUrl && exercise.aiImageUrl && (
+               <div className="absolute top-4 right-4 z-20">
+                  <div className="glass p-2 rounded-xl border-white/10 text-[10px] font-black text-white/40 uppercase tracking-widest">
+                    Reference Image
+                  </div>
+               </div>
+            )}
+
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
             <div className="absolute bottom-6 left-6 flex items-center gap-3">
                <Zap size={18} className="text-secondary" />
@@ -157,9 +185,23 @@ function FocusWorkoutOverlay({
             </div>
           </div>
           
-          <div className="solid-card p-6 rounded-3xl">
-            <h4 className="text-[10px] font-black text-tertiary uppercase tracking-widest mb-2">Instructions</h4>
-            <p className="text-sm text-white/70 leading-relaxed font-medium">{exercise.instructions}</p>
+          <div className="solid-card p-6 rounded-3xl space-y-4">
+             <div className="flex items-center justify-between">
+                <h4 className="text-[10px] font-black text-tertiary uppercase tracking-widest">Technique Roadmap</h4>
+             </div>
+             
+             {exercise.detailedSteps ? (
+               <div className="space-y-3">
+                 {exercise.detailedSteps.map((step, i) => (
+                   <div key={i} className="flex gap-3">
+                     <span className="text-primary font-black text-xs shrink-0">{i + 1}.</span>
+                     <p className="text-xs text-white/60 font-medium leading-relaxed">{step}</p>
+                   </div>
+                 ))}
+               </div>
+             ) : (
+               <p className="text-sm text-white/70 leading-relaxed font-medium">{exercise.instructions}</p>
+             )}
           </div>
         </div>
 
@@ -260,7 +302,9 @@ function ExerciseCard({
              <div className={`w-14 h-14 rounded-2xl flex items-center justify-center overflow-hidden font-headline font-black text-sm relative z-10 transition-all ${
               allDone ? 'bg-primary text-white scale-110 shadow-lg' : 'bg-surface-container-high text-on-surface-variant'
             }`}>
-              {exercise.imageUrl ? (
+              {exercise.aiImageUrl ? (
+                <img src={exercise.aiImageUrl} alt="" className={`w-full h-full object-cover transition-all ${allDone ? 'blur-sm opacity-50' : ''}`} />
+              ) : exercise.imageUrl ? (
                 <img src={exercise.imageUrl} alt="" className={`w-full h-full object-cover transition-all ${allDone ? 'blur-sm opacity-50' : ''}`} />
               ) : (
                 <Dumbbell size={24} className="opacity-20" />
@@ -412,10 +456,21 @@ export default function TrainingView() {
   const { isFocusMode, setIsFocusMode } = useNavigation();
   const [viewMode, setViewMode] = useState<'today' | 'week'>('today');
   const plan = getTodayPlan();
-  const [exercises, setExercises] = useState(plan.exercises);
+  const [exercises, setExercises] = usePersistence<WorkoutExercise[]>('elevate-workout-progress', plan.exercises);
   const [showRestTimer, setShowRestTimer] = useState(false);
   const [restSeconds, setRestSeconds] = useState(60);
   const [activeFocusExId, setActiveFocusExId] = useState<string | null>(null);
+
+  // Sync state if the workout plan changes (e.g. new day)
+  useEffect(() => {
+    // We check if the stored exercises belong to today's workout by comparing the title
+    // or if the stored exercises array is outdated
+    const isNewWorkout = exercises.length > 0 && exercises[0].id.split('-')[0] !== plan.exercises[0]?.id.split('-')[0];
+    
+    if (isNewWorkout || (exercises.length === 0 && plan.exercises.length > 0)) {
+      setExercises(plan.exercises);
+    }
+  }, [plan.exercises, exercises, setExercises]);
 
   const handleSetComplete = useCallback((exerciseId: string, setIndex: number, weight: number, reps: number) => {
     setExercises((prev) =>

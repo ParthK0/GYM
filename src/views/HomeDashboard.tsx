@@ -4,6 +4,7 @@ import type { Variants } from 'framer-motion';
 import { Droplets, Flame, Moon, ChevronRight, Rocket, Zap, Clock, TrendingUp } from 'lucide-react';
 import { getTodayPlan, USER_PROFILE } from '../data/planData';
 import { useNavigation } from '../components/layout/AppLayout';
+import { usePersistence } from '../hooks/usePersistence';
 import RadialProgress from '../components/ui/RadialProgress';
 
 /* ─────────── Helpers ─────────── */
@@ -55,7 +56,7 @@ export default function HomeDashboard() {
   const isRestDay = plan.exercises.length === 0;
 
   /* Streak State */
-  const [streakStart, setStreakStart] = useState<string | null>(() => localStorage.getItem('elevate-streak-start'));
+  const [streakStart, setStreakStart] = usePersistence<string | null>('elevate-streak-start', null);
   const [streakCount, setStreakCount] = useState<number>(0);
 
   useEffect(() => {
@@ -80,29 +81,24 @@ export default function HomeDashboard() {
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
     const dateStr = tomorrow.toISOString();
-    localStorage.setItem('elevate-streak-start', dateStr);
     setStreakStart(dateStr);
   };
 
   /* Hydration state */
-  const [waterCount, setWaterCount] = useState<number>(() => {
-    try {
-      const stored = localStorage.getItem('elevate-water-today');
-      if (stored) {
-        const parsed = JSON.parse(stored);
-        if (parsed && typeof parsed.count === 'number' && parsed.date === new Date().toDateString()) {
-          return parsed.count;
-        }
-      }
-    } catch (e) {
-      console.error('Failed to parse water count', e);
-    }
-    return 0;
+  const [waterData, setWaterData] = usePersistence<{ date: string; count: number }>('elevate-water-today', {
+    date: new Date().toDateString(),
+    count: 0
   });
 
+  // Reset count if it's a new day
   useEffect(() => {
-    localStorage.setItem('elevate-water-today', JSON.stringify({ date: new Date().toDateString(), count: waterCount }));
-  }, [waterCount]);
+    if (waterData.date !== new Date().toDateString()) {
+      setWaterData({ date: new Date().toDateString(), count: 0 });
+    }
+  }, [waterData.date, setWaterData]);
+
+  const waterCount = waterData.count;
+  const setWaterCount = (newCount: number) => setWaterData({ ...waterData, count: newCount });
 
   const totalGlasses = 8;
   const waterProgress = (waterCount / totalGlasses) * 100;

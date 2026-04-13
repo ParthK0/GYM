@@ -17,6 +17,8 @@ export interface WorkoutExercise {
   targetMuscle: string;
   sets: ExerciseSet[];
   imageUrl?: string;
+  aiImageUrl?: string;
+  detailedSteps?: string[];
   youtubeUrl?: string;
 }
 
@@ -33,6 +35,7 @@ export interface CardioSession {
   name: string;
   duration: string;
   detail: string;
+  imageUrl?: string;
 }
 
 export interface Meal {
