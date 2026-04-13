@@ -311,13 +311,18 @@ const friday: DailyPlan = {
       "Hold the contraction at the peak for one full second.",
       "Lower the weight slowly under full control to the starting position."
     ] },
-    { id: 'fri-5', name: 'Donkey Kicks (bodyweight)', targetSets: 3, targetRepsString: '15 each leg', restTimerSeconds: 45, instructions: 'On hands and knees. Kick one leg back and up, squeeze glute at top. Keep hips level.', proTip: 'Progress to ankle weights at week 3.', targetMuscle: 'Glutes', sets: genSets(3, 15), imageUrl: '/exercises/donkey kicks.png', aiImageUrl: 'https://images.unsplash.com/photo-1594737625785-a49683bb5be3?w=800&q=80', detailedSteps: [
+    { id: 'fri-5', name: 'Donkey Kicks (bodyweight)', targetSets: 3, targetRepsString: '15 each leg', restTimerSeconds: 45, instructions: 'On hands and knees. Kick one leg back and up, squeeze glute at top. Keep hips level.', proTip: 'Progress to ankle weights at week 3.', targetMuscle: 'Glutes', sets: genSets(3, 15), imageUrl: '/exercises/donkey kicks.png', aiImageUrl: 'https://images.unsplash.com/photo-1594737625785-a419283bb5be3?auto=format&fit=crop&q=80&w=800', detailedSteps: [
       "Start on all fours with hands under shoulders and knees under hips.",
       "Keep one knee bent at 90 degrees and lift that leg up behind you.",
-      "Squeeze your glutes at the top as if pushing your foot toward the ceiling.",
+      "Squeeze your glutes hard at the top as if pushing your foot toward the ceiling.",
       "Lower back to the start without touching the knee to the floor."
     ] },
-    { id: 'fri-6', name: 'Step-Ups (bench or box)', targetSets: 3, targetRepsString: '10 each leg', restTimerSeconds: 60, instructions: 'Drive through the heel. Don\'t push off the floor leg. Full hip extension at top.', proTip: 'Drive through the heel.', targetMuscle: 'Quads · Glutes · Balance', sets: genSets(3, 10), imageUrl: '/exercises/step ups.jpg', aiImageUrl: 'https://images.unsplash.com/photo-1549476464-37392f71752a?w=800&q=80', detailedSteps: [
+    { id: 'fri-6', name: 'Step-Ups (bench or box)', targetSets: 3, targetRepsString: '10 each leg', restTimerSeconds: 60, instructions: 'Drive through the heel. Don\'t push off the floor leg. Full hip extension at top.', proTip: 'Drive through the heel.', targetMuscle: 'Quads · Glutes · Balance', sets: genSets(3, 10), imageUrl: '/exercises/step ups.jpg', aiImageUrl: 'https://images.unsplash.com/photo-1549476464-37392f71752a?auto=format&fit=crop&q=80&w=800', detailedSteps: [
+      "Place one foot firmly on a stable bench or box.",
+      "Drive through that heel to lift your entire body up until the leg is straight.",
+      "Avoid pushing off with the foot on the floor; let the top leg do the work.",
+      "Lower yourself back down with control, keeping your core engaged."
+    ] },
       "Place one foot firmly on a bench or sturdy box.",
       "Drive through the heel of the elevated foot to lift your body up.",
       "Step down slowly with the same foot you used to push up.",
@@ -360,7 +365,7 @@ const saturday: DailyPlan = {
       "Drive back up to a standing position.",
       "Focus on maintaining perfect posture during the pause."
     ] },
-    { id: 'sat-2', name: 'Bulgarian Split Squat', targetSets: 3, targetRepsString: '10 each leg', restTimerSeconds: 75, instructions: 'Rear foot on bench, front foot forward. Lower back knee toward floor. Keep torso upright.', proTip: 'Start bodyweight only.', targetMuscle: 'Quads · Glutes · Single leg strength', sets: genSets(3, 10), imageUrl: '/exercises/bulgarian split squat.jpg', aiImageUrl: 'https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=800&q=80', detailedSteps: [
+    { id: 'sat-2', name: 'Bulgarian Split Squat', targetSets: 3, targetRepsString: '10 each leg', restTimerSeconds: 75, instructions: 'Rear foot on bench, front foot forward. Lower back knee toward floor. Keep torso upright.', proTip: 'Start bodyweight only.', targetMuscle: 'Quads · Glutes · Single leg strength', sets: genSets(3, 10), imageUrl: '/exercises/bulgarian split squat.jpg', aiImageUrl: 'https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&q=80&w=800', detailedSteps: [
       "Place your back foot on a bench behind you and step your front foot forward.",
       "Lower your back knee toward the floor until your front thigh is parallel to the ground.",
       "Drive through the front heel to return to a standing position.",
@@ -372,19 +377,19 @@ const saturday: DailyPlan = {
       "Press the weights back up and slightly inward toward each other.",
       "Squeeze your chest at the top of every rep."
     ] },
-    { id: 'sat-4', name: 'Dumbbell Row (both arms)', targetSets: 3, targetRepsString: '10 each', restTimerSeconds: 60, instructions: 'Full body session — hit back too. Keep it moving, not super heavy today.', proTip: 'Not super heavy today.', targetMuscle: 'Back · Biceps', sets: genSets(3, 10), imageUrl: '/exercises/Seated Cable Row.jpg', aiImageUrl: 'https://images.unsplash.com/photo-1597452485669-2c7bb5fef90d?w=800&q=80', detailedSteps: [
+    { id: 'sat-4', name: 'Dumbbell Row (both arms)', targetSets: 3, targetRepsString: '10 each', restTimerSeconds: 60, instructions: 'Full body session — hit back too. Keep it moving, not super heavy today.', proTip: 'Not super heavy today.', targetMuscle: 'Back · Biceps', sets: genSets(3, 10), imageUrl: '/exercises/Seated Cable Row.jpg', aiImageUrl: 'https://images.unsplash.com/photo-1597452485669-2c7bb5fef90d?auto=format&fit=crop&q=80&w=800', detailedSteps: [
       "Hinge forward at the hips while holding dumbbells, keeping back flat.",
       "Pull both dumbbells toward your hips, driving your elbows back.",
       "Squeeze your back muscles at the top of the row.",
       "Lower the weights slowly to the starting position."
     ] },
-    { id: 'sat-5', name: 'Dumbbell Romanian Deadlift', targetSets: 3, targetRepsString: '10', restTimerSeconds: 60, instructions: 'Lower body is the priority all week. Hitting it again Saturday locks in the habit.', proTip: 'Locks in the habit.', targetMuscle: 'Hamstrings · Glutes · Lower back', sets: genSets(3, 10), imageUrl: '/exercises/romanian deadlift.jpg', aiImageUrl: '/ai-exercises/romanian_deadlift.png', detailedSteps: [
+    { id: 'sat-5', name: 'Dumbbell Romanian Deadlift', targetSets: 3, targetRepsString: '10', restTimerSeconds: 60, instructions: 'Lower body is the priority all week. Hitting it again Saturday locks in the habit.', proTip: 'Locks in the habit.', targetMuscle: 'Hamstrings · Glutes · Lower back', sets: genSets(3, 10), imageUrl: '/exercises/romanian deadlift.jpg', aiImageUrl: '/ai-exercises/rdl.png', detailedSteps: [
       "Hold dumbbells at your thighs and hinge at the hips.",
       "Lower the weights slowly while pushing your glutes back.",
       "Stop when you feel a deep stretch in your hamstrings.",
       "Push your hips forward to return to a standing position."
     ] },
-    { id: 'sat-6', name: 'Plank + Side Plank combo', targetSets: 3, targetRepsString: '30 sec + 25 sec each side', restTimerSeconds: 45, instructions: 'Finish every Saturday with this combo. End-of-week core burnout.', proTip: 'End-of-week core burnout.', targetMuscle: 'Full core · Obliques', sets: genSets(3, 1), imageUrl: '/exercises/plank.jpg', aiImageUrl: '/ai-exercises/plank_ai.png', detailedSteps: [
+    { id: 'sat-6', name: 'Plank + Side Plank combo', targetSets: 3, targetRepsString: '30 sec + 25 sec each side', restTimerSeconds: 45, instructions: 'Finish every Saturday with this combo. End-of-week core burnout.', proTip: 'End-of-week core burnout.', targetMuscle: 'Full core · Obliques', sets: genSets(3, 1), imageUrl: '/exercises/plank.jpg', aiImageUrl: '/ai-exercises/plank.png', detailedSteps: [
       "Hold a standard forearm plank for 30 seconds.",
       "Immediately transition to a side plank for 25 seconds on each side.",
       "Focus on keeping your body straight and core tight throughout the entire cycle.",
