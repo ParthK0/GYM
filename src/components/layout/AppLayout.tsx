@@ -43,7 +43,7 @@ function BottomNav({ activeView, setActiveView }: { activeView: ViewId; setActiv
         initial={{ y: 80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.3, type: 'spring', stiffness: 260, damping: 22 }}
-        className="glass-premium w-[92%] max-w-md rounded-full shadow-[0_20px_50px_-20px_rgba(0,0,0,0.5)] flex justify-around items-center px-2 py-2"
+        className="solid-card-elevated w-[94%] max-w-md rounded-full flex justify-around items-center px-2 py-2.5"
       >
         {navItems.map((item) => {
           const isActive = activeView === item.id;
@@ -53,17 +53,17 @@ function BottomNav({ activeView, setActiveView }: { activeView: ViewId; setActiv
               key={item.id}
               whileTap={{ scale: 0.9 }}
               onClick={() => setActiveView(item.id)}
-              className={`relative flex items-center justify-center p-3 rounded-full transition-all duration-300 ${
+              className={`relative flex flex-col items-center justify-center px-4 py-2 rounded-full transition-all duration-300 ${
                 isActive
-                  ? 'bg-primary/20 text-primary shadow-[0_0_20px_rgba(183,109,255,0.3)] scale-110'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'text-primary'
+                  : 'text-on-surface-variant hover:text-white'
               }`}
             >
-              <Icon size={22} strokeWidth={isActive ? 2.5 : 1.8} />
+              <Icon size={20} strokeWidth={isActive ? 2.5 : 2} />
               {isActive && (
                 <motion.div
                   layoutId="nav-indicator"
-                  className="absolute -bottom-1 w-1 h-1 bg-primary rounded-full"
+                  className="absolute -bottom-1.5 w-1 h-1 bg-primary rounded-full shadow-[0_0_8px_var(--color-primary)]"
                   transition={{ type: 'spring', stiffness: 500, damping: 30 }}
                 />
               )}
@@ -78,37 +78,38 @@ function BottomNav({ activeView, setActiveView }: { activeView: ViewId; setActiv
 /* ─────────── Sidebar (Desktop) ─────────── */
 function Sidebar({ activeView, setActiveView }: { activeView: ViewId; setActiveView: (v: ViewId) => void }) {
   return (
-    <aside className="hidden md:flex fixed left-0 top-0 h-full w-64 bg-surface-container-low/40 backdrop-blur-2xl border-r border-white/5 flex-col z-50">
+    <aside className="hidden md:flex fixed left-0 top-0 h-full w-72 bg-surface/80 backdrop-blur-3xl border-r border-outline flex-col z-50">
       {/* Logo */}
-      <div className="px-6 py-10">
-        <h1 className="font-headline text-2xl font-black tracking-tighter bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent italic">
-          ELEVATE OS
+      <div className="px-8 py-12">
+        <h1 className="font-headline text-3xl font-black tracking-tighter text-on-surface italic flex items-center gap-2">
+          <div className="w-8 h-8 rounded-lg kinetic-gradient flex items-center justify-center text-on-primary text-base not-italic">E</div>
+          ELEVATE
         </h1>
-        <p className="text-[10px] text-on-surface-variant mt-1 tracking-[0.2em] uppercase font-black opacity-60">Fitness Protocol</p>
+        <p className="text-[10px] text-on-surface-variant mt-2 tracking-[0.3em] uppercase font-black opacity-40">Solid Kinetic Protocol</p>
       </div>
 
       {/* Navigation Items */}
-      <nav className="flex-1 px-4 space-y-2">
+      <nav className="flex-1 px-4 space-y-1.5">
         {navItems.map((item) => {
           const isActive = activeView === item.id;
           const Icon = item.icon;
           return (
             <motion.button
               key={item.id}
-              whileTap={{ scale: 0.96 }}
+              whileTap={{ scale: 0.98 }}
               onClick={() => setActiveView(item.id)}
-              className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-all duration-200 ${
+              className={`w-full flex items-center gap-4 px-5 py-4 rounded-2xl transition-all duration-200 ${
                 isActive
-                  ? 'bg-primary/15 text-primary neon-glow-primary border border-primary/10'
-                  : 'text-on-surface-variant hover:text-on-surface hover:bg-white/5'
+                  ? 'bg-white/[0.03] text-primary border border-white/[0.05] shadow-lg shadow-black/20'
+                  : 'text-on-surface-variant hover:text-on-surface hover:bg-white/[0.02]'
               }`}
             >
-              <Icon size={18} strokeWidth={isActive ? 2.5 : 2} />
+              <Icon size={18} strokeWidth={isActive ? 2.5 : 2} className={isActive ? 'text-primary' : ''} />
               <span className={`font-headline text-sm tracking-tight ${isActive ? 'font-black' : 'font-bold'}`}>{item.label}</span>
               {isActive && (
                 <motion.div
                   layoutId="sidebar-indicator"
-                  className="ml-auto w-1.5 h-1.5 bg-primary rounded-full shadow-[0_0_10px_rgba(183,109,255,1)]"
+                  className="ml-auto w-1 h-4 bg-primary rounded-full shadow-[0_0_10px_var(--color-primary)]"
                   transition={{ type: 'spring', stiffness: 500, damping: 30 }}
                 />
               )}
@@ -118,14 +119,14 @@ function Sidebar({ activeView, setActiveView }: { activeView: ViewId; setActiveV
       </nav>
 
       {/* User Section */}
-      <div className="p-4 mx-4 mb-6 rounded-3xl glass-premium border-white/10">
+      <div className="p-4 m-4 rounded-3xl solid-card border-white/[0.03]">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl kinetic-gradient flex items-center justify-center text-sm font-black text-on-primary-fixed shadow-lg">
+          <div className="w-10 h-10 rounded-xl kinetic-gradient flex items-center justify-center text-sm font-black text-on-primary shadow-xl shadow-black/40">
             P
           </div>
           <div>
             <p className="text-sm font-black text-on-surface leading-none">Parth</p>
-            <p className="text-[10px] font-bold text-on-surface-variant mt-1 uppercase tracking-wider">Protocol W1</p>
+            <p className="text-[10px] font-bold text-on-surface-variant mt-1 uppercase tracking-wider opacity-60">Gold Protocol Member</p>
           </div>
         </div>
       </div>

@@ -34,7 +34,7 @@ export default function RadialProgress({
           stroke="currentColor"
           strokeWidth={strokeWidth}
           fill="transparent"
-          className="text-white/5"
+          className="text-outline"
         />
         {/* Progress Bar */}
         <motion.circle
@@ -47,17 +47,16 @@ export default function RadialProgress({
           strokeDasharray={circumference}
           initial={{ strokeDashoffset: circumference }}
           animate={{ strokeDashoffset: offset }}
-          transition={{ duration: 1.5, ease: 'easeOut' }}
+          transition={{ duration: 1.5, ease: [0.23, 1, 0.32, 1] }}
           strokeLinecap="round"
-          style={{ filter: `drop-shadow(0 0 8px ${color}66)` }}
         />
       </svg>
       
       {/* Center Content */}
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-        {icon && <div className="mb-0.5">{icon}</div>}
-        {label && <span className="font-headline font-black text-xl leading-none">{label}</span>}
-        {sublabel && <span className="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mt-1">{sublabel}</span>}
+        {icon && <div className="mb-0.5 opacity-60 scale-90">{icon}</div>}
+        {label && <span className="font-headline font-black text-2xl tracking-tighter text-on-surface leading-none">{label}</span>}
+        {sublabel && <span className="text-[9px] font-black uppercase tracking-[0.2em] text-on-surface-variant mt-1.5 opacity-80">{sublabel}</span>}
       </div>
     </div>
   );

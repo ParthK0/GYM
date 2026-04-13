@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import type { Variants } from 'framer-motion';
-import { Droplets, Footprints, Flame, Moon, ChevronRight, Rocket, Zap, Clock, UtensilsCrossed } from 'lucide-react';
+import { Droplets, Flame, Moon, ChevronRight, Rocket, Zap, Clock, TrendingUp } from 'lucide-react';
 import { getTodayPlan, USER_PROFILE } from '../data/planData';
 import { useNavigation } from '../components/layout/AppLayout';
 import RadialProgress from '../components/ui/RadialProgress';
@@ -38,13 +38,13 @@ const container: Variants = {
   hidden: { opacity: 0 },
   show: {
     opacity: 1,
-    transition: { staggerChildren: 0.08, ease: 'easeOut' },
+    transition: { staggerChildren: 0.1, ease: [0.23, 1, 0.32, 1] },
   },
 };
 
 const item: Variants = {
-  hidden: { opacity: 0, y: 30, scale: 0.95 },
-  show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.5, ease: [0.23, 1, 0.32, 1] } },
+  hidden: { opacity: 0, y: 40, scale: 0.98 },
+  show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.8, ease: [0.23, 1, 0.32, 1] } },
 };
 
 /* ═════════════ COMPONENT ═════════════ */
@@ -108,36 +108,36 @@ export default function HomeDashboard() {
   const waterProgress = (waterCount / totalGlasses) * 100;
 
   return (
-    <motion.div variants={container} initial="hidden" animate="show" className="space-y-8 pb-10">
+    <motion.div variants={container} initial="hidden" animate="show" className="space-y-10 pb-10">
       {/* ─── Header ─── */}
-      <motion.div variants={item} className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <motion.div variants={item} className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
-          <h1 className="font-headline text-4xl md:text-5xl font-black tracking-tighter text-on-surface">
-            {getGreeting()}, <span className="text-primary">{USER_PROFILE.name}</span>
+          <h1 className="font-headline text-5xl md:text-6xl font-black tracking-tighter text-on-surface leading-none">
+            {getGreeting()}, <span className="text-primary italic">{USER_PROFILE.name}</span>
           </h1>
-          <p className="text-on-surface-variant font-medium mt-1 flex items-center gap-2">
-            <Clock size={16} className="text-secondary" />
-            {new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
+          <p className="text-on-surface-variant font-bold mt-3 flex items-center gap-3 tracking-wide">
+            <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
+            {new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }).toUpperCase()}
           </p>
         </div>
         
         {streakStart ? (
-          <div className="flex items-center gap-3 glass px-5 py-3 rounded-2xl border-primary/20 bg-primary/5">
-            <Zap size={20} className="text-primary animate-pulse" fill="currentColor" />
+          <div className="flex items-center gap-4 solid-card px-6 py-4 rounded-3xl border-primary/20 bg-primary/5">
+            <Zap size={24} className="text-primary" fill="currentColor" />
             <div className="leading-tight">
-              <p className="text-[10px] uppercase font-bold tracking-widest text-primary/70">Current Streak</p>
-              <p className="font-headline font-black text-xl">{streakCount} Days</p>
+              <p className="text-[10px] uppercase font-black tracking-[0.2em] text-primary/70">Protocol Active</p>
+              <p className="font-headline font-black text-2xl">{streakCount} DAY STREAK</p>
             </div>
           </div>
         ) : (
           <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+            whileHover={{ scale: 1.02, y: -2 }}
+            whileTap={{ scale: 0.98 }}
             onClick={startJourney}
-            className="kinetic-gradient text-on-primary-fixed font-headline font-black px-6 py-4 rounded-2xl neon-glow-primary flex items-center gap-3 group"
+            className="kinetic-gradient text-on-primary font-headline font-black px-8 py-5 rounded-3xl shadow-[0_20px_40px_-10px_var(--color-primary)] flex items-center gap-3 transition-shadow"
           >
-            <Rocket size={20} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-            START YOUR JOURNEY
+            <Rocket size={20} />
+            ACTIVATE PROTOCOL
           </motion.button>
         )}
       </motion.div>
@@ -148,191 +148,203 @@ export default function HomeDashboard() {
         {/* Main Focus / Hero (Spans 2x2) */}
         <motion.div 
           variants={item} 
-          className="md:col-span-2 md:row-span-2 glass-premium rounded-[2.5rem] p-8 relative overflow-hidden flex flex-col justify-between min-h-[320px]"
+          className="md:col-span-2 md:row-span-2 image-card min-h-[420px] group"
         >
-          <div className="relative z-10 space-y-4">
-            <div className="flex items-center gap-3">
-              <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border ${
-                isRestDay ? 'border-tertiary/30 text-tertiary bg-tertiary/5' : 'border-primary/30 text-primary bg-primary/5'
-              }`}>
-                {isRestDay ? 'RECOVERY PHASE' : 'ACTIVE PHASE'}
-              </span>
-              <span className="text-white/40 text-[10px] font-bold uppercase tracking-widest">Protocol Week 1</span>
-            </div>
-            
-            <h2 className="font-headline text-5xl md:text-6xl font-black tracking-tighter leading-[0.9] max-w-md">
-              {plan.workoutTitle}
-            </h2>
-            
-            <p className="text-on-surface-variant font-medium flex items-center gap-4 flex-wrap text-sm pt-2">
-              {!isRestDay ? (
-                <>
-                  <span className="flex items-center gap-1.5 bg-white/5 px-3 py-1.5 rounded-full">
-                    <Clock size={14} className="text-primary" /> {plan.workoutDuration}
-                  </span>
-                  <span className="flex items-center gap-1.5 bg-white/5 px-3 py-1.5 rounded-full">
-                    <Zap size={14} className="text-primary" /> {plan.primaryFocus}
-                  </span>
-                </>
-              ) : (
-                <span className="flex items-center gap-2 bg-tertiary/5 text-tertiary px-4 py-2 rounded-full border border-tertiary/10">
-                  <Moon size={16} /> Rest deeply & log 5k steps
+          {/* Background Image */}
+          <motion.img 
+            initial={{ scale: 1.1, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 1.5, ease: [0.23, 1, 0.32, 1] }}
+            src="/assets/images/hero.png" 
+            className="absolute inset-0 w-full h-full object-cover grayscale-[0.2] transition-transform duration-700 group-hover:scale-105"
+            alt="Training Hero"
+          />
+          <div className="absolute inset-0 image-overlay" />
+          
+          <div className="relative z-10 p-10 h-full flex flex-col justify-between">
+            <div className="space-y-6">
+              <div className="flex items-center gap-4">
+                <span className={`px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-[0.2em] border ${
+                  isRestDay ? 'border-tertiary text-tertiary bg-tertiary/10' : 'border-primary text-primary bg-primary/10'
+                }`}>
+                  {isRestDay ? 'RECOVERY' : 'PERFORMANCE'}
                 </span>
-              )}
-            </p>
-          </div>
+                <span className="text-white/60 text-[10px] font-bold uppercase tracking-[0.2em]">WK 01 / DAY 0{new Date().getDay() || 7}</span>
+              </div>
+              
+              <h2 className="font-headline text-6xl md:text-7xl font-black tracking-tighter leading-[0.85] text-white">
+                {plan.workoutTitle.toUpperCase()}
+              </h2>
+              
+              <div className="flex items-center gap-6 flex-wrap pt-4">
+                {!isRestDay ? (
+                  <>
+                    <div className="flex flex-col">
+                      <span className="text-[10px] font-black uppercase text-white/40 tracking-widest">Duration</span>
+                      <span className="font-headline font-bold text-xl text-white flex items-center gap-2">
+                         {plan.workoutDuration} <Clock size={16} className="text-primary" />
+                      </span>
+                    </div>
+                    <div className="flex flex-col border-l border-white/10 pl-6">
+                      <span className="text-[10px] font-black uppercase text-white/40 tracking-widest">Focus Area</span>
+                      <span className="font-headline font-bold text-xl text-white flex items-center gap-2">
+                        {plan.primaryFocus} <Zap size={16} className="text-primary" />
+                      </span>
+                    </div>
+                  </>
+                ) : (
+                  <div className="bg-tertiary/20 text-tertiary px-6 py-3 rounded-2xl border border-tertiary/20 flex items-center gap-3">
+                    <Moon size={20} />
+                    <span className="font-headline font-bold">DEEP RECOVERY ACTIVE</span>
+                  </div>
+                )}
+              </div>
+            </div>
 
-          <div className="relative z-10 pt-6">
-            <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => setActiveView('training')}
-              className="w-full md:w-auto kinetic-gradient text-on-primary-fixed font-headline font-black px-10 py-5 rounded-3xl flex items-center justify-center gap-3 shadow-xl transition-all"
-            >
-              {isRestDay ? 'VIEW RECOVERY TASKS' : 'INITIALIZE WORKOUT'}
-              <ChevronRight size={24} />
-            </motion.button>
+            <div className="pt-8">
+              <motion.button
+                whileHover={{ scale: 1.02, x: 5 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => setActiveView('training')}
+                className="w-full md:w-auto bg-white text-black font-headline font-black px-12 py-5 rounded-full flex items-center justify-center gap-3 shadow-2xl transition-all"
+              >
+                {isRestDay ? 'RECOVERY PROTOCOL' : 'BEGIN TRAINING'}
+                <ChevronRight size={24} />
+              </motion.button>
+            </div>
           </div>
-
-          {/* Decorative Gradients */}
-          <div className="absolute -right-20 -top-20 w-80 h-80 bg-primary/20 blur-[100px] rounded-full" />
-          <div className="absolute -left-20 -bottom-20 w-80 h-80 bg-secondary/15 blur-[100px] rounded-full" />
         </motion.div>
 
-        {/* Weekly Progress Card (Vertical Rectangle) */}
-        <motion.div variants={item} className="md:row-span-2 glass-premium rounded-[2.5rem] p-6 flex flex-col justify-between">
-          <div className="flex items-center justify-between mb-6">
-            <h4 className="font-headline font-bold text-on-surface">Weekly Flow</h4>
-            <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center">
-              <ChevronRight size={14} className="text-on-surface-variant" />
+        {/* Weekly Progress Card */}
+        <motion.div variants={item} className="md:row-span-2 solid-card-elevated rounded-[2.5rem] p-8 flex flex-col justify-between">
+          <div className="flex items-center justify-between mb-8">
+            <h4 className="font-headline text-xl font-black text-on-surface">FLOW</h4>
+            <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center border border-white/5">
+              <TrendingUp size={16} className="text-primary" />
             </div>
           </div>
           
-          <div className="space-y-2 flex-1 outline-none">
+          <div className="space-y-3 flex-1">
             {weekDates.map((d) => (
               <div 
                 key={d.day} 
-                className={`flex items-center justify-between p-3 rounded-2xl transition-all ${
-                  d.isToday ? 'bg-primary/20 border border-primary/20 shadow-lg' : d.isPast ? 'bg-white/5' : 'opacity-40'
+                className={`flex items-center justify-between p-4 rounded-2xl transition-all ${
+                  d.isToday 
+                    ? 'bg-primary text-on-primary shadow-[0_10px_20px_-5px_var(--color-primary)]' 
+                    : d.isPast ? 'bg-white/[0.03] opacity-60' : 'border border-outline'
                 }`}
               >
-                <div className="flex items-center gap-3">
-                  <span className={`text-[10px] font-black w-8 text-center ${d.isToday ? 'text-primary' : 'text-outline'}`}>
+                <div className="flex items-center gap-4">
+                  <span className={`text-[10px] font-black w-8 text-center ${d.isToday ? 'text-white' : 'text-on-surface-variant'}`}>
                     {d.day.toUpperCase()}
                   </span>
-                  <span className="font-headline font-bold text-sm">{d.date}</span>
+                  <span className="font-headline font-bold text-lg">{d.date}</span>
                 </div>
-                {d.isToday && <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />}
-                {d.isPast && <Zap size={12} className="text-secondary" fill="currentColor" />}
+                {d.isToday ? <Flame size={18} fill="currentColor" /> : d.isPast && <Zap size={14} className="text-secondary" fill="currentColor" />}
               </div>
             ))}
           </div>
         </motion.div>
 
-        {/* Hydration (Square) */}
-        <motion.div variants={item} className="glass rounded-[2rem] p-6 flex flex-col items-center justify-between group">
-          <div className="w-full flex justify-between items-start">
-            <h4 className="text-[10px] uppercase font-bold tracking-widest text-on-surface-variant">Hydration</h4>
-            <Droplets size={16} className="text-tertiary" />
+        {/* Hydration */}
+        <motion.div variants={item} className="solid-card rounded-[2.5rem] p-8 flex flex-col items-center justify-between group">
+          <div className="w-full flex justify-between items-start mb-4">
+            <h4 className="text-[10px] uppercase font-black tracking-[0.2em] text-on-surface-variant">Hydration</h4>
+            <Droplets size={18} className="text-tertiary" />
           </div>
           <RadialProgress 
             progress={waterProgress} 
-            size={110} 
-            color="#2fd9f4"
+            size={130} 
+            color="var(--color-tertiary)"
             label={waterCount.toString()}
             sublabel="Glasses"
           />
-          <div className="flex gap-2">
+          <div className="flex gap-4 mt-6">
             <button 
               onClick={() => setWaterCount(Math.max(0, waterCount - 1))}
-              className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors"
+              className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center hover:bg-white/10 transition-all border border-white/5"
             >
-              <span className="material-symbols-outlined text-sm">remove</span>
+              <span className="material-symbols-outlined text-xl">remove</span>
             </button>
             <button 
               onClick={() => setWaterCount(waterCount + 1)}
-              className="w-8 h-8 rounded-full bg-tertiary/20 text-tertiary flex items-center justify-center hover:bg-tertiary/30 transition-colors"
+              className="w-10 h-10 rounded-xl bg-tertiary text-on-tertiary flex items-center justify-center hover:scale-110 transition-all shadow-lg"
             >
-              <span className="material-symbols-outlined text-sm font-bold">add</span>
+              <span className="material-symbols-outlined text-xl font-bold">add</span>
             </button>
           </div>
         </motion.div>
 
-        {/* Steps (Square) */}
-        <motion.div variants={item} className="glass rounded-[2rem] p-6 flex flex-col items-center justify-between">
-          <div className="w-full flex justify-between items-start">
-            <h4 className="text-[10px] uppercase font-bold tracking-widest text-on-surface-variant">Activity</h4>
-            <Footprints size={16} className="text-primary" />
-          </div>
-          <RadialProgress 
-            progress={84} 
-            size={110} 
-            color="#ddb7ff"
-            label="8.4k"
-            sublabel="Steps"
-          />
-          <p className="text-[9px] font-bold text-primary/60 uppercase tracking-tighter">Goal: 10,000</p>
-        </motion.div>
-
-        {/* Calories (Square) */}
-        <motion.div variants={item} className="glass rounded-[2rem] p-6 flex flex-col items-center justify-between">
-          <div className="w-full flex justify-between items-start">
-            <h4 className="text-[10px] uppercase font-bold tracking-widest text-on-surface-variant">Metabolic</h4>
-            <Flame size={16} className="text-secondary" />
+        {/* Metabolic */}
+        <motion.div variants={item} className="solid-card rounded-[2.5rem] p-8 flex flex-col items-center justify-between">
+          <div className="w-full flex justify-between items-start mb-4">
+            <h4 className="text-[10px] uppercase font-black tracking-[0.2em] text-on-surface-variant">Metabolic</h4>
+            <Flame size={18} className="text-secondary" />
           </div>
           <RadialProgress 
             progress={65} 
-            size={110} 
-            color="#ffb0cd"
+            size={130} 
+            color="var(--color-secondary)"
             label="642"
-            sublabel="kCal"
+            sublabel="kCal Burn"
           />
-          <p className="text-[9px] font-bold text-secondary/60 uppercase tracking-tighter">Active Burn</p>
+          <p className="text-[10px] font-black text-secondary uppercase tracking-widest mt-6">ACTIVE PHASE</p>
         </motion.div>
 
-        {/* Nutrition Preview (Spans 3 cols on desktop) */}
+        {/* Nutrition Preview */}
         <motion.div 
+          whileHover={{ scale: 0.99 }}
           variants={item} 
           onClick={() => setActiveView('fuel')}
-          className="md:col-span-3 glass-premium rounded-[2.5rem] p-7 flex flex-col md:flex-row items-center gap-8 cursor-pointer hover:bg-white/[0.04] transition-all group"
+          className="md:col-span-3 image-card min-h-[220px] cursor-pointer flex flex-col md:flex-row items-center gap-10 group"
         >
-          <div className="shrink-0">
+          <img 
+            src="/assets/images/fuel.png" 
+            className="absolute inset-0 w-full h-full object-cover grayscale-[0.3] opacity-40 transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0 group-hover:opacity-60" 
+            alt="Nutrition"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent" />
+          
+          <div className="relative z-10 p-10 flex flex-col md:flex-row items-center gap-10 w-full font-headline">
              <RadialProgress 
               progress={78} 
-              size={120} 
-              color="#b76dff"
+              size={140} 
+              color="var(--color-primary)"
               label="1.4k"
-              sublabel="kCal Left"
-              icon={<UtensilsCrossed size={14} className="text-primary/60 mb-1" />}
+              sublabel="Left"
             />
-          </div>
-          <div className="flex-1 w-full space-y-5">
-            <div className="flex items-center justify-between">
-              <h4 className="font-headline font-bold text-on-surface">Daily Fuel Status</h4>
-              <span className="text-xs font-bold text-primary group-hover:translate-x-1 transition-transform flex items-center gap-1">
-                ADJUST MACROS <ChevronRight size={14} />
-              </span>
-            </div>
-            <div className="grid grid-cols-3 gap-4">
-              {[
-                { label: 'Protien', val: '142g', color: 'bg-primary' },
-                { label: 'Carbs', val: '210g', color: 'bg-tertiary' },
-                { label: 'Fats', val: '45g', color: 'bg-secondary' }
-              ].map(m => (
-                <div key={m.label} className="space-y-2">
-                  <div className="flex justify-between text-[10px] font-black uppercase tracking-widest text-on-surface-variant">
-                    <span>{m.label}</span>
-                    <span>{m.val}</span>
-                  </div>
-                  <div className="h-1 bg-white/5 rounded-full overflow-hidden">
-                    <motion.div 
-                      initial={{ width: 0 }}
-                      animate={{ width: '70%' }}
-                      className={`h-full ${m.color}`}
-                    />
-                  </div>
+            <div className="flex-1 w-full space-y-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h4 className="text-3xl font-black text-white tracking-tighter italic">NUTRITION STRATEGY</h4>
+                  <p className="text-on-surface-variant font-bold tracking-wide uppercase text-xs mt-1">High Performance Diet - Week 1</p>
                 </div>
-              ))}
+                <div className="hidden md:flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full border border-white/5">
+                  <span className="text-[10px] font-black text-white">ADJUST PLAN</span>
+                  <ChevronRight size={14} className="text-white" />
+                </div>
+              </div>
+              <div className="grid grid-cols-3 gap-6">
+                {[
+                  { label: 'Protien', val: '142g', color: 'bg-primary' },
+                  { label: 'Carbs', val: '210g', color: 'bg-tertiary' },
+                  { label: 'Fats', val: '45g', color: 'bg-secondary' }
+                ].map(m => (
+                  <div key={m.label} className="space-y-3">
+                    <div className="flex justify-between items-end">
+                      <span className="text-[9px] font-black uppercase tracking-[0.2em] text-on-surface-variant">{m.label}</span>
+                      <span className="text-sm font-black text-white">{m.val}</span>
+                    </div>
+                    <div className="h-1.5 bg-white/10 rounded-full overflow-hidden">
+                      <motion.div 
+                        initial={{ width: 0 }}
+                        animate={{ width: '70%' }}
+                        className={`h-full ${m.color} shadow-[0_0_10px_currentColor]`}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </motion.div>

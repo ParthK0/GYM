@@ -15,11 +15,11 @@ function MacroDonut({ protein, carbs, fats }: { protein: number; carbs: number; 
     <div className="relative w-48 h-48 flex items-center justify-center">
       <svg viewBox="0 0 100 100" className="w-full h-full -rotate-90">
         {/* Fats (Pink) */}
-        <circle cx="50" cy="50" r="40" fill="transparent" stroke="#ffb0cd" strokeWidth="12" strokeDasharray={`${fPct} ${100 - fPct}`} strokeDashoffset="-0" strokeLinecap="round" />
+        <circle cx="50" cy="50" r="40" fill="transparent" stroke="var(--color-secondary)" strokeWidth="12" strokeDasharray={`${fPct} ${100 - fPct}`} strokeDashoffset="-0" strokeLinecap="round" />
         {/* Carbs (Cyan) */}
-        <circle cx="50" cy="50" r="40" fill="transparent" stroke="#2fd9f4" strokeWidth="12" strokeDasharray={`${cPct} ${100 - cPct}`} strokeDashoffset={`-${fPct}`} strokeLinecap="round" />
+        <circle cx="50" cy="50" r="40" fill="transparent" stroke="var(--color-tertiary)" strokeWidth="12" strokeDasharray={`${cPct} ${100 - cPct}`} strokeDashoffset={`-${fPct}`} strokeLinecap="round" />
         {/* Protein (Purple) */}
-        <circle cx="50" cy="50" r="40" fill="transparent" stroke="#b76dff" strokeWidth="12" strokeDasharray={`${pPct} ${100 - pPct}`} strokeDashoffset={`-${fPct + cPct}`} strokeLinecap="round" />
+        <circle cx="50" cy="50" r="40" fill="transparent" stroke="var(--color-primary)" strokeWidth="12" strokeDasharray={`${pPct} ${100 - pPct}`} strokeDashoffset={`-${fPct + cPct}`} strokeLinecap="round" />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
          <span className="text-[10px] font-black text-on-surface-variant uppercase tracking-widest leading-none mb-1">Total</span>
@@ -90,7 +90,7 @@ export default function FuelView() {
         </div>
 
         {/* Day Selection Bento Row */}
-        <div className="flex items-center gap-1.5 glass p-1.5 rounded-[2rem] overflow-x-auto scrollbar-hide shrink-0 shadow-lg">
+        <div className="flex items-center gap-2 solid-card p-2 rounded-[2rem] overflow-x-auto scrollbar-hide shrink-0 shadow-xl shadow-black/20">
           {weeklyPlan.map((day: any, idx: number) => (
             <motion.button
               key={day.id}
@@ -99,7 +99,7 @@ export default function FuelView() {
               onClick={() => setSelectedDayIndex(idx)}
               className={`px-6 py-3 rounded-2xl text-[10px] font-black tracking-widest transition-all whitespace-nowrap uppercase ${
                 selectedDayIndex === idx
-                  ? 'kinetic-gradient text-on-primary-fixed shadow-md'
+                  ? 'bg-primary text-on-primary shadow-lg shadow-primary/20'
                   : 'text-on-surface-variant hover:bg-white/5'
               }`}
             >
@@ -114,7 +114,7 @@ export default function FuelView() {
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="lg:col-span-2 glass-premium rounded-[2.5rem] p-8 flex flex-col md:flex-row items-center gap-10"
+          className="lg:col-span-2 solid-card-elevated rounded-[2.5rem] p-8 flex flex-col md:flex-row items-center gap-10"
         >
           <div className="shrink-0 relative">
              <MacroDonut 
@@ -175,7 +175,7 @@ export default function FuelView() {
            <motion.div 
              initial={{ opacity: 0, scale: 0.9 }}
              animate={{ opacity: 1, scale: 1 }}
-             className="glass rounded-[2.5rem] p-8 flex flex-col items-center justify-between text-center min-h-[220px]"
+             className="solid-card rounded-[2.5rem] p-8 flex flex-col items-center justify-between text-center min-h-[220px]"
            >
               <div className="w-full flex justify-between items-start mb-2">
                  <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-on-surface-variant">Intake Status</h4>
@@ -199,7 +199,7 @@ export default function FuelView() {
            <motion.div 
              initial={{ opacity: 0, y: 10 }}
              animate={{ opacity: 1, y: 0 }}
-             className="glass rounded-[2rem] p-6 bg-primary/5 border-primary/10 relative overflow-hidden"
+             className="solid-card rounded-[2rem] p-6 bg-primary/5 border-primary/10 relative overflow-hidden"
            >
               <div className="flex items-start gap-4 relative z-10">
                 <div className="p-3 rounded-2xl bg-primary/20 text-primary">
@@ -240,7 +240,7 @@ export default function FuelView() {
                 className={`relative group flex gap-6 items-start rounded-[2.5rem] p-6 transition-all border ${
                   meal.completed 
                     ? 'bg-primary/5 border-primary/20 opacity-70' 
-                    : 'glass border-white/5 hover:border-white/10'
+                    : 'solid-card border-outline hover:border-white/10'
                 }`}
               >
                 {/* Visual Connector / Number */}

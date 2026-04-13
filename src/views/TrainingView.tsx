@@ -36,7 +36,7 @@ function RestTimer({ seconds, onComplete }: { seconds: number; onComplete: () =>
       exit={{ y: 100, opacity: 0 }}
       className="fixed bottom-24 md:bottom-8 left-1/2 -translate-x-1/2 z-40 w-[90%] max-w-sm"
     >
-      <div className="glass-premium rounded-3xl p-6 neon-glow-primary border-primary/20">
+      <div className="solid-card-elevated rounded-3xl p-6 border-primary/20 bg-background/80 backdrop-blur-3xl shadow-[0_40px_80px_-20px_rgba(0,0,0,0.8)]">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2 text-primary">
             <Timer size={20} className="animate-pulse" />
@@ -142,7 +142,7 @@ function FocusWorkoutOverlay({
       <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mt-12">
         {/* Visual Phase */}
         <div className="space-y-6">
-          <div className="aspect-video glass-premium rounded-[2.5rem] overflow-hidden relative border-white/10 shadow-2xl">
+          <div className="aspect-video image-card shadow-2xl">
             {exercise.imageUrl ? (
               <img src={exercise.imageUrl} alt={exercise.name} className="w-full h-full object-cover" />
             ) : (
@@ -157,7 +157,7 @@ function FocusWorkoutOverlay({
             </div>
           </div>
           
-          <div className="glass p-6 rounded-3xl">
+          <div className="solid-card p-6 rounded-3xl">
             <h4 className="text-[10px] font-black text-tertiary uppercase tracking-widest mb-2">Instructions</h4>
             <p className="text-sm text-white/70 leading-relaxed font-medium">{exercise.instructions}</p>
           </div>
@@ -202,7 +202,7 @@ function FocusWorkoutOverlay({
               const si = currentSetIndex !== -1 ? currentSetIndex : exercise.sets.length - 1;
               onSetComplete(exercise.id, si, parseFloat(weight || '0'), parseInt(reps || '0'));
             }}
-            className="w-full max-w-sm kinetic-gradient text-on-primary-fixed font-headline font-black py-6 rounded-3xl shadow-[0_0_50px_-10px_rgba(183,109,255,0.6)] flex items-center justify-center gap-3 text-xl"
+            className="w-full max-w-sm kinetic-gradient text-on-primary font-headline font-black py-6 rounded-3xl shadow-[0_20px_40px_-10px_var(--color-primary)] flex items-center justify-center gap-3 text-xl"
           >
             LOG PERFORMANCE <Check size={28} strokeWidth={3} />
           </motion.button>
@@ -246,8 +246,8 @@ function ExerciseCard({
       layout
       className={`rounded-[2rem] overflow-hidden transition-all duration-300 border ${
         allDone 
-          ? 'bg-primary/10 border-primary/20 shadow-[0_0_20px_rgba(183,109,255,0.1)]' 
-          : 'glass border-white/5 hover:border-white/15'
+          ? 'bg-primary/10 border-primary/20 shadow-[0_10px_30px_-5px_rgba(183,109,255,0.1)]' 
+          : 'solid-card hover:border-white/15'
       }`}
     >
       {/* Header */}
@@ -353,7 +353,7 @@ function ExerciseCard({
                   <motion.div
                     key={set.id}
                     className={`grid grid-cols-[1fr_80px_70px_60px] gap-3 items-center px-4 py-3 rounded-2xl transition-all ${
-                      set.completed ? 'bg-primary/15' : 'glass bg-white/[0.02]'
+                      set.completed ? 'bg-primary/20' : 'solid-card bg-white/[0.01]'
                     }`}
                   >
                     <div className="flex flex-col">
@@ -491,7 +491,7 @@ export default function TrainingView() {
           {!isRestDay && !isFocusMode && (
             <motion.div 
               layout 
-              className="glass p-6 rounded-[2.5rem] flex flex-col md:flex-row items-center gap-6"
+              className="solid-card p-6 rounded-[2.5rem] flex flex-col md:flex-row items-center gap-6"
             >
               <div className="relative w-16 h-16 flex items-center justify-center shrink-0">
                  <svg className="w-full h-full transform -rotate-90">
@@ -528,7 +528,7 @@ export default function TrainingView() {
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="glass rounded-[2rem] p-6 border-tertiary/20 bg-tertiary/5 relative overflow-hidden"
+              className="solid-card rounded-[2rem] p-6 border-tertiary/20 bg-background/40 relative overflow-hidden"
             >
               <div className="flex items-center gap-5 relative z-10">
                 <div className="w-14 h-14 rounded-2xl bg-tertiary/20 flex items-center justify-center shrink-0 shadow-inner">
@@ -549,7 +549,7 @@ export default function TrainingView() {
 
           {/* Rest Day */}
           {isRestDay && (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="glass-premium rounded-[3rem] p-12 text-center space-y-6 relative overflow-hidden">
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="solid-card-elevated rounded-[3rem] p-12 text-center space-y-6 relative overflow-hidden">
               <div className="w-24 h-24 rounded-[2rem] kinetic-gradient flex items-center justify-center mx-auto shadow-2xl">
                 <Moon size={48} className="text-on-primary-fixed" />
               </div>
@@ -597,7 +597,7 @@ export default function TrainingView() {
               key={day.id}
               whileHover={{ scale: 1.01 }}
               whileTap={{ scale: 0.98 }}
-              className={`glass rounded-[2rem] p-6 transition-all ${day.id === plan.id ? 'border-primary/40 bg-primary/5 neon-glow-primary' : 'border-white/5'}`}
+              className={`solid-card rounded-[2rem] p-6 transition-all ${day.id === plan.id ? 'border-primary bg-primary/5 shadow-xl shadow-primary/5' : 'border-outline'}`}
             >
               <div className="flex flex-col h-full justify-between gap-6">
                 <div className="flex items-center gap-4">
