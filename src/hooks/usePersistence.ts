@@ -9,8 +9,19 @@ type PersistenceKey =
 
 export function usePersistence<T>(key: PersistenceKey, defaultValue: T) {
   const [data, setData] = useState<T>(() => {
-    const local = localStorage.getItem(key);
-    return local ? JSON.parse(local) : defaultValue;
+    try {
+      const local = localStorage.getItem(key);
+      if (!local) return defaultValue;
+      return JSON.parse(local) as T;
+    } catch (error) {
+      console.warn(`Invalid persisted value for ${key}. Resetting to default.`, error);
+      try {
+        localStorage.removeItem(key);
+      } catch {
+        // Ignore storage cleanup failures.
+      }
+      return defaultValue;
+    }
   });
   const [isSyncing, setIsSyncing] = useState(false);
 
@@ -48,7 +59,11 @@ export function usePersistence<T>(key: PersistenceKey, defaultValue: T) {
         : newData;
       
       // Save Local
-      localStorage.setItem(key, JSON.stringify(resolvedData));
+      try {
+        localStorage.setItem(key, JSON.stringify(resolvedData));
+      } catch (error) {
+        console.warn(`Failed to persist local value for ${key}.`, error);
+      }
 
       // Save Cloud (Async)
       if (isSupabaseConfigured) {
