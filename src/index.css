@@ -6,6 +6,9 @@
   --color-surface: #141418;
   --color-surface-elevated: #1c1c22;
   --color-surface-bright: #25252b;
+  --color-surface-container-low: #111115;
+  --color-surface-container-high: #1e1e24;
+  --color-surface-container-lowest: #0c0c0e;
   
   --color-on-background: #f5f5f7;
   --color-on-surface: #ececed;
@@ -14,6 +17,8 @@
   --color-primary: #8b5cf6; /* Solid Violet */
   --color-on-primary: #ffffff;
   --color-primary-container: #4c1d95;
+  --color-primary-fixed-dim: #7c3aed;
+  --color-on-primary-fixed: #ffffff;
   
   --color-secondary: #ec4899; /* Solid Pink */
   --color-on-secondary: #ffffff;
@@ -30,6 +35,34 @@
   --font-label: "Inter", sans-serif;
 }
 
+/* ─── Light Theme ─── */
+[data-theme="light"] {
+  --color-background: #f8f7ff;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #f0eef9;
+  --color-surface-bright: #e8e5f5;
+  --color-surface-container-low: #f4f3fb;
+  --color-surface-container-high: #eae8f4;
+  --color-surface-container-lowest: #faf9ff;
+
+  --color-on-background: #1a1a2e;
+  --color-on-surface: #1a1a2e;
+  --color-on-surface-variant: #64648c;
+
+  --color-primary: #7c3aed;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #ede9fe;
+
+  --color-secondary: #db2777;
+  --color-on-secondary: #ffffff;
+
+  --color-tertiary: #0891b2;
+  --color-on-tertiary: #ffffff;
+
+  --color-outline: #e2e0f0;
+  --color-error: #dc2626;
+}
+
 /* ─── Base Styles ─── */
 @layer base {
   body {
@@ -39,6 +72,7 @@
     min-height: 100dvh;
     padding-bottom: 8rem;
     -webkit-font-smoothing: antialiased;
+    transition: background-color 0.4s ease, color 0.4s ease;
   }
 }
 
@@ -50,6 +84,14 @@
     0 4px 6px -1px rgba(0, 0, 0, 0.4),
     0 2px 4px -2px rgba(0, 0, 0, 0.4),
     inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  transition: background-color 0.3s ease;
+}
+
+[data-theme="light"] .solid-card {
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.06),
+    0 2px 4px -2px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
 }
 
 @utility solid-card-elevated {
@@ -59,6 +101,37 @@
     0 20px 25px -5px rgba(0, 0, 0, 0.6),
     0 8px 10px -6px rgba(0, 0, 0, 0.6),
     inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  transition: background-color 0.3s ease;
+}
+
+[data-theme="light"] .solid-card-elevated {
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 
+    0 20px 25px -5px rgba(0, 0, 0, 0.08),
+    0 8px 10px -6px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+}
+
+@utility glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="light"] .glass {
+  background: rgba(124, 58, 237, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+@utility glass-premium {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(40px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="light"] .glass-premium {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 @utility image-overlay {
@@ -103,3 +176,60 @@
   animation: fluid-entrance 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
 }
 
+/* ─── PR Toast Animation ─── */
+@keyframes pr-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(251, 191, 36, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(251, 191, 36, 0.6), 0 0 60px rgba(251, 191, 36, 0.2); }
+}
+
+.pr-toast {
+  animation: pr-glow 1.5s ease-in-out infinite;
+}
+
+/* ─── Scrollbar Customization ─── */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ─── Light theme specific overrides ─── */
+[data-theme="light"] .text-white {
+  --tw-text-opacity: 1;
+}
+
+[data-theme="light"] .bg-black {
+  background-color: rgba(0, 0, 0, 0.9);
+}
+
+[data-theme="light"] .bg-white\/5 {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="light"] .bg-white\/10 {
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .border-white\/5 {
+  border-color: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .border-white\/10 {
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .text-white\/60 {
+  color: rgba(26, 26, 46, 0.6);
+}
+
+[data-theme="light"] .text-white\/40 {
+  color: rgba(26, 26, 46, 0.4);
+}

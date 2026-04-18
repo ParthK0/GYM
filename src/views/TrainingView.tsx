@@ -3,11 +3,93 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { 
   ChevronDown, ChevronUp, Check, Timer, Play, Pause, RotateCcw, 
   Zap, Dumbbell, Clock, Maximize2, Minimize2, ChevronLeft, ChevronRight,
-  BookOpen, Moon} from 'lucide-react';
+  BookOpen, Moon, Trophy} from 'lucide-react';
 import { getTodayPlan, weeklyPlan } from '../data/planData';
 import { useNavigation } from '../components/layout/AppLayout';
 import { usePersistence } from '../hooks/usePersistence';
-import type { WorkoutExercise } from '../types';
+import { useWorkoutHistory } from '../hooks/useWorkoutHistory';
+import { fireConfetti, fireSetConfetti, firePRConfetti } from '../lib/confetti';
+import { playSetComplete, playWorkoutComplete, playPRSound } from '../lib/sounds';
+import type { WorkoutExercise, CompletedSetLog, PersonalRecord } from '../types';
+
+/* ─────────── PR Toast Component ─────────── */
+function PRToast({ pr, onDismiss }: { pr: PersonalRecord; onDismiss: () => void }) {
+  useEffect(() => {
+    const timer = setTimeout(onDismiss, 5000);
+    return () => clearTimeout(timer);
+  }, [onDismiss]);
+
+  return (
+    <motion.div
+      initial={{ y: -100, opacity: 0, scale: 0.8 }}
+      animate={{ y: 0, opacity: 1, scale: 1 }}
+      exit={{ y: -100, opacity: 0, scale: 0.8 }}
+      className="fixed top-24 md:top-8 left-1/2 -translate-x-1/2 z-[200] pr-toast"
+      onClick={onDismiss}
+    >
+      <div className="bg-[#fbbf24]/10 border border-[#fbbf24]/30 backdrop-blur-xl rounded-3xl px-8 py-5 flex items-center gap-4 cursor-pointer">
+        <div className="w-12 h-12 rounded-2xl bg-[#fbbf24]/20 flex items-center justify-center">
+          <Trophy size={24} className="text-[#fbbf24]" />
+        </div>
+        <div>
+          <p className="text-[10px] font-black uppercase tracking-[0.3em] text-[#fbbf24]">New Personal Record!</p>
+          <p className="font-headline font-black text-lg text-white">{pr.exerciseName} — {pr.weight} kg</p>
+          {pr.previousBest && (
+            <p className="text-xs text-[#fbbf24]/70 font-bold">Previous: {pr.previousBest} kg (+{(pr.weight - pr.previousBest).toFixed(1)} kg)</p>
+          )}
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
+/* ─────────── Workout Complete Celebration ─────────── */
+function WorkoutCompleteOverlay({ onDismiss }: { onDismiss: () => void }) {
+  useEffect(() => {
+    fireConfetti();
+    playWorkoutComplete();
+  }, []);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-[150] bg-black/80 backdrop-blur-xl flex items-center justify-center p-6"
+      onClick={onDismiss}
+    >
+      <motion.div
+        initial={{ scale: 0.5, y: 50 }}
+        animate={{ scale: 1, y: 0 }}
+        transition={{ type: 'spring', damping: 15, stiffness: 200 }}
+        className="text-center space-y-8"
+        onClick={e => e.stopPropagation()}
+      >
+        <motion.div
+          animate={{ rotate: [0, -10, 10, -10, 10, 0] }}
+          transition={{ duration: 1, delay: 0.3 }}
+          className="text-8xl"
+        >
+          🏆
+        </motion.div>
+        <div className="space-y-3">
+          <h2 className="font-headline text-5xl md:text-7xl font-black text-white tracking-tighter">
+            WORKOUT <span className="text-primary italic">CRUSHED</span>
+          </h2>
+          <p className="text-on-surface-variant font-bold text-lg">Every set. Every rep. You showed up.</p>
+        </div>
+        <motion.button
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          onClick={onDismiss}
+          className="kinetic-gradient text-on-primary font-headline font-black px-12 py-5 rounded-3xl shadow-[0_20px_40px_-10px_var(--color-primary)] text-lg"
+        >
+          ACKNOWLEDGE GREATNESS
+        </motion.button>
+      </motion.div>
+    </motion.div>
+  );
+}
 
 /* ─────────── Rest Timer Component ─────────── */
 function RestTimer({ seconds, onComplete }: { seconds: number; onComplete: () => void }) {
@@ -79,6 +161,116 @@ function RestTimer({ seconds, onComplete }: { seconds: number; onComplete: () =>
         </div>
       </div>
     </motion.div>
+  );
+}
+
+/* ─────────── Standalone Timer / Stopwatch ─────────── */
+function StandaloneTimer() {
+  const [mode, setMode] = useState<'timer' | 'stopwatch'>('stopwatch');
+  const [elapsed, setElapsed] = useState(0);
+  const [isRunning, setIsRunning] = useState(false);
+  const [timerDuration, setTimerDuration] = useState(60);
+  const [timeLeft, setTimeLeft] = useState(60);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  useEffect(() => {
+    if (isRunning) {
+      intervalRef.current = setInterval(() => {
+        if (mode === 'stopwatch') {
+          setElapsed(prev => prev + 1);
+        } else {
+          setTimeLeft(prev => {
+            if (prev <= 1) {
+              setIsRunning(false);
+              playWorkoutComplete();
+              return 0;
+            }
+            return prev - 1;
+          });
+        }
+      }, 1000);
+    }
+    return () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+    };
+  }, [isRunning, mode]);
+
+  const reset = () => {
+    setIsRunning(false);
+    if (mode === 'stopwatch') setElapsed(0);
+    else setTimeLeft(timerDuration);
+  };
+
+  const displayTime = mode === 'stopwatch' ? elapsed : timeLeft;
+  const mins = Math.floor(displayTime / 60);
+  const secs = displayTime % 60;
+
+  return (
+    <div className="solid-card rounded-[2rem] p-6 space-y-4">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <Timer size={18} className="text-tertiary" />
+          <span className="text-[10px] font-black uppercase tracking-[0.2em] text-on-surface-variant">
+            {mode === 'stopwatch' ? 'Stopwatch' : 'Timer'}
+          </span>
+        </div>
+        <div className="flex items-center gap-1 bg-white/5 p-1 rounded-xl">
+          <button
+            onClick={() => { setMode('stopwatch'); reset(); }}
+            className={`px-3 py-1.5 rounded-lg text-[9px] font-black uppercase transition-all ${mode === 'stopwatch' ? 'bg-tertiary/20 text-tertiary' : 'text-on-surface-variant'}`}
+          >
+            Stopwatch
+          </button>
+          <button
+            onClick={() => { setMode('timer'); setTimeLeft(timerDuration); setIsRunning(false); }}
+            className={`px-3 py-1.5 rounded-lg text-[9px] font-black uppercase transition-all ${mode === 'timer' ? 'bg-tertiary/20 text-tertiary' : 'text-on-surface-variant'}`}
+          >
+            Timer
+          </button>
+        </div>
+      </div>
+
+      <div className="text-center py-4">
+        <p className="font-headline text-6xl font-black tabular-nums tracking-tighter text-on-surface">
+          {String(mins).padStart(2, '0')}:{String(secs).padStart(2, '0')}
+        </p>
+      </div>
+
+      {mode === 'timer' && !isRunning && timeLeft === timerDuration && (
+        <div className="flex items-center justify-center gap-3">
+          {[30, 45, 60, 90, 120].map(d => (
+            <button
+              key={d}
+              onClick={() => { setTimerDuration(d); setTimeLeft(d); }}
+              className={`px-3 py-2 rounded-xl text-xs font-black transition-all ${
+                timerDuration === d ? 'bg-tertiary/20 text-tertiary border border-tertiary/20' : 'bg-white/5 text-on-surface-variant'
+              }`}
+            >
+              {d}s
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div className="flex items-center justify-center gap-3">
+        <motion.button
+          whileTap={{ scale: 0.9 }}
+          onClick={() => setIsRunning(!isRunning)}
+          className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-all ${
+            isRunning ? 'bg-secondary/20 text-secondary border border-secondary/20' : 'bg-tertiary/20 text-tertiary border border-tertiary/20'
+          }`}
+        >
+          {isRunning ? <Pause size={24} /> : <Play size={24} />}
+        </motion.button>
+        <motion.button
+          whileTap={{ scale: 0.9 }}
+          onClick={reset}
+          className="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center text-on-surface-variant hover:bg-white/10 transition-all"
+        >
+          <RotateCcw size={20} />
+        </motion.button>
+      </div>
+    </div>
   );
 }
 
@@ -460,19 +652,27 @@ export default function TrainingView() {
   const [showRestTimer, setShowRestTimer] = useState(false);
   const [restSeconds, setRestSeconds] = useState(60);
   const [activeFocusExId, setActiveFocusExId] = useState<string | null>(null);
+  const [showCelebration, setShowCelebration] = useState(false);
+  const [prToast, setPrToast] = useState<PersonalRecord | null>(null);
+  const celebratedRef = useRef(false);
+
+  const { logWorkout, checkAndUpdatePRs } = useWorkoutHistory();
 
   // Sync state if the workout plan changes (e.g. new day)
   useEffect(() => {
-    // We check if the stored exercises belong to today's workout by comparing the title
-    // or if the stored exercises array is outdated
     const isNewWorkout = exercises.length > 0 && exercises[0].id.split('-')[0] !== plan.exercises[0]?.id.split('-')[0];
     
     if (isNewWorkout || (exercises.length === 0 && plan.exercises.length > 0)) {
       setExercises(plan.exercises);
+      celebratedRef.current = false;
     }
   }, [plan.exercises, exercises, setExercises]);
 
   const handleSetComplete = useCallback((exerciseId: string, setIndex: number, weight: number, reps: number) => {
+    // Sound effect
+    playSetComplete();
+    fireSetConfetti();
+
     setExercises((prev) =>
       prev.map((ex) => {
         if (ex.id !== exerciseId) return ex;
@@ -484,12 +684,31 @@ export default function TrainingView() {
         };
       })
     );
+
+    // Check for PRs
     const ex = exercises.find((e) => e.id === exerciseId);
+    if (ex && weight > 0) {
+      const setLog: CompletedSetLog = {
+        exerciseName: ex.name,
+        exerciseId: ex.id,
+        setIndex,
+        weight,
+        reps,
+        targetMuscle: ex.targetMuscle,
+      };
+      const newPRs = checkAndUpdatePRs([setLog]);
+      if (newPRs.length > 0) {
+        firePRConfetti();
+        playPRSound();
+        setPrToast(newPRs[0]);
+      }
+    }
+
     if (ex) {
       setRestSeconds(ex.restTimerSeconds);
       setShowRestTimer(true);
     }
-  }, [exercises]);
+  }, [exercises, checkAndUpdatePRs]);
 
   const totalSets = useMemo(() => exercises.reduce((acc, ex) => acc + ex.sets.length, 0), [exercises]);
   const completedSets = useMemo(() => exercises.reduce((acc, ex) => acc + ex.sets.filter((s) => s.completed).length, 0), [exercises]);
@@ -497,11 +716,62 @@ export default function TrainingView() {
   const isWorkoutDone = progress === 100 && totalSets > 0;
   const isRestDay = exercises.length === 0;
 
+  // Workout complete celebration
+  useEffect(() => {
+    if (isWorkoutDone && !celebratedRef.current) {
+      celebratedRef.current = true;
+      setShowCelebration(true);
+
+      // Log to workout history
+      const completedSetLogs: CompletedSetLog[] = [];
+      exercises.forEach(ex => {
+        ex.sets.forEach((s, i) => {
+          if (s.completed) {
+            completedSetLogs.push({
+              exerciseName: ex.name,
+              exerciseId: ex.id,
+              setIndex: i,
+              weight: s.weightUsed || 0,
+              reps: s.actualReps || 0,
+              targetMuscle: ex.targetMuscle,
+            });
+          }
+        });
+      });
+
+      const totalVolume = completedSetLogs.reduce((sum, log) => sum + (log.weight * log.reps), 0);
+
+      logWorkout({
+        id: `workout-${Date.now()}`,
+        date: new Date().toISOString(),
+        dayName: plan.dayName,
+        workoutTitle: plan.workoutTitle,
+        duration: plan.workoutDuration,
+        primaryFocus: plan.primaryFocus,
+        totalSets,
+        completedSets,
+        completedSetLogs,
+        totalVolume,
+      });
+    }
+  }, [isWorkoutDone, exercises, plan, totalSets, completedSets, logWorkout]);
+
   const activeFocusEx = useMemo(() => exercises.find(e => e.id === activeFocusExId), [exercises, activeFocusExId]);
   const currentExIndex = useMemo(() => exercises.findIndex(e => e.id === activeFocusExId), [exercises, activeFocusExId]);
 
   return (
     <div className={`space-y-8 ${isFocusMode ? 'p-0' : ''}`}>
+
+      {/* PR Toast */}
+      <AnimatePresence>
+        {prToast && <PRToast pr={prToast} onDismiss={() => setPrToast(null)} />}
+      </AnimatePresence>
+
+      {/* Workout Complete Celebration */}
+      <AnimatePresence>
+        {showCelebration && <WorkoutCompleteOverlay onDismiss={() => setShowCelebration(false)} />}
+      </AnimatePresence>
+
       {/* Header */}
       {!isFocusMode && (
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -576,6 +846,11 @@ export default function TrainingView() {
                 LOG FOCUS MODE <Maximize2 size={18} />
               </button>
             </motion.div>
+          )}
+
+          {/* Standalone Timer */}
+          {!isRestDay && !isFocusMode && (
+            <StandaloneTimer />
           )}
 
           {/* Cardio View */}
@@ -723,4 +998,3 @@ export default function TrainingView() {
     </div>
   );
 }
-

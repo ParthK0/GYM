@@ -71,4 +71,50 @@ export interface BiWeeklyMeasurementLog {
   sidePhotoUrl: string | null;
 }
 
-export type ViewId = 'home' | 'training' | 'fuel' | 'analytics' | 'library';
+/* ─── NEW: Workout History Types ─── */
+export interface CompletedSetLog {
+  exerciseName: string;
+  exerciseId: string;
+  setIndex: number;
+  weight: number;
+  reps: number;
+  targetMuscle: string;
+}
+
+export interface WorkoutHistoryEntry {
+  id: string;
+  date: string; // ISO date string
+  dayName: string;
+  workoutTitle: string;
+  duration: string;
+  primaryFocus: string;
+  totalSets: number;
+  completedSets: number;
+  completedSetLogs: CompletedSetLog[];
+  totalVolume: number; // weight × reps across all sets
+}
+
+export interface PersonalRecord {
+  exerciseName: string;
+  weight: number;
+  reps: number;
+  date: string;
+  previousBest: number | null;
+}
+
+export interface WeightLogEntry {
+  date: string;
+  weight: number;
+}
+
+export interface ProgressPhoto {
+  id: string;
+  date: string;
+  week: number;
+  dataUrl: string; // base64 data URL
+  label: string;
+}
+
+export type ThemeMode = 'dark' | 'light';
+
+export type ViewId = 'home' | 'training' | 'fuel' | 'analytics' | 'library' | 'history';

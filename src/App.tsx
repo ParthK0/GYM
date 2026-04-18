@@ -4,6 +4,7 @@ import TrainingView from './views/TrainingView';
 import FuelView from './views/FuelView';
 import AnalyticsView from './views/AnalyticsView';
 import LibraryView from './views/LibraryView';
+import HistoryView from './views/HistoryView';
 import type { ViewId } from './types';
 
 function renderView(viewId: ViewId) {
@@ -18,6 +19,8 @@ function renderView(viewId: ViewId) {
       return <AnalyticsView />;
     case 'library':
       return <LibraryView />;
+    case 'history':
+      return <HistoryView />;
     default:
       return <HomeDashboard />;
   }

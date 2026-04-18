@@ -6,6 +6,7 @@ import { getTodayPlan, USER_PROFILE } from '../data/planData';
 import { useNavigation } from '../components/layout/AppLayout';
 import { usePersistence } from '../hooks/usePersistence';
 import RadialProgress from '../components/ui/RadialProgress';
+import { playWaterDrop } from '../lib/sounds';
 
 /* ─────────── Helpers ─────────── */
 function getWeekDates() {
@@ -263,7 +264,7 @@ export default function HomeDashboard() {
               <span className="material-symbols-outlined text-xl">remove</span>
             </button>
             <button 
-              onClick={() => setWaterCount(waterCount + 1)}
+              onClick={() => { setWaterCount(waterCount + 1); playWaterDrop(); }}
               className="w-10 h-10 rounded-xl bg-tertiary text-on-tertiary flex items-center justify-center hover:scale-110 transition-all shadow-lg"
             >
               <span className="material-symbols-outlined text-xl font-bold">add</span>

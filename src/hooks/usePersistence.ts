@@ -5,7 +5,12 @@ type PersistenceKey =
   | 'elevate-water-today' 
   | 'elevate-streak-start' 
   | 'elevate-active-view'
-  | 'elevate-workout-progress';
+  | 'elevate-workout-progress'
+  | 'elevate-theme'
+  | 'elevate-workout-history'
+  | 'elevate-personal-records'
+  | 'elevate-weight-logs'
+  | 'elevate-progress-photos';
 
 export function usePersistence<T>(key: PersistenceKey, defaultValue: T) {
   const [data, setData] = useState<T>(() => {

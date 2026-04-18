@@ -2,7 +2,8 @@ import { useState, createContext, useContext } from 'react';
 import type { ReactNode } from 'react';
 import type { ViewId } from '../../types';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Home, Dumbbell, UtensilsCrossed, TrendingUp, BookOpen } from 'lucide-react';
+import { Home, Dumbbell, UtensilsCrossed, TrendingUp, BookOpen, History, Sun, Moon } from 'lucide-react';
+import { useTheme } from '../../hooks/useTheme';
 
 interface NavigationContextType {
   activeView: ViewId;
@@ -25,6 +26,7 @@ const navItems: { id: ViewId; label: string; icon: typeof Home }[] = [
   { id: 'training', label: 'Training', icon: Dumbbell },
   { id: 'fuel', label: 'Fuel', icon: UtensilsCrossed },
   { id: 'analytics', label: 'Progress', icon: TrendingUp },
+  { id: 'history', label: 'History', icon: History },
   { id: 'library', label: 'Library', icon: BookOpen },
 ];
 
@@ -53,13 +55,13 @@ function BottomNav({ activeView, setActiveView }: { activeView: ViewId; setActiv
               key={item.id}
               whileTap={{ scale: 0.9 }}
               onClick={() => setActiveView(item.id)}
-              className={`relative flex flex-col items-center justify-center px-4 py-2 rounded-full transition-all duration-300 ${
+              className={`relative flex flex-col items-center justify-center px-3 py-2 rounded-full transition-all duration-300 ${
                 isActive
                   ? 'text-primary'
-                  : 'text-on-surface-variant hover:text-white'
+                  : 'text-on-surface-variant hover:text-on-surface'
               }`}
             >
-              <Icon size={20} strokeWidth={isActive ? 2.5 : 2} />
+              <Icon size={18} strokeWidth={isActive ? 2.5 : 2} />
               {isActive && (
                 <motion.div
                   layoutId="nav-indicator"
@@ -77,6 +79,8 @@ function BottomNav({ activeView, setActiveView }: { activeView: ViewId; setActiv
 
 /* ─────────── Sidebar (Desktop) ─────────── */
 function Sidebar({ activeView, setActiveView }: { activeView: ViewId; setActiveView: (v: ViewId) => void }) {
+  const { theme, toggleTheme } = useTheme();
+
   return (
     <aside className="hidden md:flex fixed left-0 top-0 h-full w-72 bg-surface/80 backdrop-blur-3xl border-r border-outline flex-col z-50">
       {/* Logo */}
@@ -118,6 +122,25 @@ function Sidebar({ activeView, setActiveView }: { activeView: ViewId; setActiveV
         })}
       </nav>
 
+      {/* Theme Toggle */}
+      <div className="px-4 mb-2">
+        <motion.button
+          whileTap={{ scale: 0.95 }}
+          onClick={toggleTheme}
+          className="w-full flex items-center gap-4 px-5 py-4 rounded-2xl text-on-surface-variant hover:text-on-surface hover:bg-white/[0.02] transition-all"
+        >
+          <motion.div
+            animate={{ rotate: theme === 'dark' ? 0 : 180 }}
+            transition={{ duration: 0.3 }}
+          >
+            {theme === 'dark' ? <Moon size={18} /> : <Sun size={18} className="text-[#fbbf24]" />}
+          </motion.div>
+          <span className="font-headline text-sm font-bold tracking-tight">
+            {theme === 'dark' ? 'Dark Mode' : 'Light Mode'}
+          </span>
+        </motion.button>
+      </div>
+
       {/* User Section */}
       <div className="p-4 m-4 rounded-3xl solid-card border-white/[0.03]">
         <div className="flex items-center gap-3">
@@ -136,12 +159,14 @@ function Sidebar({ activeView, setActiveView }: { activeView: ViewId; setActiveV
 
 /* ─────────── Top App Bar (Mobile) ─────────── */
 function TopAppBar() {
+  const { theme, toggleTheme } = useTheme();
+
   return (
     <motion.header
       initial={{ y: -60, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ delay: 0.1, type: 'spring', stiffness: 260, damping: 22 }}
-      className="md:hidden fixed top-0 w-full z-50 bg-background/50 backdrop-blur-xl border-b border-white/5 flex justify-between items-center px-6 py-4"
+      className="md:hidden fixed top-0 w-full z-50 bg-background/50 backdrop-blur-xl border-b border-outline flex justify-between items-center px-6 py-4"
     >
       <div className="flex items-center gap-3">
         <div className="w-10 h-10 rounded-full overflow-hidden border border-primary/20 bg-gradient-to-br from-primary-container to-secondary flex items-center justify-center">
@@ -156,12 +181,21 @@ function TopAppBar() {
           </p>
         </div>
       </div>
-      <motion.button
-        whileTap={{ scale: 0.9 }}
-        className="text-primary hover:text-primary-fixed-dim transition-colors"
-      >
-        <span className="material-symbols-outlined text-2xl">notifications</span>
-      </motion.button>
+      <div className="flex items-center gap-2">
+        <motion.button
+          whileTap={{ scale: 0.9 }}
+          onClick={toggleTheme}
+          className="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center"
+        >
+          {theme === 'dark' ? <Moon size={16} /> : <Sun size={16} className="text-[#fbbf24]" />}
+        </motion.button>
+        <motion.button
+          whileTap={{ scale: 0.9 }}
+          className="text-primary hover:text-primary-fixed-dim transition-colors"
+        >
+          <span className="material-symbols-outlined text-2xl">notifications</span>
+        </motion.button>
+      </div>
     </motion.header>
   );
 }
@@ -194,7 +228,7 @@ export default function AppLayout({ children }: AppLayoutProps) {
         {!isFocusMode && <Sidebar activeView={activeView} setActiveView={setActiveView} />}
 
         {/* Main Content Area */}
-        <main className={`transition-all duration-500 ${isFocusMode ? 'pt-0 pl-0 pb-0' : 'pt-20 md:pt-0 md:pl-64 pb-32 md:pb-8'}`}>
+        <main className={`transition-all duration-500 ${isFocusMode ? 'pt-0 pl-0 pb-0' : 'pt-20 md:pt-0 md:pl-72 pb-32 md:pb-8'}`}>
           <div className={`${isFocusMode ? 'max-w-none' : 'max-w-7xl mx-auto px-4 md:px-8 md:py-8'}`}>
             <AnimatePresence mode="wait">
               <motion.div
