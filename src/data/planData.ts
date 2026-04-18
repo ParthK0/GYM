@@ -287,13 +287,13 @@ const friday: DailyPlan = {
   primaryFocus: 'Glutes, Hamstrings, Quads',
   cardio: { name: 'Stationary Bike — Moderate', duration: '25 min', detail: 'Resistance 4–6 · RPM 65–75', imageUrl: '/exercises/stationary bike.jpg' },
   exercises: [
-    { id: 'fri-1', name: 'Romanian Deadlift (dumbbells)', targetSets: 4, targetRepsString: '10', restTimerSeconds: 90, instructions: 'Feet hip-width. Hinge at hips, push bum back. Feel hamstring stretch. Keep back FLAT.', proTip: 'Keep back FLAT always.', targetMuscle: 'Hamstrings · Glutes · Lower back', sets: genSets(4, 10), imageUrl: '/exercises/romanian deadlift.jpg', aiImageUrl: 'https://images.unsplash.com/photo-1517963879433-6ad2b056d712?w=800&q=80', detailedSteps: [
+    { id: 'fri-1', name: 'Romanian Deadlift (dumbbells)', targetSets: 4, targetRepsString: '10', restTimerSeconds: 90, instructions: 'Feet hip-width. Hinge at hips, push bum back. Feel hamstring stretch. Keep back FLAT.', proTip: 'Keep back FLAT always.', targetMuscle: 'Hamstrings · Glutes · Lower back', sets: genSets(4, 10), imageUrl: '/exercises/romanian deadlift.jpg', aiImageUrl: '/ai-exercises/rdl.png', detailedSteps: [
       "Stand with dumbbells in front of your thighs, feet hip-width apart.",
       "Hinge at your hips and push your glutes back as far as possible.",
       "Lower the weights slowly until you feel a deep stretch in your hamstrings.",
       "Squeeze your glutes and push your hips forward to stand back up."
     ] },
-    { id: 'fri-2', name: 'Smith Machine Hip Thrust', targetSets: 4, targetRepsString: '15', restTimerSeconds: 60, instructions: 'Shoulders on bench, bar across hips (use pad). Drive hips up, squeeze glutes hard at top. Hold 2 sec.', proTip: 'Hold 2 sec at top squeeze.', targetMuscle: 'Glutes', sets: genSets(4, 15), imageUrl: '/exercises/Smith Machine Hip Thrust.jpg', aiImageUrl: 'https://images.unsplash.com/photo-1594737625785-a49683bb5be3?w=800&q=80', detailedSteps: [
+    { id: 'fri-2', name: 'Smith Machine Hip Thrust', targetSets: 4, targetRepsString: '15', restTimerSeconds: 60, instructions: 'Shoulders on bench, bar across hips (use pad). Drive hips up, squeeze glutes hard at top. Hold 2 sec.', proTip: 'Hold 2 sec at top squeeze.', targetMuscle: 'Glutes', sets: genSets(4, 15), imageUrl: '/exercises/Smith Machine Hip Thrust.jpg', aiImageUrl: '/ai-exercises/smith_machine_hip_thrust.png', detailedSteps: [
       "Sit on the floor with your upper back against a bench and the bar across your hips.",
       "Drive through your heels to lift your hips toward the ceiling.",
       "Squeeze your glutes hard at the top and hold for 2 full seconds.",
@@ -311,25 +311,25 @@ const friday: DailyPlan = {
       "Hold the contraction at the peak for one full second.",
       "Lower the weight slowly under full control to the starting position."
     ] },
-    { id: 'fri-5', name: 'Donkey Kicks (bodyweight)', targetSets: 3, targetRepsString: '15 each leg', restTimerSeconds: 45, instructions: 'On hands and knees. Kick one leg back and up, squeeze glute at top. Keep hips level.', proTip: 'Progress to ankle weights at week 3.', targetMuscle: 'Glutes', sets: genSets(3, 15), imageUrl: '/exercises/donkey kicks.png', aiImageUrl: 'https://images.unsplash.com/photo-1594737625785-a419283bb5be3?auto=format&fit=crop&q=80&w=800', detailedSteps: [
+    { id: 'fri-5', name: 'Donkey Kicks (bodyweight)', targetSets: 3, targetRepsString: '15 each leg', restTimerSeconds: 45, instructions: 'On hands and knees. Kick one leg back and up, squeeze glute at top. Keep hips level.', proTip: 'Progress to ankle weights at week 3.', targetMuscle: 'Glutes', sets: genSets(3, 15), imageUrl: '/exercises/donkey kicks.png', aiImageUrl: '/ai-exercises/donkey_kicks.png', detailedSteps: [
       "Start on all fours with hands under shoulders and knees under hips.",
       "Keep one knee bent at 90 degrees and lift that leg up behind you.",
       "Squeeze your glutes hard at the top as if pushing your foot toward the ceiling.",
       "Lower back to the start without touching the knee to the floor."
     ] },
-    { id: 'fri-6', name: 'Step-Ups (bench or box)', targetSets: 3, targetRepsString: '10 each leg', restTimerSeconds: 60, instructions: 'Drive through the heel. Don\'t push off the floor leg. Full hip extension at top.', proTip: 'Drive through the heel.', targetMuscle: 'Quads · Glutes · Balance', sets: genSets(3, 10), imageUrl: '/exercises/step ups.jpg', aiImageUrl: 'https://images.unsplash.com/photo-1549476464-37392f71752a?auto=format&fit=crop&q=80&w=800', detailedSteps: [
+    { id: 'fri-6', name: 'Step-Ups (bench or box)', targetSets: 3, targetRepsString: '10 each leg', restTimerSeconds: 60, instructions: 'Drive through the heel. Don\'t push off the floor leg. Full hip extension at top.', proTip: 'Drive through the heel.', targetMuscle: 'Quads · Glutes · Balance', sets: genSets(3, 10), imageUrl: '/exercises/step ups.jpg', aiImageUrl: '/ai-exercises/step_ups.png', detailedSteps: [
       "Place one foot firmly on a stable bench or box.",
       "Drive through that heel to lift your entire body up until the leg is straight.",
       "Avoid pushing off with the foot on the floor; let the top leg do the work.",
       "Lower yourself back down with control, keeping your core engaged."
     ] },
-    { id: 'fri-7', name: 'Hip Abductor Machine', targetSets: 3, targetRepsString: '15', restTimerSeconds: 45, instructions: 'Push knees outward against resistance. Slow and controlled. Full range.', proTip: 'Targets pear-shape area.', targetMuscle: 'Outer thigh · Hip muscles', sets: genSets(3, 15), imageUrl: '/exercises/Leg Press (machine).jpg', aiImageUrl: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80', detailedSteps: [
+    { id: 'fri-7', name: 'Hip Abductor Machine', targetSets: 3, targetRepsString: '15', restTimerSeconds: 45, instructions: 'Push knees outward against resistance. Slow and controlled. Full range.', proTip: 'Targets pear-shape area.', targetMuscle: 'Outer thigh · Hip muscles', sets: genSets(3, 15), imageUrl: '/exercises/Leg Press (machine).jpg', aiImageUrl: '/ai-exercises/hip_abductor.png', detailedSteps: [
       "Sit in the machine and place your outer knees against the pads.",
       "Push your knees outward as far as possible against the resistance.",
       "Hold the outward contraction for a second.",
       "Return slowly to the starting position."
     ] },
-    { id: 'fri-8', name: 'Hip Adductor Machine', targetSets: 3, targetRepsString: '15', restTimerSeconds: 45, instructions: 'Squeeze knees together against resistance. Full range of motion. Do right after abductor.', proTip: 'Do right after abductor machine.', targetMuscle: 'Inner thighs', sets: genSets(3, 15), imageUrl: '/exercises/sumo squat.jpg', aiImageUrl: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80', detailedSteps: [
+    { id: 'fri-8', name: 'Hip Adductor Machine', targetSets: 3, targetRepsString: '15', restTimerSeconds: 45, instructions: 'Squeeze knees together against resistance. Full range of motion. Do right after abductor.', proTip: 'Do right after abductor machine.', targetMuscle: 'Inner thighs', sets: genSets(3, 15), imageUrl: '/exercises/sumo squat.jpg', aiImageUrl: '/ai-exercises/hip_adductor.png', detailedSteps: [
       "Sit in the machine and place your inner knees against the pads.",
       "Squeeze your legs together toward the center against the resistance.",
       "Contract the inner thigh muscles hard at the point of contact.",
@@ -360,7 +360,7 @@ const saturday: DailyPlan = {
       "Drive back up to a standing position.",
       "Focus on maintaining perfect posture during the pause."
     ] },
-    { id: 'sat-2', name: 'Bulgarian Split Squat', targetSets: 3, targetRepsString: '10 each leg', restTimerSeconds: 75, instructions: 'Rear foot on bench, front foot forward. Lower back knee toward floor. Keep torso upright.', proTip: 'Start bodyweight only.', targetMuscle: 'Quads · Glutes · Single leg strength', sets: genSets(3, 10), imageUrl: '/exercises/bulgarian split squat.jpg', aiImageUrl: 'https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&q=80&w=800', detailedSteps: [
+    { id: 'sat-2', name: 'Bulgarian Split Squat', targetSets: 3, targetRepsString: '10 each leg', restTimerSeconds: 75, instructions: 'Rear foot on bench, front foot forward. Lower back knee toward floor. Keep torso upright.', proTip: 'Start bodyweight only.', targetMuscle: 'Quads · Glutes · Single leg strength', sets: genSets(3, 10), imageUrl: '/exercises/bulgarian split squat.jpg', aiImageUrl: '/ai-exercises/bulgarian_split_squat.png', detailedSteps: [
       "Place your back foot on a bench behind you and step your front foot forward.",
       "Lower your back knee toward the floor until your front thigh is parallel to the ground.",
       "Drive through the front heel to return to a standing position.",
@@ -372,7 +372,7 @@ const saturday: DailyPlan = {
       "Press the weights back up and slightly inward toward each other.",
       "Squeeze your chest at the top of every rep."
     ] },
-    { id: 'sat-4', name: 'Dumbbell Row (both arms)', targetSets: 3, targetRepsString: '10 each', restTimerSeconds: 60, instructions: 'Full body session — hit back too. Keep it moving, not super heavy today.', proTip: 'Not super heavy today.', targetMuscle: 'Back · Biceps', sets: genSets(3, 10), imageUrl: '/exercises/Seated Cable Row.jpg', aiImageUrl: 'https://images.unsplash.com/photo-1597452485669-2c7bb5fef90d?auto=format&fit=crop&q=80&w=800', detailedSteps: [
+    { id: 'sat-4', name: 'Dumbbell Row (both arms)', targetSets: 3, targetRepsString: '10 each', restTimerSeconds: 60, instructions: 'Full body session — hit back too. Keep it moving, not super heavy today.', proTip: 'Not super heavy today.', targetMuscle: 'Back · Biceps', sets: genSets(3, 10), imageUrl: '/exercises/Seated Cable Row.jpg', aiImageUrl: '/ai-exercises/bent_over_row.png', detailedSteps: [
       "Hinge forward at the hips while holding dumbbells, keeping back flat.",
       "Pull both dumbbells toward your hips, driving your elbows back.",
       "Squeeze your back muscles at the top of the row.",
