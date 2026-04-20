@@ -4,6 +4,7 @@ import type { ViewId } from '../../types';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Home, Dumbbell, UtensilsCrossed, TrendingUp, BookOpen, History, Sun, Moon } from 'lucide-react';
 import { useTheme } from '../../hooks/useTheme';
+import { useSecurity } from '../../contexts/PinContext';
 
 interface NavigationContextType {
   activeView: ViewId;
@@ -29,13 +30,6 @@ const navItems: { id: ViewId; label: string; icon: typeof Home }[] = [
   { id: 'history', label: 'History', icon: History },
   { id: 'library', label: 'Library', icon: BookOpen },
 ];
-
-function getGreeting(): string {
-  const hour = new Date().getHours();
-  if (hour < 12) return 'Good morning';
-  if (hour < 17) return 'Good afternoon';
-  return 'Good evening';
-}
 
 /* ─────────── Bottom Nav (Mobile) ─────────── */
 function BottomNav({ activeView, setActiveView }: { activeView: ViewId; setActiveView: (v: ViewId) => void }) {
@@ -80,6 +74,7 @@ function BottomNav({ activeView, setActiveView }: { activeView: ViewId; setActiv
 /* ─────────── Sidebar (Desktop) ─────────── */
 function Sidebar({ activeView, setActiveView }: { activeView: ViewId; setActiveView: (v: ViewId) => void }) {
   const { theme, toggleTheme } = useTheme();
+  const { lock } = useSecurity();
 
   return (
     <aside className="hidden md:flex fixed left-0 top-0 h-full w-72 bg-surface/80 backdrop-blur-3xl border-r border-outline flex-col z-50">
@@ -143,14 +138,23 @@ function Sidebar({ activeView, setActiveView }: { activeView: ViewId; setActiveV
 
       {/* User Section */}
       <div className="p-4 m-4 rounded-3xl solid-card border-white/[0.03]">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl kinetic-gradient flex items-center justify-center text-sm font-black text-on-primary shadow-xl shadow-black/40">
-            P
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl kinetic-gradient flex items-center justify-center text-sm font-black text-on-primary shadow-xl shadow-black/40">
+              P
+            </div>
+            <div>
+              <p className="text-sm font-black text-on-surface leading-none">Personal Account</p>
+              <p className="text-[10px] font-bold text-on-surface-variant mt-1 uppercase tracking-wider opacity-60">Master Sync Active</p>
+            </div>
           </div>
-          <div>
-            <p className="text-sm font-black text-on-surface leading-none">Parth</p>
-            <p className="text-[10px] font-bold text-on-surface-variant mt-1 uppercase tracking-wider opacity-60">Gold Protocol Member</p>
-          </div>
+          <motion.button
+            whileTap={{ scale: 0.9 }}
+            onClick={lock}
+            className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center transition-all hover:bg-error/20 hover:text-error"
+          >
+            <History size={16} />
+          </motion.button>
         </div>
       </div>
     </aside>
@@ -160,6 +164,7 @@ function Sidebar({ activeView, setActiveView }: { activeView: ViewId; setActiveV
 /* ─────────── Top App Bar (Mobile) ─────────── */
 function TopAppBar() {
   const { theme, toggleTheme } = useTheme();
+  const { lock } = useSecurity();
 
   return (
     <motion.header
@@ -174,26 +179,27 @@ function TopAppBar() {
         </div>
         <div>
           <h1 className="font-headline text-lg font-bold tracking-tight text-on-surface">
-            {getGreeting()}, Parth
+            Secure Session
           </h1>
-          <p className="text-xs text-on-surface-variant">
-            {new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })}
+          <p className="text-[10px] uppercase font-black tracking-widest text-on-surface-variant opacity-60">
+            {new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}
           </p>
         </div>
       </div>
       <div className="flex items-center gap-2">
         <motion.button
           whileTap={{ scale: 0.9 }}
-          onClick={toggleTheme}
-          className="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center"
+          onClick={lock}
+          className="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center text-on-surface-variant"
         >
-          {theme === 'dark' ? <Moon size={16} /> : <Sun size={16} className="text-[#fbbf24]" />}
+          <History size={16} />
         </motion.button>
         <motion.button
           whileTap={{ scale: 0.9 }}
-          className="text-primary hover:text-primary-fixed-dim transition-colors"
+          onClick={toggleTheme}
+          className="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center"
         >
-          <span className="material-symbols-outlined text-2xl">notifications</span>
+          {theme === 'dark' ? <Moon size={16} /> : <Sun size={16} className="text-[#fbbf24]" />}
         </motion.button>
       </div>
     </motion.header>

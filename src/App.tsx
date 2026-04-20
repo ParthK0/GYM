@@ -5,7 +5,10 @@ import FuelView from './views/FuelView';
 import AnalyticsView from './views/AnalyticsView';
 import LibraryView from './views/LibraryView';
 import HistoryView from './views/HistoryView';
+import PinEntryView from './views/PinEntryView';
+import { PinProvider, useSecurity } from './contexts/PinContext';
 import type { ViewId } from './types';
+import { AnimatePresence } from 'framer-motion';
 
 function renderView(viewId: ViewId) {
   switch (viewId) {
@@ -26,10 +29,26 @@ function renderView(viewId: ViewId) {
   }
 }
 
+function AppContent() {
+  const { isUnlocked } = useSecurity();
+
+  return (
+    <AnimatePresence mode="wait">
+      {!isUnlocked ? (
+        <PinEntryView key="pin-entry" />
+      ) : (
+        <AppLayout key="app-layout">
+          {(activeView) => renderView(activeView)}
+        </AppLayout>
+      )}
+    </AnimatePresence>
+  );
+}
+
 export default function App() {
   return (
-    <AppLayout>
-      {(activeView) => renderView(activeView)}
-    </AppLayout>
+    <PinProvider>
+      <AppContent />
+    </PinProvider>
   );
 }
