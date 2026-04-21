@@ -3,14 +3,16 @@ import React, { createContext, useContext, useState, useEffect, useCallback } fr
 interface PinContextType {
   isUnlocked: boolean;
   isConfigured: boolean;
-  unlock: (pin: string) => boolean;
+  verifyPin: (pin: string) => boolean;
+  grantAccess: () => void;
   lock: () => void;
 }
 
 const PinContext = createContext<PinContextType>({
   isUnlocked: false,
   isConfigured: false,
-  unlock: () => false,
+  verifyPin: () => false,
+  grantAccess: () => {},
   lock: () => {},
 });
 
@@ -28,22 +30,6 @@ export const PinProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   }, [isConfigured]);
 
-  const unlock = useCallback((pin: string) => {
-    if (!isConfigured) return true;
-    if (pin === correctPin) {
-      setIsUnlocked(true);
-      // Optional: Store in sessionStorage to persist until tab is closed
-      sessionStorage.setItem('elevate_unlocked', 'true');
-      return true;
-    }
-    return false;
-  }, [correctPin, isConfigured]);
-
-  const lock = useCallback(() => {
-    setIsUnlocked(false);
-    sessionStorage.removeItem('elevate_unlocked');
-  }, []);
-
   // Check session storage on mount
   useEffect(() => {
     if (sessionStorage.getItem('elevate_unlocked') === 'true') {
@@ -51,8 +37,23 @@ export const PinProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   }, []);
 
+  const verifyPin = useCallback((pin: string) => {
+    if (!isConfigured) return true;
+    return pin === correctPin;
+  }, [correctPin, isConfigured]);
+
+  const grantAccess = useCallback(() => {
+    setIsUnlocked(true);
+    sessionStorage.setItem('elevate_unlocked', 'true');
+  }, []);
+
+  const lock = useCallback(() => {
+    setIsUnlocked(false);
+    sessionStorage.removeItem('elevate_unlocked');
+  }, []);
+
   return (
-    <PinContext.Provider value={{ isUnlocked, isConfigured, unlock, lock }}>
+    <PinContext.Provider value={{ isUnlocked, isConfigured, verifyPin, grantAccess, lock }}>
       {children}
     </PinContext.Provider>
   );
