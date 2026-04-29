@@ -647,8 +647,24 @@ function ExerciseCard({
 export default function TrainingView() {
   const { isFocusMode, setIsFocusMode } = useNavigation();
   const [viewMode, setViewMode] = useState<'today' | 'week'>('today');
+  const [expandedDays, setExpandedDays] = useState<string[]>([]);
   const plan = getTodayPlan();
   const [exercises, setExercises] = usePersistence<WorkoutExercise[]>('elevate-workout-progress', plan.exercises);
+
+  const toggleDayExpansion = (dayId: string) => {
+    setExpandedDays(prev => 
+      prev.includes(dayId) ? prev.filter(id => id !== dayId) : [...prev, dayId]
+    );
+  };
+
+  const isAllExpanded = expandedDays.length === weeklyPlan.length;
+  const toggleExpandAll = () => {
+    if (isAllExpanded) {
+      setExpandedDays([]);
+    } else {
+      setExpandedDays(weeklyPlan.map(d => d.id));
+    }
+  };
   const [showRestTimer, setShowRestTimer] = useState(false);
   const [restSeconds, setRestSeconds] = useState(60);
   const [activeFocusExId, setActiveFocusExId] = useState<string | null>(null);
@@ -787,6 +803,14 @@ export default function TrainingView() {
           </div>
           
           <div className="flex items-center gap-4">
+            {viewMode === 'week' && (
+              <button
+                onClick={toggleExpandAll}
+                className="px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest bg-white/5 hover:bg-white/10 text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-2 border border-white/10"
+              >
+                {isAllExpanded ? 'Collapse All' : 'Expand All'}
+              </button>
+            )}
              {/* View Toggle */}
             <div className="flex items-center glass p-1.5 rounded-2xl">
               <button
@@ -927,23 +951,30 @@ export default function TrainingView() {
               key={day.id}
               whileHover={{ scale: 1.01 }}
               whileTap={{ scale: 0.98 }}
-              className={`solid-card rounded-[2rem] p-6 transition-all ${day.id === plan.id ? 'border-primary bg-primary/5 shadow-xl shadow-primary/5' : 'border-outline'}`}
+              onClick={() => toggleDayExpansion(day.id)}
+              className={`solid-card rounded-[2rem] p-6 transition-all cursor-pointer ${day.id === plan.id ? 'border-primary bg-primary/5 shadow-xl shadow-primary/5' : 'border-outline'}`}
             >
               <div className="flex flex-col h-full justify-between gap-6">
-                <div className="flex items-center gap-4">
-                  <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${
-                    day.id === plan.id ? 'kinetic-gradient text-on-primary-fixed shadow-lg' : 'bg-white/5 text-on-surface-variant'
-                  }`}>
-                    <Dumbbell size={24} />
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-4">
+                    <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${
+                      day.id === plan.id ? 'kinetic-gradient text-on-primary-fixed shadow-lg' : 'bg-white/5 text-on-surface-variant'
+                    }`}>
+                      <Dumbbell size={24} />
+                    </div>
+                    <div className="min-w-0">
+                       <p className="text-[10px] font-black uppercase tracking-widest text-on-surface-variant opacity-60">
+                          {day.dayName.toUpperCase()}
+                       </p>
+                      <h3 className={`font-headline font-black text-lg truncate ${day.id === plan.id ? 'text-primary' : 'text-on-surface'}`}>
+                        {day.workoutTitle}
+                      </h3>
+                    </div>
                   </div>
-                  <div className="min-w-0">
-                     <p className="text-[10px] font-black uppercase tracking-widest text-on-surface-variant opacity-60">
-                        {day.dayName.toUpperCase()}
-                     </p>
-                    <h3 className={`font-headline font-black text-lg truncate ${day.id === plan.id ? 'text-primary' : 'text-on-surface'}`}>
-                      {day.workoutTitle}
-                    </h3>
-                  </div>
+                  <ChevronDown 
+                    size={20} 
+                    className={`text-on-surface-variant transition-transform duration-300 ${expandedDays.includes(day.id) ? 'rotate-180 text-primary' : ''}`} 
+                  />
                 </div>
                 
                 <div className="flex items-center justify-between pt-2">
@@ -962,6 +993,42 @@ export default function TrainingView() {
                       <span className="text-[11px] font-bold">{day.workoutDuration}</span>
                    </div>
                 </div>
+
+                <AnimatePresence>
+                  {expandedDays.includes(day.id) && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      className="overflow-hidden pt-4 border-t border-white/10 mt-2"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <div className="space-y-2">
+                        {day.exercises.map((ex) => (
+                          <div key={ex.id} className="flex items-center justify-between bg-white/[0.02] border border-white/5 p-3 rounded-xl hover:bg-white/[0.05] transition-colors">
+                            <div className="flex items-center gap-3">
+                              <div className="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0">
+                                <Dumbbell size={16} className="text-on-surface-variant opacity-50" />
+                              </div>
+                              <div className="min-w-0">
+                                <p className="text-xs font-bold text-on-surface truncate">{ex.name}</p>
+                                <p className="text-[8px] text-on-surface-variant font-black uppercase tracking-widest truncate">{ex.targetMuscle}</p>
+                              </div>
+                            </div>
+                            <div className="text-right shrink-0 ml-2">
+                              <span className="text-[9px] font-black text-primary uppercase tracking-widest bg-primary/10 px-2 py-1 rounded-md">
+                                {ex.targetSets}x{ex.targetRepsString}
+                              </span>
+                            </div>
+                          </div>
+                        ))}
+                        {day.exercises.length === 0 && (
+                          <p className="text-xs text-on-surface-variant italic text-center py-2">Rest Day Guidelines Apply</p>
+                        )}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             </motion.div>
           ))}
