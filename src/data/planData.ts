@@ -17,7 +17,11 @@ const monday: DailyPlan = {
   workoutTitle: 'Upper Body Push',
   workoutDuration: '75 min',
   primaryFocus: 'Chest, Shoulders, Triceps',
-  cardio: { name: 'Incline Treadmill Walk', duration: '30 min', detail: 'Speed 5–6 kmph · Incline 5–6', imageUrl: '/exercises/incline trademill.jpg' },
+  cardio: [
+    { name: 'Jump Rope', duration: '20 min', detail: 'Steady pace · Post-session', imageUrl: '/exercises/jump rope.jpg' },
+    { name: 'Shadow Boxing', duration: '25–30 min', detail: 'Active arms, light legs · Post-session', imageUrl: '/exercises/shadow boxing.jpg' },
+    { name: 'Rowing Machine', duration: '25 min', detail: 'Moderate pace · Post-session', imageUrl: '/exercises/rowing machine.jpg' }
+  ],
   exercises: [
     { id: 'mon-1', name: 'Dumbbell Bench Press (flat)', targetSets: 4, targetRepsString: '12', restTimerSeconds: 60, instructions: 'Lie flat on bench. Press dumbbells upward, squeeze chest. Lower until elbows at 90°.', proTip: 'Squeeze your chest at the top.', targetMuscle: 'Chest · Front Shoulders · Triceps', sets: genSets(4, 12), imageUrl: '/exercises/dumbell bench press.jpg', aiImageUrl: '/ai-exercises/db_bench_press.png', detailedSteps: [
       "Lie flat on the bench with a dumbbell in each hand, resting on your thighs.",
@@ -84,7 +88,9 @@ const tuesday: DailyPlan = {
   workoutTitle: 'Leg Day',
   workoutDuration: '70 min',
   primaryFocus: 'Legs, Glutes, Inner Thigh',
-  cardio: { name: 'Stationary Bike — Moderate', duration: '25 min', detail: 'Resistance 4–6 · RPM 60–70', imageUrl: '/exercises/stationary bike.jpg' },
+  cardio: [
+    { name: 'Brisk Walk', duration: '30–35 min', detail: 'Pre-session · Protect leg recovery', imageUrl: '/exercises/brisk walk.jpg' }
+  ],
   exercises: [
     { id: 'tue-1', name: 'Leg Press (machine)', targetSets: 3, targetRepsString: '12', restTimerSeconds: 60, instructions: 'Feet shoulder-width on platform. Lower until knees are at 90°. Don’t lock knees at the top.', proTip: 'Don\'t lock knees.', targetMuscle: 'Quads · Glutes', sets: genSets(3, 12), imageUrl: '/exercises/Leg Press.jpg', aiImageUrl: '/ai-exercises/leg_press.png', detailedSteps: [
       "Sit in the machine and place feet hip-width apart on the platform.",
@@ -151,7 +157,11 @@ const wednesday: DailyPlan = {
   workoutTitle: 'Cardio + Core + Side Belly',
   workoutDuration: '80 min',
   primaryFocus: 'Core, Obliques, Fat Burn',
-  cardio: { name: 'Incline Treadmill Walk', duration: '40 min', detail: 'Speed 5.5–6.5 kmph · Incline 5–6 — Biggest fat burn of the week', imageUrl: '/ai-exercises/incline_treadmill.png' },
+  cardio: [
+    { name: 'HIIT Sprints', duration: '20 min', detail: '20s on / 40s off · Main cardio day', imageUrl: '/exercises/hiit sprints.jpg' },
+    { name: 'Jump Rope Intervals', duration: '30 min', detail: 'Go hard', imageUrl: '/exercises/jump rope.jpg' },
+    { name: 'Circuit', duration: '25 min', detail: 'Mountain Climbers + High Knees', imageUrl: '/exercises/circuit.jpg' }
+  ],
   exercises: [
     { id: 'wed-1', name: 'Crunches', targetSets: 3, targetRepsString: '20', restTimerSeconds: 30, instructions: 'Hands behind ears, not pulling neck. Exhale on the way up. Control the lowering.', proTip: 'Don\'t pull your neck.', targetMuscle: 'Upper abs', sets: genSets(3, 20), imageUrl: '/exercises/crunches.jpg', aiImageUrl: '/ai-exercises/crunches.png', detailedSteps: [
       "Lie on your back with knees bent and feet flat on the floor.",
@@ -218,7 +228,11 @@ const thursday: DailyPlan = {
   workoutTitle: 'Upper Body Pull',
   workoutDuration: '75 min',
   primaryFocus: 'Back, Biceps, Rear Delts',
-  cardio: { name: 'Elliptical — Steady State', duration: '30 min', detail: 'Resistance 5–7 · Use arm handles actively', imageUrl: '/exercises/elliptical bike.jpg' },
+  cardio: [
+    { name: 'Cycling', duration: '30–35 min', detail: 'Stationary or outdoor · Moderate', imageUrl: '/exercises/cycling.jpg' },
+    { name: 'Jump Rope', duration: '25 min', detail: 'Post-session', imageUrl: '/exercises/jump rope.jpg' },
+    { name: 'Stair Climbing', duration: '30 min', detail: 'Post-session', imageUrl: '/exercises/stair climbing.jpg' }
+  ],
   exercises: [
     { id: 'thu-1', name: 'Lat Pulldown (cable machine)', targetSets: 4, targetRepsString: '12', restTimerSeconds: 60, instructions: 'Grip wide, pull bar to upper chest. Lean back slightly. Squeeze shoulder blades at bottom.', proTip: 'Squeeze shoulder blades.', targetMuscle: 'Lats · Biceps', sets: genSets(4, 12), imageUrl: '/exercises/Lat Pulldown (cable machine).jpg', aiImageUrl: '/ai-exercises/lat_pulldown.png', detailedSteps: [
       "Sit in the machine and secure your thighs firmly under the pads.",
@@ -285,7 +299,10 @@ const friday: DailyPlan = {
   workoutTitle: 'Legs + Glutes Focus',
   workoutDuration: '70 min',
   primaryFocus: 'Glutes, Hamstrings, Quads',
-  cardio: { name: 'Stationary Bike — Moderate', duration: '25 min', detail: 'Resistance 4–6 · RPM 65–75', imageUrl: '/exercises/stationary bike.jpg' },
+  cardio: [
+    { name: 'Brisk Walk', duration: '25–30 min', detail: 'Pre-session if possible', imageUrl: '/exercises/brisk walk.jpg' },
+    { name: 'Light Cycling', duration: '20 min', detail: 'Low resistance', imageUrl: '/exercises/cycling.jpg' }
+  ],
   exercises: [
     { id: 'fri-1', name: 'Romanian Deadlift (dumbbells)', targetSets: 4, targetRepsString: '10', restTimerSeconds: 90, instructions: 'Feet hip-width. Hinge at hips, push bum back. Feel hamstring stretch. Keep back FLAT.', proTip: 'Keep back FLAT always.', targetMuscle: 'Hamstrings · Glutes · Lower back', sets: genSets(4, 10), imageUrl: '/exercises/romanian deadlift.jpg', aiImageUrl: '/ai-exercises/rdl.png', detailedSteps: [
       "Stand with dumbbells in front of your thighs, feet hip-width apart.",
@@ -352,7 +369,11 @@ const saturday: DailyPlan = {
   workoutTitle: 'Full Body',
   workoutDuration: '80 min',
   primaryFocus: 'Full Body Compound',
-  cardio: { name: 'Walk / Jog Intervals', duration: '35 min', detail: '2 min brisk walk → 1 min light jog · 11–12 rounds', imageUrl: '/exercises/incline trademill.jpg' },
+  cardio: [
+    { name: 'Jump Rope', duration: '25 min', detail: 'Steady pace · Post-session', imageUrl: '/exercises/jump rope.jpg' },
+    { name: 'HIIT Circuit', duration: '20–25 min', detail: 'Burpees + High Knees + Jumping Jacks', imageUrl: '/exercises/hiit circuit.jpg' },
+    { name: 'Brisk Walk', duration: '40 min', detail: 'Add if fatigued from lifting', imageUrl: '/exercises/brisk walk.jpg' }
+  ],
   exercises: [
     { id: 'sat-1', name: 'Goblet Squat with pause', targetSets: 3, targetRepsString: '12', restTimerSeconds: 60, instructions: 'Pause 2 seconds at the bottom. Builds strength and mind-muscle connection faster.', proTip: 'Pause 2 sec at the bottom.', targetMuscle: 'Quads · Glutes · Core', sets: genSets(3, 12), imageUrl: '/exercises/goblet squat.jpg', aiImageUrl: '/ai-exercises/goblet_squat.png', detailedSteps: [
       "Hold a dumbbell at chest height and squat down until thighs are parallel to floor.",

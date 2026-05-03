@@ -878,27 +878,33 @@ export default function TrainingView() {
           )}
 
           {/* Cardio View */}
-          {plan.cardio && !isFocusMode && (
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="solid-card rounded-[2rem] p-6 border-tertiary/20 bg-background/40 relative overflow-hidden"
-            >
-              <div className="flex items-center gap-5 relative z-10">
-                <div className="w-14 h-14 rounded-2xl bg-tertiary/20 flex items-center justify-center shrink-0 shadow-inner">
-                  <span className="material-symbols-outlined text-tertiary text-3xl">directions_run</span>
-                </div>
-                <div className="flex-1">
-                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-tertiary/70 mb-0.5">Metabolic Finish</p>
-                  <h3 className="font-headline font-black text-on-surface text-lg">{plan.cardio.name}</h3>
-                  <p className="text-xs text-on-surface-variant font-medium mt-0.5">{plan.cardio.detail} · High Intensity</p>
-                </div>
-                <div className="text-right">
-                   <p className="font-headline font-black text-2xl text-tertiary">{plan.cardio.duration}</p>
-                   <p className="text-[9px] font-bold text-tertiary/60 uppercase tracking-widest">Target T</p>
-                </div>
-              </div>
-            </motion.div>
+          {plan.cardio && plan.cardio.length > 0 && !isFocusMode && (
+            <div className="space-y-4">
+              {plan.cardio.map((session, idx) => (
+                <motion.div
+                  key={`${session.name}-${idx}`}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: idx * 0.1 }}
+                  className="solid-card rounded-[2rem] p-6 border-tertiary/20 bg-background/40 relative overflow-hidden"
+                >
+                  <div className="flex items-center gap-5 relative z-10">
+                    <div className="w-14 h-14 rounded-2xl bg-tertiary/20 flex items-center justify-center shrink-0 shadow-inner">
+                      <span className="material-symbols-outlined text-tertiary text-3xl">directions_run</span>
+                    </div>
+                    <div className="flex-1">
+                      <p className="text-[10px] font-black uppercase tracking-[0.2em] text-tertiary/70 mb-0.5">Metabolic Finish</p>
+                      <h3 className="font-headline font-black text-on-surface text-lg">{session.name}</h3>
+                      <p className="text-xs text-on-surface-variant font-medium mt-0.5">{session.detail} · Active</p>
+                    </div>
+                    <div className="text-right">
+                       <p className="font-headline font-black text-2xl text-tertiary">{session.duration}</p>
+                       <p className="text-[9px] font-bold text-tertiary/60 uppercase tracking-widest">Target T</p>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
           )}
 
           {/* Rest Day */}
@@ -1022,6 +1028,20 @@ export default function TrainingView() {
                             </div>
                           </div>
                         ))}
+                        {day.cardio && day.cardio.length > 0 && (
+                          <div className="pt-2 space-y-2">
+                            <p className="text-[9px] font-black text-tertiary uppercase tracking-widest ml-1">Cardio Protocol</p>
+                            {day.cardio.map((c, ci) => (
+                              <div key={ci} className="flex items-center justify-between bg-tertiary/5 border border-tertiary/10 p-2 rounded-xl">
+                                <div className="flex items-center gap-2">
+                                  <span className="material-symbols-outlined text-tertiary text-lg">directions_run</span>
+                                  <span className="text-[10px] font-bold text-on-surface">{c.name}</span>
+                                </div>
+                                <span className="text-[10px] font-black text-tertiary">{c.duration}</span>
+                              </div>
+                            ))}
+                          </div>
+                        )}
                         {day.exercises.length === 0 && (
                           <p className="text-xs text-on-surface-variant italic text-center py-2">Rest Day Guidelines Apply</p>
                         )}

@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Play, ChevronRight, Dumbbell, BookOpen, Target, Sparkles, Video, Zap } from 'lucide-react';
 import { weeklyPlan } from '../data/planData';
+import { cardioLibrary } from '../data/cardioLibrary';
 import type { WorkoutExercise } from '../types';
 
 // Extract all unique exercises from the weekly plan to populate the library
@@ -17,10 +18,19 @@ const allExercises: WorkoutExercise[] = (() => {
       }
     });
   });
+  
+  // Add cardio library exercises
+  cardioLibrary.forEach(ex => {
+    if (!exerciseNames.has(ex.name)) {
+      exercises.push(ex);
+      exerciseNames.add(ex.name);
+    }
+  });
+
   return exercises;
 })();
 
-const categories = ['All', 'Chest', 'Back', 'Legs', 'Shoulders', 'Arms', 'Core'];
+const categories = ['All', 'Chest', 'Back', 'Legs', 'Shoulders', 'Arms', 'Core', 'Cardio'];
 
 export default function LibraryView() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -101,58 +111,137 @@ export default function LibraryView() {
         </div>
       </div>
 
-      {/* Exercise Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-        <AnimatePresence mode="popLayout">
-          {filteredExercises.map((ex, i) => (
-            <motion.div
-              layout
-              key={ex.id}
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              transition={{ delay: Math.min(i * 0.05, 0.4) }}
-              whileHover={{ y: -6 }}
-              onClick={() => setSelectedExercise(ex)}
-              className="glass rounded-[2rem] p-6 cursor-pointer hover:bg-white/[0.05] transition-all group relative overflow-hidden flex flex-col justify-between aspect-square"
-            >
-               {/* Background Thumbnail */}
-              <div className="absolute inset-0 opacity-10 group-hover:opacity-20 transition-opacity">
-                 {ex.aiImageUrl ? <img src={ex.aiImageUrl} className="w-full h-full object-cover" alt="" /> : ex.imageUrl && <img src={ex.imageUrl} className="w-full h-full object-cover" alt="" />}
-              </div>
+      {/* Cardio Overview Section */}
+      {selectedCategory === 'Cardio' && !searchQuery && (
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="grid grid-cols-1 md:grid-cols-3 gap-4"
+        >
+          <div className="solid-card p-6 rounded-[2rem] border-primary/20 bg-primary/5">
+            <div className="flex items-center gap-3 mb-3">
+              <span className="text-2xl">🔥</span>
+              <h3 className="font-headline font-black text-lg text-primary">High Intensity</h3>
+            </div>
+            <p className="text-xs text-on-surface-variant font-medium leading-relaxed">
+              Burns most calories. Spikes heart rate fast and utilizes the afterburn effect (EPOC).
+            </p>
+          </div>
+          <div className="solid-card p-6 rounded-[2rem] border-tertiary/20 bg-tertiary/5">
+            <div className="flex items-center gap-3 mb-3">
+              <span className="text-2xl">🚶</span>
+              <h3 className="font-headline font-black text-lg text-tertiary">Moderate Intensity</h3>
+            </div>
+            <p className="text-xs text-on-surface-variant font-medium leading-relaxed">
+              Sustainable and great for staying in the fat-burn zone for longer durations.
+            </p>
+          </div>
+          <div className="solid-card p-6 rounded-[2rem] border-secondary/20 bg-secondary/5">
+            <div className="flex items-center gap-3 mb-3">
+              <span className="text-2xl">🏠</span>
+              <h3 className="font-headline font-black text-lg text-secondary">Home-Friendly</h3>
+            </div>
+            <p className="text-xs text-on-surface-variant font-medium leading-relaxed">
+              No equipment needed. Perfect for staying active without a gym or special gear.
+            </p>
+          </div>
+        </motion.div>
+      )}
 
-              <div className="relative z-10 flex justify-between items-start">
-                <div className="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center text-on-surface-variant group-hover:scale-110 group-hover:text-primary transition-all shadow-inner overflow-hidden border border-white/5">
-                   {ex.aiImageUrl ? (
-                     <img src={ex.aiImageUrl} className="w-full h-full object-cover opacity-100" alt="" />
-                   ) : ex.imageUrl ? (
-                     <img src={ex.imageUrl} className="w-full h-full object-cover opacity-60 grayscale group-hover:grayscale-0 transition-all" alt="" />
-                   ) : (
-                    <Dumbbell size={28} />
-                   )}
+      {/* Exercise Grid or Cardio List */}
+      <div className="space-y-4">
+        {selectedCategory === 'Cardio' ? (
+          <div className="space-y-12">
+            {[
+              { title: 'High Intensity', icon: '🔥', color: 'text-primary', items: cardioLibrary.filter(ex => ex.targetMuscle.includes('High')) },
+              { title: 'Moderate Intensity', icon: '🚶', color: 'text-tertiary', items: cardioLibrary.filter(ex => ex.targetMuscle.includes('Moderate')) },
+              { title: 'Home-Friendly', icon: '🏠', color: 'text-secondary', items: cardioLibrary.filter(ex => ex.targetMuscle.includes('Home')) }
+            ].map(section => (
+              <div key={section.title} className="space-y-6">
+                <div className="flex items-center gap-3 px-4">
+                  <span className="text-2xl">{section.icon}</span>
+                  <h2 className={`font-headline text-2xl font-black ${section.color} tracking-tighter`}>
+                    {section.title}
+                  </h2>
                 </div>
-                <div className="flex flex-col items-end gap-1">
-                   <span className="text-[8px] font-black uppercase tracking-[0.2em] text-primary/60 bg-primary/10 px-2 py-1 rounded">
-                    {ex.targetSets} SETS
-                  </span>
-                  <span className="text-[8px] font-black uppercase tracking-[0.2em] text-tertiary/60 bg-tertiary/10 px-2 py-1 rounded">
-                    {ex.targetRepsString}
-                  </span>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {section.items.map((ex) => (
+                    <motion.div
+                      key={ex.id}
+                      whileHover={{ x: 10 }}
+                      onClick={() => setSelectedExercise(ex)}
+                      className="glass rounded-3xl p-6 cursor-pointer hover:bg-white/[0.05] transition-all flex items-center justify-between group"
+                    >
+                      <div className="flex items-center gap-5">
+                        <div className={`w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center ${section.color}`}>
+                           <Zap size={20} />
+                        </div>
+                        <div>
+                          <h3 className="font-headline font-black text-lg text-on-surface">{ex.name}</h3>
+                          <p className="text-xs text-on-surface-variant font-medium">{ex.proTip}</p>
+                        </div>
+                      </div>
+                      <ChevronRight size={18} className="text-on-surface-variant opacity-0 group-hover:opacity-100 transition-all" />
+                    </motion.div>
+                  ))}
                 </div>
               </div>
-
-              <div className="relative z-10 space-y-1">
-                <h3 className="font-headline font-black text-xl tracking-tighter leading-tight">{ex.name}</h3>
-                <p className="text-[10px] font-black uppercase tracking-widest text-on-surface-variant group-hover:text-primary transition-colors">{ex.targetMuscle}</p>
-              </div>
-
-              <div className="relative z-10 pt-4 flex items-center justify-between text-[10px] font-black text-primary opacity-0 group-hover:opacity-100 transition-all translate-y-2 group-hover:translate-y-0 uppercase tracking-widest">
-                <span>View Protocol</span>
-                <ChevronRight size={14} strokeWidth={3} />
-              </div>
-            </motion.div>
-          ))}
-        </AnimatePresence>
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            <AnimatePresence mode="popLayout">
+              {filteredExercises.map((ex, i) => (
+                <motion.div
+                  layout
+                  key={ex.id}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  transition={{ delay: Math.min(i * 0.05, 0.4) }}
+                  whileHover={{ y: -6 }}
+                  onClick={() => setSelectedExercise(ex)}
+                  className="glass rounded-[2rem] p-6 cursor-pointer hover:bg-white/[0.05] transition-all group relative overflow-hidden flex flex-col justify-between aspect-square"
+                >
+                   {/* Background Thumbnail */}
+                  <div className="absolute inset-0 opacity-10 group-hover:opacity-20 transition-opacity">
+                     {ex.aiImageUrl ? <img src={ex.aiImageUrl} className="w-full h-full object-cover" alt="" /> : ex.imageUrl && <img src={ex.imageUrl} className="w-full h-full object-cover" alt="" />}
+                  </div>
+    
+                  <div className="relative z-10 flex justify-between items-start">
+                    <div className="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center text-on-surface-variant group-hover:scale-110 group-hover:text-primary transition-all shadow-inner overflow-hidden border border-white/5">
+                       {ex.aiImageUrl ? (
+                         <img src={ex.aiImageUrl} className="w-full h-full object-cover opacity-100" alt="" />
+                       ) : ex.imageUrl ? (
+                         <img src={ex.imageUrl} className="w-full h-full object-cover opacity-60 grayscale group-hover:grayscale-0 transition-all" alt="" />
+                       ) : (
+                        <Dumbbell size={28} />
+                       )}
+                    </div>
+                    <div className="flex flex-col items-end gap-1">
+                       <span className="text-[8px] font-black uppercase tracking-[0.2em] text-primary/60 bg-primary/10 px-2 py-1 rounded">
+                        {ex.targetSets} SETS
+                      </span>
+                      <span className="text-[8px] font-black uppercase tracking-[0.2em] text-tertiary/60 bg-tertiary/10 px-2 py-1 rounded">
+                        {ex.targetRepsString}
+                      </span>
+                    </div>
+                  </div>
+    
+                  <div className="relative z-10 space-y-1">
+                    <h3 className="font-headline font-black text-xl tracking-tighter leading-tight">{ex.name}</h3>
+                    <p className="text-[10px] font-black uppercase tracking-widest text-on-surface-variant group-hover:text-primary transition-colors">{ex.targetMuscle}</p>
+                  </div>
+    
+                  <div className="relative z-10 pt-4 flex items-center justify-between text-[10px] font-black text-primary opacity-0 group-hover:opacity-100 transition-all translate-y-2 group-hover:translate-y-0 uppercase tracking-widest">
+                    <span>View Protocol</span>
+                    <ChevronRight size={14} strokeWidth={3} />
+                  </div>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </div>
+        )}
       </div>
 
       {/* Empty State */}

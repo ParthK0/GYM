@@ -53,7 +53,7 @@ export interface DailyPlan {
   workoutTitle: string;
   workoutDuration: string;
   primaryFocus: string;
-  cardio: CardioSession | null;
+  cardio: CardioSession[] | null;
   exercises: WorkoutExercise[];
   meals: Meal[];
 }
