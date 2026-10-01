@@ -10,7 +10,7 @@ function genSets(count: number, targetReps: number) {
   }));
 }
 
-/* ─────────────────────── MONDAY ─────────────────────── */
+/* ─────────────────────── MONDAY: CHEST + TRICEPS ─────────────────────── */
 const monday: DailyPlan = {
   id: 'mon',
   dayName: 'Monday',
@@ -18,123 +18,141 @@ const monday: DailyPlan = {
   workoutDuration: '75 min',
   primaryFocus: 'Chest, Triceps',
   cardio: [
-    { name: 'Jump Rope', duration: '20 min', detail: 'Steady pace · Post-session', imageUrl: '/exercises/jump rope.jpg' },
-    { name: 'Shadow Boxing', duration: '25–30 min', detail: 'Active arms, light legs · Post-session', imageUrl: '/exercises/shadow boxing.jpg' },
-    { name: 'Rowing Machine', duration: '25 min', detail: 'Moderate pace · Post-session', imageUrl: '/exercises/rowing machine.jpg' }
+    { name: 'Jump Rope', duration: '15–20 min', detail: 'Steady pace · Post-session conditioning', imageUrl: '/exercises/jump rope.jpg' },
+    { name: 'Incline Treadmill Walk', duration: '20 min', detail: 'Speed 5–6 km/h · Incline 5–6', imageUrl: '/exercises/brisk walk.jpg' }
   ],
   exercises: [
     {
       id: 'mon-1',
-      name: 'Flat Dumbbell Bench Press',
+      name: 'Dumbbell Flat Bench Press',
       targetSets: 4,
-      targetRepsString: '12',
-      restTimerSeconds: 60,
-      instructions: 'Lie flat on bench. Press dumbbells upward, squeeze chest. Lower until elbows at 90°.',
-      proTip: 'Squeeze your chest at the top.',
-      targetMuscle: 'Chest · Front Shoulders · Triceps',
-      sets: genSets(4, 12),
+      targetRepsString: '8–12',
+      restTimerSeconds: 75,
+      instructions: 'Lie flat on bench. Press dumbbells upward, squeeze chest. Lower until elbows reach ~90° with a full pec stretch.',
+      proTip: 'Retract shoulder blades and squeeze chest hard at the top.',
+      targetMuscle: 'Chest · Front Delts · Triceps',
+      sets: genSets(4, 10),
       imageUrl: '/exercises/dumbell bench press.jpg',
       aiImageUrl: '/ai-exercises/db_bench_press.png',
       detailedSteps: [
-        "Lie flat on the bench with a dumbbell in each hand, resting on your thighs.",
-        "Kick the weights up and hold them over your chest, arms extended.",
-        "Lower the weights slowly until your elbows are at a 90-degree angle.",
-        "Press the weights back up to the start and squeeze your chest hard."
+        "Lie flat on the bench holding dumbbells directly over mid-chest.",
+        "Set shoulder blades back and down into the bench pad.",
+        "Lower dumbbells slowly until elbows reach a 90-degree angle with a deep pec stretch.",
+        "Press up and slightly inward, squeezing chest at peak contraction."
       ]
     },
     {
       id: 'mon-2',
-      name: 'Incline Chest Press',
+      name: 'Incline Dumbbell Press',
       targetSets: 3,
-      targetRepsString: '12',
+      targetRepsString: '8–12',
       restTimerSeconds: 60,
-      instructions: 'Bench at 30–45°. Press dumbbells upward above upper chest.',
-      proTip: 'Focus on upper chest squeeze.',
+      instructions: 'Set bench to 30–45°. Press dumbbells upward above upper chest with elbows tucked at 45° to torso.',
+      proTip: 'Focus on upper clavicular chest squeeze without flaring elbows.',
       targetMuscle: 'Upper Chest · Front Delts',
-      sets: genSets(3, 12),
+      sets: genSets(3, 10),
       imageUrl: '/exercises/incline Dumbbell Press.jpg',
       aiImageUrl: '/ai-exercises/incline_db_press.png',
       detailedSteps: [
-        "Set the bench to a 30-45 degree incline.",
-        "Hold dumbbells at chest level, elbows flared slightly.",
-        "Press the weights toward the ceiling above your upper chest.",
-        "Lower slowly until you feel the stretch in your upper pecs."
+        "Set bench to 30–45 degrees incline.",
+        "Hold dumbbells at shoulder height with palms facing forward.",
+        "Press dumbbells upward above your upper chest.",
+        "Lower under steady control until you feel a deep stretch in upper pecs."
       ]
     },
     {
       id: 'mon-3',
-      name: 'Machine Chest Flyes',
+      name: 'Machine Chest Press',
       targetSets: 3,
-      targetRepsString: '12',
+      targetRepsString: '10–12',
       restTimerSeconds: 60,
-      instructions: 'Sit back firmly, grab handles with slight bend in elbows. Bring handles together in a wide arc.',
-      proTip: 'Keep slight bend in elbows.',
+      instructions: 'Adjust seat so handles align with mid-chest. Drive handles forward in controlled arc, squeeze pecs.',
+      proTip: 'Keep shoulder blades pressed against the back pad; don’t round forward at extension.',
+      targetMuscle: 'Mid & Lower Chest',
+      sets: genSets(3, 10),
+      imageUrl: '/exercises/dumbell bench press.jpg',
+      aiImageUrl: '/ai-exercises/db_bench_press.png',
+      detailedSteps: [
+        "Adjust seat height so handles line up with mid-chest level.",
+        "Grip handles firmly and retract shoulder blades.",
+        "Drive weight forward until arms are almost fully extended.",
+        "Return smoothly under tension without letting weight stack slam."
+      ]
+    },
+    {
+      id: 'mon-4',
+      name: 'Cable/Machine Chest Fly',
+      targetSets: 3,
+      targetRepsString: '12–15',
+      restTimerSeconds: 60,
+      instructions: 'Maintain slight elbow bend throughout. Bring handles together in a wide hugging arc, squeezing pecs.',
+      proTip: 'Focus on peak contraction; avoid shrugging or using shoulders to heave.',
       targetMuscle: 'Inner Chest · Pec Stretch',
       sets: genSets(3, 12),
       imageUrl: '/exercises/Machine Chest Flyes.jpg',
       aiImageUrl: '/ai-exercises/chest_flyes.png',
       detailedSteps: [
-        "Sit back firmly, grab handles with a slight bend in elbows.",
-        "Bring the handles together in a wide arc in front of your chest.",
-        "Squeeze the chest muscles hard at the point of contraction.",
-        "Return slowly to the start, feeling the stretch across the pecs."
-      ]
-    },
-    {
-      id: 'mon-4',
-      name: 'Tricep Pushdown',
-      targetSets: 3,
-      targetRepsString: '15',
-      restTimerSeconds: 45,
-      instructions: 'Side profile: Elbows pinned to ribs. Lean slightly forward. Full extension to thighs.',
-      proTip: 'Elbows locked to sides.',
-      targetMuscle: 'Triceps',
-      sets: genSets(3, 15),
-      imageUrl: '/exercises/tricep pushdown.jpg',
-      aiImageUrl: '/ai-exercises/tricep_pushdown.png',
-      detailedSteps: [
-        "Stand with a slight forward lean, elbows pinned to your ribs.",
-        "Grip the bar and push straight down until arms are fully locked.",
-        "Squeeze the triceps at the bottom for maximum contraction.",
-        "Control the return until the bar reaches chest height."
+        "Grip handles with slight bend in elbows and chest up.",
+        "Bring handles together in a wide sweeping arc across your chest.",
+        "Squeeze chest muscles hard for 1 second at the center.",
+        "Slowly control the return to starting position feeling the deep stretch."
       ]
     },
     {
       id: 'mon-5',
-      name: 'Overhead Tricep Extension',
+      name: 'Cable Tricep Pushdown',
       targetSets: 3,
-      targetRepsString: '12',
-      restTimerSeconds: 60,
-      instructions: 'Hold 1 dumbbell with both hands behind head. Lower slowly, extend fully. Keep elbows close.',
-      proTip: 'Keep elbows close to head.',
-      targetMuscle: 'Long Head of Triceps',
-      sets: genSets(3, 12),
-      imageUrl: '/exercises/overhead tricep extension.jpg',
-      aiImageUrl: '/ai-exercises/overhead_tricep.png',
-      detailedSteps: [
-        "Hold one dumbbell with both hands behind your head.",
-        "Lower the weight by bending at the elbows until forearms are below parallel.",
-        "Extend your arms upward to lift the weight back up.",
-        "Keep elbows tucked in close to your ears throughout."
-      ]
-    },
-    {
-      id: 'mon-6',
-      name: 'Single-Arm Tricep Extension',
-      targetSets: 3,
-      targetRepsString: '12 each arm',
+      targetRepsString: '10–15',
       restTimerSeconds: 45,
-      instructions: 'Isolate each tricep independently. Keep upper arm stationary, extend forearm fully.',
-      proTip: 'No momentum; squeeze tricep at full lockout.',
+      instructions: 'Elbows pinned to ribs. Push bar or rope down until arms are fully locked out at thighs.',
+      proTip: 'Keep upper arms completely stationary; only forearms move.',
       targetMuscle: 'Triceps (Lateral & Medial Head)',
       sets: genSets(3, 12),
       imageUrl: '/exercises/tricep pushdown.jpg',
       aiImageUrl: '/ai-exercises/tricep_pushdown.png',
       detailedSteps: [
-        "Stand facing cable machine or hold a single dumbbell overhead.",
-        "Lock your upper arm in place next to your torso.",
-        "Extend your arm fully down/out, contracting the tricep peak.",
-        "Slowly return to the start and finish all reps before switching sides."
+        "Stand tall with slight forward lean, elbows pinned firmly to ribs.",
+        "Grip bar/rope and push straight down until arms are fully extended.",
+        "Squeeze triceps hard at bottom of movement.",
+        "Resist the weight on the way up until forearms reach parallel."
+      ]
+    },
+    {
+      id: 'mon-6',
+      name: 'Overhead Cable/Dumbbell Tricep Extension',
+      targetSets: 3,
+      targetRepsString: '10–15',
+      restTimerSeconds: 60,
+      instructions: 'Hold dumbbell or cable rope overhead. Lower weight behind head by bending elbows, then extend fully.',
+      proTip: 'Keep elbows tucked close to head to maximize stretch on the tricep long head.',
+      targetMuscle: 'Triceps (Long Head)',
+      sets: genSets(3, 12),
+      imageUrl: '/exercises/overhead tricep extension.jpg',
+      aiImageUrl: '/ai-exercises/overhead_tricep.png',
+      detailedSteps: [
+        "Hold weight overhead with both hands, elbows pointing forward.",
+        "Lower weight behind head slowly by hinging only at elbows.",
+        "Feel the deep stretch in the long head of the triceps.",
+        "Extend arms upward to press the weight back to lockout."
+      ]
+    },
+    {
+      id: 'mon-7',
+      name: 'Single-Arm Cable Tricep Extension',
+      targetSets: 2,
+      targetRepsString: '12–15',
+      restTimerSeconds: 45,
+      instructions: 'Isolate each tricep independently without attachment or using single handle. Full lockout contraction.',
+      proTip: 'Eliminates strength imbalances between left and right arms.',
+      targetMuscle: 'Triceps (Isolation)',
+      sets: genSets(2, 12),
+      imageUrl: '/exercises/tricep pushdown.jpg',
+      aiImageUrl: '/ai-exercises/tricep_pushdown.png',
+      detailedSteps: [
+        "Stand sideways or facing cable pulley with single handle in hand.",
+        "Lock upper arm securely next to torso.",
+        "Extend forearm down and backward, squeezing tricep at peak extension.",
+        "Return slowly under control before switching sides."
       ]
     }
   ],
@@ -147,110 +165,129 @@ const monday: DailyPlan = {
   ],
 };
 
-/* ─────────────────────── TUESDAY ─────────────────────── */
+/* ─────────────────────── TUESDAY: LEGS A ─────────────────────── */
 const tuesday: DailyPlan = {
   id: 'tue',
   dayName: 'Tuesday',
-  workoutTitle: 'Legs (Quad-dominant)',
-  workoutDuration: '70 min',
+  workoutTitle: 'Legs A (Quad-dominant)',
+  workoutDuration: '75 min',
   primaryFocus: 'Quads, Calves, Lower Body',
   cardio: [
-    { name: 'Brisk Walk', duration: '30–35 min', detail: 'Pre-session · Protect leg recovery', imageUrl: '/exercises/brisk walk.jpg' }
+    { name: 'Brisk Walk', duration: '20–25 min', detail: 'Pre or post session · Protect leg recovery', imageUrl: '/exercises/brisk walk.jpg' }
   ],
   exercises: [
     {
       id: 'tue-1',
-      name: 'Squats',
+      name: 'Squat',
       targetSets: 4,
-      targetRepsString: '12',
-      restTimerSeconds: 60,
-      instructions: 'Barbell or Goblet Squat. Squat deep with chest up and knees tracking in line with toes.',
-      proTip: 'Drive through heels and keep chest upright.',
+      targetRepsString: '6–10',
+      restTimerSeconds: 90,
+      instructions: 'Barbell or Goblet Squat. Squat deep with chest up, knees tracking in line with toes, driving through heels.',
+      proTip: 'Brace core firmly and hit parallel or slightly below for maximum quad stimulus.',
       targetMuscle: 'Quads · Glutes · Core',
-      sets: genSets(4, 12),
+      sets: genSets(4, 8),
       imageUrl: '/exercises/Goblet Squat.jpg',
       aiImageUrl: '/ai-exercises/goblet_squat.png',
       detailedSteps: [
-        "Stand with feet shoulder-width apart, holding weight at chest or bar across upper back.",
-        "Break at hips and knees simultaneously to lower into a deep squat.",
-        "Keep back neutral and knees tracking over toes.",
-        "Drive firmly through your heels to return to standing position."
+        "Stand with feet shoulder-width apart, toes turned slightly out.",
+        "Break at hips and knees simultaneously to sit into a deep squat.",
+        "Keep spine neutral and knees tracking over toes.",
+        "Drive through mid-foot and heels to return to standing lockout."
       ]
     },
     {
       id: 'tue-2',
       name: 'Leg Press',
       targetSets: 3,
-      targetRepsString: '12',
-      restTimerSeconds: 60,
+      targetRepsString: '10–12',
+      restTimerSeconds: 75,
       instructions: 'Feet shoulder-width on platform. Lower until knees are at 90°. Don’t lock knees at top.',
-      proTip: 'Don\'t lock knees at the top.',
+      proTip: 'Keep lower back glued to pad; avoid letting hips curl upward.',
       targetMuscle: 'Quads · Glutes',
-      sets: genSets(3, 12),
+      sets: genSets(3, 10),
       imageUrl: '/exercises/Leg Press.jpg',
       aiImageUrl: '/ai-exercises/leg_press.png',
       detailedSteps: [
-        "Sit in the machine and place feet hip-width apart on the platform.",
-        "Lower the platform toward you until your knees are at a 90-degree angle.",
-        "Push the platform away by driving through your heels.",
-        "Stop just before your knees lock to maintain muscle tension."
+        "Position feet shoulder-width on carriage platform.",
+        "Lower platform smoothly until knees are bent to 90 degrees.",
+        "Drive weight up by pressing through the entire foot.",
+        "Stop just short of knee lockout to sustain continuous tension."
       ]
     },
     {
       id: 'tue-3',
-      name: 'Leg Curl (both sides)',
+      name: 'Bulgarian Split Squat',
       targetSets: 3,
-      targetRepsString: '12',
+      targetRepsString: '8–10 each leg',
+      restTimerSeconds: 60,
+      instructions: 'Back foot elevated on bench. Lower back knee toward floor, drive through front heel.',
+      proTip: 'Maintain slight forward torso lean to keep tension squarely on working quad & glute.',
+      targetMuscle: 'Quads · Glutes · Balance',
+      sets: genSets(3, 8),
+      imageUrl: '/exercises/bulgarian split squat.jpg',
+      aiImageUrl: '/ai-exercises/bulgarian_split_squat.png',
+      detailedSteps: [
+        "Place rear foot on bench behind you with front foot forward.",
+        "Descend by bending front knee until thigh is parallel to floor.",
+        "Keep back knee hovering just above floor level.",
+        "Drive through front heel to return to top, finishing all reps per leg."
+      ]
+    },
+    {
+      id: 'tue-4',
+      name: 'Leg Extension',
+      targetSets: 3,
+      targetRepsString: '12–15',
       restTimerSeconds: 45,
-      instructions: 'Focus on squeezing your hamstrings at the top of the move. Control the descent.',
-      proTip: 'Squeeze hamstrings at top.',
+      instructions: 'Sit flush in machine with pad over lower shins. Extend legs fully, hold top squeeze for 1 second.',
+      proTip: 'Control the descent slowly; don’t let the weight drop free.',
+      targetMuscle: 'Quad Isolation (Teardrop)',
+      sets: genSets(3, 12),
+      imageUrl: '/exercises/Leg Press.jpg',
+      aiImageUrl: '/ai-exercises/leg_extension.png',
+      detailedSteps: [
+        "Sit with back flat against backrest and pad against lower shins.",
+        "Extend legs upward until fully straight.",
+        "Squeeze quadriceps tightly at top of movement for 1 full second.",
+        "Lower weight down under strict control."
+      ]
+    },
+    {
+      id: 'tue-5',
+      name: 'Leg Curl',
+      targetSets: 3,
+      targetRepsString: '10–15',
+      restTimerSeconds: 45,
+      instructions: 'Lying or seated machine leg curl. Flex hamstrings to bring pad to glutes, pause, lower slowly.',
+      proTip: 'Keep hips down on pad to prevent lower back hyperextension.',
       targetMuscle: 'Hamstrings',
       sets: genSets(3, 12),
       imageUrl: '/exercises/Lying Leg Curl.jpg',
       aiImageUrl: '/ai-exercises/lying_leg_curl.png',
       detailedSteps: [
-        "Lie face down on the machine with the pad against your lower calves.",
-        "Curl your legs upward toward your glutes by squeezing your hamstrings.",
-        "Pause and squeeze at the top of the movement.",
-        "Lower the weight back down slowly and with full control."
+        "Position pad against lower calves with knees aligned with machine pivot.",
+        "Curl legs toward glutes by contracting hamstrings.",
+        "Pause and squeeze hamstrings at peak contraction.",
+        "Lower slowly through full extension."
       ]
     },
     {
-      id: 'tue-4',
-      name: 'Calf Raises',
-      targetSets: 3,
-      targetRepsString: '20',
-      restTimerSeconds: 30,
-      instructions: 'Use a step if possible to get full range. Rise onto toes, hold 1 sec, lower heels slowly.',
-      proTip: 'Use a step for maximum range.',
-      targetMuscle: 'Calves',
-      sets: genSets(3, 20),
+      id: 'tue-6',
+      name: 'Calf Raise',
+      targetSets: 4,
+      targetRepsString: '12–20',
+      restTimerSeconds: 45,
+      instructions: 'Standing or seated calf machine. Rise onto balls of feet, hold 1 sec peak, descend for deep stretch.',
+      proTip: 'Emphasize deep stretch at bottom and strong 1-second pause at top.',
+      targetMuscle: 'Gastrocnemius · Soleus',
+      sets: genSets(4, 15),
       imageUrl: '/exercises/Standing Calf Raises.jpg',
       aiImageUrl: '/ai-exercises/calf_raises.png',
       detailedSteps: [
-        "Stand on the edge of a step with your heels hanging off.",
-        "Rise as high as possible on the balls of your feet by contracting your calves.",
-        "Squeeze your calves hard at the top and hold for one second.",
-        "Lower your heels below the step for a deep stretch."
-      ]
-    },
-    {
-      id: 'tue-5',
-      name: 'Walking Lunges',
-      targetSets: 3,
-      targetRepsString: '10 each leg',
-      restTimerSeconds: 60,
-      instructions: 'Step forward, drop back knee toward floor. Drive through front heel into next stride.',
-      proTip: 'Step through and maintain balance.',
-      targetMuscle: 'Quads · Glutes · Balance',
-      sets: genSets(3, 10),
-      imageUrl: '/exercises/Walking Lunges.jpg',
-      aiImageUrl: '/ai-exercises/walking_lunges.png',
-      detailedSteps: [
-        "Stand tall and take a large controlled step forward.",
-        "Lower your hips until both knees are bent at 90 degrees.",
-        "Keep front knee tracking over your foot, back knee hovering above floor.",
-        "Drive through front heel to step into the next lunge."
+        "Place balls of feet on platform with heels hanging over edge.",
+        "Press up as high as possible on toes, flexing calves hard.",
+        "Hold peak contraction for a full second.",
+        "Lower heels below platform level for a full stretch."
       ]
     }
   ],
@@ -263,169 +300,168 @@ const tuesday: DailyPlan = {
   ],
 };
 
-/* ─────────────────────── WEDNESDAY ─────────────────────── */
+/* ─────────────────────── WEDNESDAY: SHOULDERS + CORE ─────────────────────── */
 const wednesday: DailyPlan = {
   id: 'wed',
   dayName: 'Wednesday',
-  workoutTitle: 'Shoulders + Abs',
-  workoutDuration: '80 min',
-  primaryFocus: 'Shoulders, Rear Delts, Core',
+  workoutTitle: 'Shoulders + Core',
+  workoutDuration: '75 min',
+  primaryFocus: 'Shoulders, Core, Obliques',
   cardio: [
-    { name: 'HIIT Sprints', duration: '20 min', detail: '20s on / 40s off · Main cardio day', imageUrl: '/exercises/hiit sprints.jpg' },
-    { name: 'Jump Rope Intervals', duration: '30 min', detail: 'Go hard', imageUrl: '/exercises/jump rope.jpg' },
-    { name: 'Circuit', duration: '25 min', detail: 'Mountain Climbers + High Knees', imageUrl: '/exercises/circuit.jpg' }
+    { name: 'HIIT Sprints / Intervals', duration: '20 min', detail: '20s on / 40s recovery · Spikes metabolism', imageUrl: '/exercises/hiit sprints.jpg' },
+    { name: 'Jump Rope Intervals', duration: '15 min', detail: 'Moderate to high pace', imageUrl: '/exercises/jump rope.jpg' }
   ],
   exercises: [
     {
       id: 'wed-1',
-      name: 'Shoulder Press',
-      targetSets: 4,
-      targetRepsString: '10',
+      name: 'Dumbbell/Machine Shoulder Press',
+      targetSets: 3,
+      targetRepsString: '8–12',
       restTimerSeconds: 60,
-      instructions: 'Seated or standing DB Shoulder Press. Push straight up over head, control lowering.',
-      proTip: 'Keep core tight, don\'t arch lower back.',
-      targetMuscle: 'Front + Side Deltoids',
-      sets: genSets(4, 10),
+      instructions: 'Seated or machine shoulder press. Push straight overhead with core braced, lower to ear level.',
+      proTip: 'Avoid excessively arching your lower back as weights get heavier.',
+      targetMuscle: 'Front & Side Deltoids · Triceps',
+      sets: genSets(3, 10),
       imageUrl: '/exercises/dumbbell shoulder press.jpg',
       aiImageUrl: '/ai-exercises/db_shoulder_press.png',
       detailedSteps: [
-        "Sit upright on a supported bench, feet flat.",
-        "Start with dumbbells at ear level, palms facing forward.",
-        "Press straight up until arms are extended but not locked.",
-        "Lower slowly back to starting position."
+        "Sit upright against back support with dumbbells at ear height.",
+        "Press weights overhead until arms are nearly straight.",
+        "Squeeze deltoids at top without clanking dumbbells.",
+        "Lower under steady control back to starting ear height."
       ]
     },
     {
       id: 'wed-2',
-      name: 'Straight Dumbbell Raise',
+      name: 'Dumbbell Lateral Raise',
       targetSets: 3,
-      targetRepsString: '12',
+      targetRepsString: '12–15',
       restTimerSeconds: 45,
-      instructions: 'Raise dumbbells straight out in front to shoulder height. Slow controlled motion.',
-      proTip: 'Avoid using body momentum.',
-      targetMuscle: 'Front Deltoids',
+      instructions: 'Stand tall with slight elbow bend. Raise dumbbells outward to shoulder height, leading with elbows.',
+      proTip: 'Use moderate weight — do not shrug traps or swing torso.',
+      targetMuscle: 'Side Deltoids',
       sets: genSets(3, 12),
       imageUrl: '/exercises/Dumbbell Lateral Raises.jpg',
       aiImageUrl: '/ai-exercises/lateral_raises.png',
       detailedSteps: [
-        "Stand upright holding dumbbells in front of your thighs.",
-        "Raise arms straight out in front of you until shoulder height.",
-        "Pause for 1 second at the top.",
-        "Lower back down slowly under control."
+        "Hold dumbbells at sides with slight forward lean and bent elbows.",
+        "Raise arms out laterally until parallel with floor.",
+        "Pause for a brief fraction of a second at shoulder height.",
+        "Lower slowly back down under full muscular control."
       ]
     },
     {
       id: 'wed-3',
-      name: 'Lateral Raises',
-      targetSets: 3,
-      targetRepsString: '15',
+      name: 'Cable Lateral Raise',
+      targetSets: 2,
+      targetRepsString: '12–15',
       restTimerSeconds: 45,
-      instructions: 'Light weight. Raise arms out to sides to shoulder height only. Controlled descent.',
-      proTip: 'Lead with elbows, no swinging.',
-      targetMuscle: 'Side Deltoids',
-      sets: genSets(3, 15),
+      instructions: 'Low cable pulley across body. Sweep handle up to shoulder level with constant tension.',
+      proTip: 'Cable maintains peak resistance at the bottom where dumbbells offer none.',
+      targetMuscle: 'Side Deltoid Isolation',
+      sets: genSets(2, 12),
       imageUrl: '/exercises/Dumbbell Lateral Raises.jpg',
       aiImageUrl: '/ai-exercises/lateral_raises.png',
       detailedSteps: [
-        "Stand tall, dumbbells at sides, slight bend in elbows.",
-        "Lift weights out to your sides until shoulder height.",
-        "Maintain slight forward tilt of dumbbells at top.",
-        "Control descent to maximize time under tension."
+        "Attach single handle to lowest pulley setting, standing sideways to stack.",
+        "Reach across torso and grasp handle with outer hand.",
+        "Raise arm outward and upward to shoulder level.",
+        "Lower smoothly against constant cable resistance."
       ]
     },
     {
       id: 'wed-4',
-      name: 'Face Pull',
+      name: 'Reverse Pec Deck',
       targetSets: 3,
-      targetRepsString: '15',
+      targetRepsString: '12–15',
       restTimerSeconds: 45,
-      instructions: 'Cable at eye level with rope. Pull to face while flaring elbows out. Fixes rear delt gap.',
-      proTip: 'Critical for posture & rear delts.',
-      targetMuscle: 'Rear Deltoids · Rotator Cuff',
-      sets: genSets(3, 15),
-      imageUrl: '/exercises/Face Pulls (cable).jpg',
-      aiImageUrl: '/ai-exercises/face_pulls.png',
+      instructions: 'Chest against machine pad. Drive handles backward in horizontal plane using rear deltoids.',
+      proTip: 'Isolates upper back and rear delts; keeps shoulders balanced.',
+      targetMuscle: 'Rear Deltoids · Upper Back',
+      sets: genSets(3, 12),
+      imageUrl: '/exercises/Reverse Fly (dumbbell).jpg',
+      aiImageUrl: '/ai-exercises/reverse_fly.png',
       detailedSteps: [
-        "Set cable pulley to forehead height and attach rope handle.",
-        "Grip rope with thumbs facing backward and step back.",
-        "Pull rope toward your face while pulling ends apart.",
-        "Flare elbows wide and squeeze rear delts at peak."
+        "Sit facing machine with chest pressed flat against support pad.",
+        "Grip handles in front of you with slight bend in elbows.",
+        "Drive handles outward and backward using rear shoulder muscles.",
+        "Squeeze rear delts and return smoothly to start."
       ]
     },
     {
       id: 'wed-5',
-      name: 'Crunches',
+      name: 'Face Pull',
       targetSets: 3,
-      targetRepsString: '20',
-      restTimerSeconds: 30,
-      instructions: 'Hands behind ears. Exhale on the way up, lift shoulder blades off floor.',
-      proTip: 'Don\'t pull your neck.',
-      targetMuscle: 'Upper Abs',
-      sets: genSets(3, 20),
-      imageUrl: '/exercises/crunches.jpg',
-      aiImageUrl: '/ai-exercises/crunches.png',
+      targetRepsString: '12–15',
+      restTimerSeconds: 45,
+      instructions: 'Cable pulley at eye level with rope. Pull toward bridge of nose while externally rotating hands outward.',
+      proTip: 'Elbows high and wide; paramount for posture and bulletproof shoulders.',
+      targetMuscle: 'Rear Delts · Rotator Cuff · Rhomboids',
+      sets: genSets(3, 12),
+      imageUrl: '/exercises/Face Pulls (cable).jpg',
+      aiImageUrl: '/ai-exercises/face_pulls.png',
       detailedSteps: [
-        "Lie on your back with knees bent and feet flat.",
-        "Place hands lightly behind head with elbows wide.",
-        "Exhale and lift shoulder blades off floor using abs.",
-        "Lower down slowly keeping core engaged."
+        "Set cable pulley to forehead level with rope attachment.",
+        "Grip rope ends with thumbs pointing backward.",
+        "Pull rope toward face while spreading ends apart.",
+        "Squeeze rear shoulders and upper back hard at peak."
       ]
     },
     {
       id: 'wed-6',
-      name: 'Cyclic Crunches',
+      name: 'Cable Crunch',
       targetSets: 3,
-      targetRepsString: '20',
-      restTimerSeconds: 30,
-      instructions: 'Alternating bicycle crunches. Elbow to opposite knee with controlled leg extension.',
-      proTip: 'Slow and deliberate rotation.',
-      targetMuscle: 'Obliques + Upper Abs',
-      sets: genSets(3, 20),
-      imageUrl: '/exercises/bicycle crunches.jpg',
-      aiImageUrl: '/ai-exercises/bicycle_crunches.png',
+      targetRepsString: '12–15',
+      restTimerSeconds: 45,
+      instructions: 'Kneel holding rope beside ears. Flex spine (not hips) to pull elbows down toward knees.',
+      proTip: 'Exhale completely at bottom to achieve deepest abdominal contraction.',
+      targetMuscle: 'Upper & Mid Rectus Abdominis',
+      sets: genSets(3, 12),
+      imageUrl: '/exercises/crunches.jpg',
+      aiImageUrl: '/ai-exercises/crunches.png',
       detailedSteps: [
-        "Lie on back with hands behind head.",
-        "Bring one knee to chest while turning opposite elbow to touch.",
-        "Extend other leg straight out without touching floor.",
-        "Alternate sides in controlled bicycle motion."
+        "Kneel below high pulley holding rope ends on both sides of head.",
+        "Lock hips in place; do not sit back on heels.",
+        "Curl spine downward bringing elbows toward knees using abs.",
+        "Exhale and squeeze core hard, then control return to start."
       ]
     },
     {
       id: 'wed-7',
-      name: 'Cable Wood Chopper',
+      name: 'Hanging/Knee Leg Raise',
       targetSets: 3,
-      targetRepsString: '15 each side',
-      restTimerSeconds: 30,
-      instructions: 'High cable position. Pull handle diagonally down across body, rotating torso.',
-      proTip: 'Target love handle area.',
-      targetMuscle: 'Obliques · Side Belly',
-      sets: genSets(3, 15),
-      imageUrl: '/exercises/cable woodchopper.jpg',
-      aiImageUrl: '/ai-exercises/cable_woodchopper.png',
+      targetRepsString: '10–15',
+      restTimerSeconds: 45,
+      instructions: 'Hang from pull-up bar or captain’s chair. Raise knees/legs up toward chest without swinging.',
+      proTip: 'Curl pelvis slightly upward at top to activate lower abs rather than just hip flexors.',
+      targetMuscle: 'Lower Abdominals · Hip Flexors',
+      sets: genSets(3, 12),
+      imageUrl: '/exercises/reverse crunches.jpg',
+      aiImageUrl: '/ai-exercises/reverse_crunches.png',
       detailedSteps: [
-        "Stand sideways to high cable pulley.",
-        "Grip handle with both hands and pull diagonally down across hips.",
-        "Rotate torso and pivot back foot as handle passes body.",
-        "Return handle to top position slowly."
+        "Hang from pull-up bar with overhand grip and engaged shoulders.",
+        "Raise knees/straight legs upward toward chest.",
+        "Tilt pelvis up at top for maximum lower-ab contraction.",
+        "Lower legs slowly without swinging or using momentum."
       ]
     },
     {
       id: 'wed-8',
-      name: 'Russian Twist',
+      name: 'Cable Woodchopper',
       targetSets: 3,
-      targetRepsString: '20 (10 each side)',
-      restTimerSeconds: 30,
-      instructions: 'Sit on floor, lean back 45°. Rotate torso side to side with hands or light weight.',
-      proTip: 'Keep core tight throughout.',
-      targetMuscle: 'Obliques — side belly',
-      sets: genSets(3, 20),
-      imageUrl: '/exercises/russian twist.jpg',
-      aiImageUrl: '/ai-exercises/russian_twist.png',
+      targetRepsString: '12 each side',
+      restTimerSeconds: 45,
+      instructions: 'Cable at high or shoulder height. Rotate torso diagonally downward across hips with arms extended.',
+      proTip: 'Pivot rear foot and initiate twist strictly through core obliques.',
+      targetMuscle: 'Obliques · Rotational Core',
+      sets: genSets(3, 12),
+      imageUrl: '/exercises/cable woodchopper.jpg',
+      aiImageUrl: '/ai-exercises/cable_woodchopper.png',
       detailedSteps: [
-        "Sit on floor with knees bent, feet slightly off floor.",
-        "Lean back to 45-degree angle.",
-        "Rotate torso side to side, touching weight near floor.",
-        "Maintain balance and core contraction."
+        "Stand sideways to high pulley, gripping handle with both hands.",
+        "Pull diagonally across body down toward opposite knee.",
+        "Rotate torso and pivot back foot as handle passes hips.",
+        "Slowly control the handle back to starting position."
       ]
     }
   ],
@@ -438,7 +474,7 @@ const wednesday: DailyPlan = {
   ],
 };
 
-/* ─────────────────────── THURSDAY ─────────────────────── */
+/* ─────────────────────── THURSDAY: BACK + BICEPS ─────────────────────── */
 const thursday: DailyPlan = {
   id: 'thu',
   dayName: 'Thursday',
@@ -446,104 +482,141 @@ const thursday: DailyPlan = {
   workoutDuration: '75 min',
   primaryFocus: 'Back, Lats, Biceps',
   cardio: [
-    { name: 'Cycling', duration: '30–35 min', detail: 'Stationary or outdoor · Moderate', imageUrl: '/exercises/cycling.jpg' },
-    { name: 'Jump Rope', duration: '25 min', detail: 'Post-session', imageUrl: '/exercises/jump rope.jpg' },
-    { name: 'Stair Climbing', duration: '30 min', detail: 'Post-session', imageUrl: '/exercises/stair climbing.jpg' }
+    { name: 'Stationary Cycling', duration: '20–25 min', detail: 'Moderate resistance · Aerobic flush', imageUrl: '/exercises/cycling.jpg' },
+    { name: 'Stair Climbing', duration: '15 min', detail: 'Steady cadence post-lifting', imageUrl: '/exercises/stair climbing.jpg' }
   ],
   exercises: [
     {
       id: 'thu-1',
-      name: 'Lat Pulldown (close + far grip)',
+      name: 'Lat Pulldown',
       targetSets: 4,
-      targetRepsString: '12',
-      restTimerSeconds: 60,
-      instructions: 'Alternate wide overhand grip and close neutral grip across sets. Pull bar to upper chest.',
-      proTip: 'Drive elbows down, squeeze lats.',
-      targetMuscle: 'Lats · Upper Back · Biceps',
-      sets: genSets(4, 12),
+      targetRepsString: '8–12',
+      restTimerSeconds: 75,
+      instructions: 'Thighs locked under pads. Grip bar wide, pull down to upper chest while driving elbows down and back.',
+      proTip: 'Squeeze lats at bottom; avoid leaning excessively backwards.',
+      targetMuscle: 'Latissimus Dorsi · Upper Back',
+      sets: genSets(4, 10),
       imageUrl: '/exercises/Lat Pulldown (cable machine).jpg',
       aiImageUrl: '/ai-exercises/lat_pulldown.png',
       detailedSteps: [
-        "Sit in machine with thighs secured under pads.",
-        "Perform wide grip sets pulling to upper chest, then close grip sets pulling lower.",
-        "Squeeze lats hard at bottom contraction of every rep.",
-        "Control bar path on ascension."
+        "Sit securely under leg pads and grasp bar with wide overhand grip.",
+        "Pull bar down toward clavicle, leading with elbows.",
+        "Squeeze lats firmly at bottom contraction.",
+        "Control bar path on ascension for complete lat stretch."
       ]
     },
     {
       id: 'thu-2',
       name: 'Seated Cable Row',
       targetSets: 3,
-      targetRepsString: '12',
+      targetRepsString: '8–12',
       restTimerSeconds: 60,
-      instructions: 'Sit upright, pull handle to belly button. Drive elbows back without flaring.',
-      proTip: 'Elbows drive back.',
-      targetMuscle: 'Middle Back · Rear Delts · Biceps',
-      sets: genSets(3, 12),
+      instructions: 'Sit tall with flat spine. Pull handle toward belly button, driving elbows straight back.',
+      proTip: 'Full forward stretch on eccentric, solid pause at torso on concentric.',
+      targetMuscle: 'Mid-Back · Rhomboids · Lats',
+      sets: genSets(3, 10),
       imageUrl: '/exercises/Seated Cable Row.jpg',
       aiImageUrl: '/ai-exercises/seated_row.png',
       detailedSteps: [
-        "Sit with feet on footrests and knees slightly bent.",
-        "Grip handle and sit tall with straight back.",
-        "Pull handle to midsection driving elbows straight back.",
-        "Return under control allowing lats to stretch."
+        "Sit with feet on footplates and knees slightly bent.",
+        "Grasp handle and sit upright with straight spine.",
+        "Pull handle into lower abdomen driving elbows back.",
+        "Allow arms and lats to stretch forward under control."
       ]
     },
     {
       id: 'thu-3',
-      name: 'Reverse Pec Deck / Rear Delt Machine Fly',
+      name: 'Chest-Supported Row',
       targetSets: 3,
-      targetRepsString: '15',
-      restTimerSeconds: 45,
-      instructions: 'Face machine with chest against pad. Pull handles out and back by squeezing rear delts.',
-      proTip: 'Isolate upper back and rear shoulders.',
-      targetMuscle: 'Rear Deltoids · Upper Back',
-      sets: genSets(3, 15),
+      targetRepsString: '8–12',
+      restTimerSeconds: 60,
+      instructions: 'Lie prone on incline bench or use chest pad machine. Row weights up, pinching shoulder blades.',
+      proTip: 'Eliminates lower-back strain entirely; allows 100% focus on mid-back squeeze.',
+      targetMuscle: 'Upper Back · Mid Traps · Rhomboids',
+      sets: genSets(3, 10),
       imageUrl: '/exercises/Reverse Fly (dumbbell).jpg',
-      aiImageUrl: '/ai-exercises/reverse_fly.png',
+      aiImageUrl: '/ai-exercises/bent_over_row.png',
       detailedSteps: [
-        "Sit facing machine chest flat against pad.",
-        "Grip handles in front with slight bend in elbows.",
-        "Contract rear delts to swing handles outward and back.",
-        "Squeeze rear shoulders and slowly return to start."
+        "Rest chest firmly against incline bench pad.",
+        "Hold dumbbells with neutral or overhand grip.",
+        "Row weights toward ribs, retracting scapulae hard.",
+        "Lower slowly until arms hang straight."
       ]
     },
     {
       id: 'thu-4',
-      name: 'Biceps Curl',
-      targetSets: 3,
-      targetRepsString: '12',
+      name: 'Single-Arm Lat Pulldown',
+      targetSets: 2,
+      targetRepsString: '10–12',
       restTimerSeconds: 45,
-      instructions: 'Standing DB or Barbell Bicep Curl. Elbows pinned to sides. Controlled 3-sec negative.',
-      proTip: '3 seconds on negative lowering.',
-      targetMuscle: 'Biceps Brachii',
-      sets: genSets(3, 12),
-      imageUrl: '/exercises/Dumbbell Bicep Curl.jpg',
-      aiImageUrl: '/ai-exercises/bicep_curl.png',
+      instructions: 'Attach single handle to high pulley. Pull down with slight side bend to achieve maximal lat shortening.',
+      proTip: 'Align cable angle with muscle fibers of the lat for superior mind-muscle connection.',
+      targetMuscle: 'Lat Unilateral Focus',
+      sets: genSets(2, 10),
+      imageUrl: '/exercises/Lat Pulldown (cable machine).jpg',
+      aiImageUrl: '/ai-exercises/lat_pulldown.png',
       detailedSteps: [
-        "Stand with dumbbells at sides, palms forward.",
-        "Pin elbows to torso and curl weights toward shoulders.",
-        "Squeeze biceps hard at top.",
-        "Lower weights slowly over 3 seconds."
+        "Kneel or sit under high cable pulley holding single handle.",
+        "Pull elbow down into hip pocket with a slight lateral crunch.",
+        "Squeeze the single lat intensely at bottom.",
+        "Reach up high for deep stretch before the next rep."
       ]
     },
     {
       id: 'thu-5',
+      name: 'Straight-Arm Pulldown',
+      targetSets: 2,
+      targetRepsString: '12–15',
+      restTimerSeconds: 45,
+      instructions: 'Stand facing high cable with rope or bar. Keep arms straight with slight elbow soft-bend; sweep down to thighs.',
+      proTip: 'Pure lat isolation without involving biceps.',
+      targetMuscle: 'Lats (Isolation) · Teres Major',
+      sets: genSets(2, 12),
+      imageUrl: '/exercises/Lat Pulldown (cable machine).jpg',
+      aiImageUrl: '/ai-exercises/lat_pulldown.png',
+      detailedSteps: [
+        "Stand tall with arms outstretched holding bar at eye height.",
+        "Hinge forward slightly at hips.",
+        "Pull bar down in a wide sweeping arc until it touches upper thighs.",
+        "Return slowly allowing lats to fully stretch at the top."
+      ]
+    },
+    {
+      id: 'thu-6',
+      name: 'Dumbbell/Cable Bicep Curl',
+      targetSets: 3,
+      targetRepsString: '10–12',
+      restTimerSeconds: 45,
+      instructions: 'Elbows pinned to sides. Curl weight upward with full forearm supination at top.',
+      proTip: 'Use a slow 3-second negative descent on every single repetition.',
+      targetMuscle: 'Biceps Brachii',
+      sets: genSets(3, 10),
+      imageUrl: '/exercises/Dumbbell Bicep Curl.jpg',
+      aiImageUrl: '/ai-exercises/bicep_curl.png',
+      detailedSteps: [
+        "Stand upright holding dumbbells at sides, palms facing forward.",
+        "Keep elbows pinned to torso and curl weights toward shoulders.",
+        "Squeeze biceps hard at peak contraction.",
+        "Lower weights slowly over 3 full seconds."
+      ]
+    },
+    {
+      id: 'thu-7',
       name: 'Hammer Curl',
       targetSets: 3,
-      targetRepsString: '12',
+      targetRepsString: '10–12',
       restTimerSeconds: 45,
-      instructions: 'Thumbs up neutral grip. Keep elbows stationary and curl dumbbells straight up.',
-      proTip: 'Works brachialis for arm thickness.',
+      instructions: 'Neutral grip (palms facing each other). Curl weights straight up without moving elbows.',
+      proTip: 'Targets brachialis and brachioradialis for overall arm thickness.',
       targetMuscle: 'Brachialis · Forearms',
-      sets: genSets(3, 12),
+      sets: genSets(3, 10),
       imageUrl: '/exercises/Hammer Curl (neutral grip).jpg',
       aiImageUrl: '/ai-exercises/hammer_curl.png',
       detailedSteps: [
-        "Hold dumbbells with neutral grip (palms facing each other).",
-        "Keep elbows pinned to sides and curl weights up.",
-        "Squeeze brachialis and forearms at peak.",
-        "Lower under control."
+        "Hold dumbbells with neutral grip palms facing each other.",
+        "Keep upper arms stationary and curl weights up toward shoulders.",
+        "Squeeze outer arm and forearms at the top.",
+        "Lower dumbbells under strict control."
       ]
     }
   ],
@@ -556,92 +629,129 @@ const thursday: DailyPlan = {
   ],
 };
 
-/* ─────────────────────── FRIDAY ─────────────────────── */
+/* ─────────────────────── FRIDAY: LEGS B ─────────────────────── */
 const friday: DailyPlan = {
   id: 'fri',
   dayName: 'Friday',
-  workoutTitle: 'Legs (Hamstring/Glute-dominant)',
-  workoutDuration: '70 min',
-  primaryFocus: 'Hamstrings, Glutes, Quads',
+  workoutTitle: 'Legs B (Hamstring/Glute-dominant)',
+  workoutDuration: '75 min',
+  primaryFocus: 'Hamstrings, Glutes, Calves',
   cardio: [
-    { name: 'Brisk Walk', duration: '25–30 min', detail: 'Pre-session if possible', imageUrl: '/exercises/brisk walk.jpg' },
-    { name: 'Light Cycling', duration: '20 min', detail: 'Low resistance', imageUrl: '/exercises/cycling.jpg' }
+    { name: 'Brisk Walk', duration: '20–25 min', detail: 'Pre-session warm up or post-session flush', imageUrl: '/exercises/brisk walk.jpg' }
   ],
   exercises: [
     {
       id: 'fri-1',
       name: 'Romanian Deadlift',
       targetSets: 4,
-      targetRepsString: '10',
+      targetRepsString: '8–10',
       restTimerSeconds: 90,
-      instructions: 'Feet hip-width. Hinge at hips, push bum back. Feel hamstring stretch. Keep back FLAT.',
-      proTip: 'Keep back FLAT always (hip hinge).',
-      targetMuscle: 'Hamstrings · Glutes · Lower Back',
-      sets: genSets(4, 10),
+      instructions: 'Feet hip-width. Hinge at hips, push bum back while keeping spine flat. Lower bar/dumbbells past knees.',
+      proTip: 'Keep weights skimming close to shins; feel the deep hamstring stretch before driving hips forward.',
+      targetMuscle: 'Hamstrings · Glutes · Posterior Chain',
+      sets: genSets(4, 8),
       imageUrl: '/exercises/romanian deadlift.jpg',
       aiImageUrl: '/ai-exercises/rdl.png',
       detailedSteps: [
-        "Stand holding weights in front of thighs, feet hip-width.",
-        "Hinge at hips pushing glutes backward while lowering weights.",
-        "Lower until deep stretch in hamstrings with flat spine.",
-        "Drive hips forward to stand back up squeezing glutes."
+        "Stand holding barbell or dumbbells in front of thighs, feet hip-width.",
+        "Hinge at hips pushing glutes backward while keeping spine flat.",
+        "Lower weight along shins until you feel deep hamstring stretch.",
+        "Drive hips forward to stand tall, contracting glutes at top."
       ]
     },
     {
       id: 'fri-2',
       name: 'Hip Thrust',
-      targetSets: 4,
-      targetRepsString: '15',
-      restTimerSeconds: 60,
-      instructions: 'Barbell or Smith Machine. Upper back on bench, bar over hips. Drive hips up, hold 2 sec at top.',
-      proTip: 'Hold 2 sec squeeze at peak.',
-      targetMuscle: 'Glutes',
-      sets: genSets(4, 15),
+      targetSets: 3,
+      targetRepsString: '8–12',
+      restTimerSeconds: 75,
+      instructions: 'Upper back on bench, barbell or pad over hips. Drive through heels, lift hips, squeeze glutes at top for 2s.',
+      proTip: 'Keep chin tucked toward chest and ribs down for pure glute extension.',
+      targetMuscle: 'Gluteus Maximus',
+      sets: genSets(3, 10),
       imageUrl: '/exercises/Smith Machine Hip Thrust.jpg',
       aiImageUrl: '/ai-exercises/smith_machine_hip_thrust.png',
       detailedSteps: [
-        "Sit on floor with upper back against bench, bar over hips.",
-        "Drive through heels to lift hips toward ceiling.",
-        "Squeeze glutes hard at top for 2 full seconds.",
-        "Lower hips back down slowly."
+        "Sit on floor with upper back against bench and weight over hips.",
+        "Drive through heels to lift hips until thighs and torso align.",
+        "Squeeze glutes hard at the top for 2 full seconds.",
+        "Lower hips under control back down."
       ]
     },
     {
       id: 'fri-3',
-      name: 'Leg Curl (both sides)',
+      name: 'Bulgarian Split Squat',
       targetSets: 3,
-      targetRepsString: '12',
-      restTimerSeconds: 45,
-      instructions: 'Lying or seated leg curl. Flex hamstrings to pull weight to glutes, lower slowly.',
-      proTip: 'Control descent phase.',
-      targetMuscle: 'Hamstrings',
-      sets: genSets(3, 12),
-      imageUrl: '/exercises/Lying Leg Curl.jpg',
-      aiImageUrl: '/ai-exercises/lying_leg_curl.png',
+      targetRepsString: '8–10 each leg',
+      restTimerSeconds: 60,
+      instructions: 'Back foot elevated on bench. Hinge forward slightly to emphasize glute stretch, lower down smoothly.',
+      proTip: 'Drive through front heel to maximize glute and hamstring tension.',
+      targetMuscle: 'Glutes · Hamstrings · Quads',
+      sets: genSets(3, 8),
+      imageUrl: '/exercises/bulgarian split squat.jpg',
+      aiImageUrl: '/ai-exercises/bulgarian_split_squat.png',
       detailedSteps: [
-        "Position legs under lever pad against lower calves.",
-        "Curl legs upward toward glutes by flexing hamstrings.",
-        "Pause at top contraction.",
-        "Return slowly to starting position."
+        "Elevate rear foot on bench behind you.",
+        "Descend with slight torso pitch to bias glute engagement.",
+        "Lower until front thigh is parallel to ground.",
+        "Drive through front heel to return to top, finishing reps per side."
       ]
     },
     {
       id: 'fri-4',
-      name: 'Bulgarian Split Squat',
+      name: 'Seated/Lying Leg Curl',
       targetSets: 3,
-      targetRepsString: '10 each leg',
-      restTimerSeconds: 75,
-      instructions: 'Back foot elevated on bench. Lower back knee toward floor, drive through front heel.',
-      proTip: 'Focus on front leg glute/quad drive.',
-      targetMuscle: 'Glutes · Hamstrings · Quads',
-      sets: genSets(3, 10),
-      imageUrl: '/exercises/bulgarian split squat.jpg',
-      aiImageUrl: '/ai-exercises/bulgarian_split_squat.png',
+      targetRepsString: '10–15',
+      restTimerSeconds: 45,
+      instructions: 'Flex knees to pull pad toward glutes. Pause at contraction, control the 3-second release.',
+      proTip: 'Control the eccentric phase for maximal hamstring muscle activation.',
+      targetMuscle: 'Hamstring Isolation',
+      sets: genSets(3, 12),
+      imageUrl: '/exercises/Lying Leg Curl.jpg',
+      aiImageUrl: '/ai-exercises/lying_leg_curl.png',
       detailedSteps: [
-        "Place rear foot on bench behind you.",
-        "Lower back knee down toward floor.",
-        "Drive through front heel to return to top.",
-        "Complete all reps before switching legs."
+        "Adjust leg curl pad against lower calves.",
+        "Flex knees pulling pad firmly toward glutes.",
+        "Hold peak contraction for 1 second.",
+        "Lower weight slowly over 3 seconds back to start."
+      ]
+    },
+    {
+      id: 'fri-5',
+      name: 'Leg Extension',
+      targetSets: 2,
+      targetRepsString: '12–15',
+      restTimerSeconds: 45,
+      instructions: 'Extend legs to horizontal, hold 1-second quad contraction, lower smoothly.',
+      proTip: 'Finishing quad volume for the week; high metabolic pump.',
+      targetMuscle: 'Quads Finish',
+      sets: genSets(2, 12),
+      imageUrl: '/exercises/Leg Press.jpg',
+      aiImageUrl: '/ai-exercises/leg_extension.png',
+      detailedSteps: [
+        "Sit in machine with back pad secure and shins against pad.",
+        "Extend legs to full knee extension.",
+        "Pause and flex quadriceps at peak.",
+        "Lower weight smoothly under control."
+      ]
+    },
+    {
+      id: 'fri-6',
+      name: 'Calf Raise',
+      targetSets: 3,
+      targetRepsString: '15–20',
+      restTimerSeconds: 30,
+      instructions: 'Full ankle flexion and extension off edge of platform. Squeeze hard at top.',
+      proTip: 'Pause for 1 second at the bottom stretch before pushing up.',
+      targetMuscle: 'Calves',
+      sets: genSets(3, 15),
+      imageUrl: '/exercises/Standing Calf Raises.jpg',
+      aiImageUrl: '/ai-exercises/calf_raises.png',
+      detailedSteps: [
+        "Position balls of feet on edge of platform.",
+        "Rise onto toes as high as possible.",
+        "Hold top contraction for a count of one.",
+        "Descend deeply past platform level for full stretch."
       ]
     }
   ],
@@ -654,33 +764,32 @@ const friday: DailyPlan = {
   ],
 };
 
-/* ─────────────────────── SATURDAY ─────────────────────── */
+/* ─────────────────────── SATURDAY: ARMS + CORE + CARDIO ─────────────────────── */
 const saturday: DailyPlan = {
   id: 'sat',
   dayName: 'Saturday',
-  workoutTitle: 'Arms + Abs',
+  workoutTitle: 'Arms + Core + Cardio',
   workoutDuration: '80 min',
-  primaryFocus: 'Biceps, Triceps, Core',
+  primaryFocus: 'Biceps, Triceps, Core, Running',
   cardio: [
-    { name: 'Jump Rope', duration: '25 min', detail: 'Steady pace · Post-session', imageUrl: '/exercises/jump rope.jpg' },
-    { name: 'HIIT Circuit', duration: '20–25 min', detail: 'Burpees + High Knees + Jumping Jacks', imageUrl: '/exercises/hiit circuit.jpg' },
-    { name: 'Brisk Walk', duration: '40 min', detail: 'Add if fatigued from lifting', imageUrl: '/exercises/brisk walk.jpg' }
+    { name: 'Running', duration: '3–4 km', detail: 'Comfortable / moderate pace · Cardiovascular endurance & calorie burn', imageUrl: '/exercises/brisk walk.jpg' },
+    { name: 'Jump Rope', duration: '15 min', detail: 'Steady pace cooldown', imageUrl: '/exercises/jump rope.jpg' }
   ],
   exercises: [
     {
       id: 'sat-1',
       name: 'Incline Dumbbell Curl',
       targetSets: 3,
-      targetRepsString: '12',
-      restTimerSeconds: 60,
-      instructions: 'Sit on 45-60° incline bench. Let arms hang back, curl dumbbells up for deep bicep stretch.',
-      proTip: 'Deep stretch at bottom.',
+      targetRepsString: '10–12',
+      restTimerSeconds: 45,
+      instructions: 'Sit on 45–60° incline bench. Let arms hang back for deep stretch, curl upward without swinging.',
+      proTip: 'Keeps biceps under continuous stretch tension across the long head.',
       targetMuscle: 'Biceps (Long Head)',
-      sets: genSets(3, 12),
+      sets: genSets(3, 10),
       imageUrl: '/exercises/Dumbbell Bicep Curl.jpg',
       aiImageUrl: '/ai-exercises/bicep_curl.png',
       detailedSteps: [
-        "Sit on incline bench set to 45-60 degrees.",
+        "Sit on incline bench set to 45–60 degrees.",
         "Let arms hang straight down behind torso.",
         "Curl weights up toward shoulders keeping upper arms still.",
         "Lower under control for full bicep stretch."
@@ -688,52 +797,52 @@ const saturday: DailyPlan = {
     },
     {
       id: 'sat-2',
-      name: 'Skull Crusher',
-      targetSets: 3,
-      targetRepsString: '12',
-      restTimerSeconds: 60,
-      instructions: 'Lie on bench with EZ-bar or DBs. Lower weight to forehead by bending elbows, then extend back up.',
-      proTip: 'Keep upper arms fixed.',
-      targetMuscle: 'Triceps',
-      sets: genSets(3, 12),
-      imageUrl: '/exercises/overhead tricep extension.jpg',
-      aiImageUrl: '/ai-exercises/overhead_tricep.png',
-      detailedSteps: [
-        "Lie flat on bench holding weights over chest.",
-        "Hinge at elbows to lower weight toward forehead.",
-        "Pause briefly above forehead.",
-        "Extend arms back to start by contracting triceps."
-      ]
-    },
-    {
-      id: 'sat-3',
       name: 'Cable Rope Curl',
       targetSets: 3,
-      targetRepsString: '12',
+      targetRepsString: '10–15',
       restTimerSeconds: 45,
-      instructions: 'Attach rope to low cable pulley. Curl rope upward, pulling handles slightly apart at top.',
-      proTip: 'Constant cable tension.',
+      instructions: 'Rope on low cable pulley. Curl upward while spreading rope ends apart at peak contraction.',
+      proTip: 'Provides constant cable tension throughout entire range of motion.',
       targetMuscle: 'Biceps · Brachialis',
       sets: genSets(3, 12),
       imageUrl: '/exercises/Hammer Curl (neutral grip).jpg',
       aiImageUrl: '/ai-exercises/hammer_curl.png',
       detailedSteps: [
-        "Attach rope to low pulley.",
-        "Stand tall, grip rope handles neutral.",
-        "Curl up while spreading handles outward at peak.",
-        "Lower slowly under cable tension."
+        "Attach rope to low pulley and grip with neutral hands.",
+        "Stand tall and curl rope upward.",
+        "Spread rope ends outward at peak contraction.",
+        "Lower slowly against continuous cable resistance."
+      ]
+    },
+    {
+      id: 'sat-3',
+      name: 'Skull Crusher',
+      targetSets: 3,
+      targetRepsString: '8–12',
+      restTimerSeconds: 60,
+      instructions: 'Lie flat on bench with EZ bar or dumbbells. Hinge only at elbows to lower to forehead, extend up.',
+      proTip: 'Angle upper arms slightly backward to keep continuous tricep tension at top.',
+      targetMuscle: 'Triceps (Long & Medial Head)',
+      sets: genSets(3, 10),
+      imageUrl: '/exercises/overhead tricep extension.jpg',
+      aiImageUrl: '/ai-exercises/overhead_tricep.png',
+      detailedSteps: [
+        "Lie flat on bench holding weights directly over chest.",
+        "Hinge at elbows to lower weight toward crown/forehead.",
+        "Keep upper arms still and elbows tucked in.",
+        "Extend arms back to start by squeezing triceps."
       ]
     },
     {
       id: 'sat-4',
       name: 'Overhead Dumbbell Extension',
       targetSets: 3,
-      targetRepsString: '12',
-      restTimerSeconds: 60,
-      instructions: 'Hold 1 dumbbell with both hands behind head. Lower slowly, extend fully.',
-      proTip: 'Keep elbows tucked close to head.',
-      targetMuscle: 'Long Head of Triceps',
-      sets: genSets(3, 12),
+      targetRepsString: '10–12',
+      restTimerSeconds: 45,
+      instructions: 'Hold 1 dumbbell with both hands overhead. Lower weight slowly behind head, extend fully.',
+      proTip: 'Keep elbows tucked close to head; don’t flare them wide.',
+      targetMuscle: 'Triceps (Long Head)',
+      sets: genSets(3, 10),
       imageUrl: '/exercises/overhead tricep extension.jpg',
       aiImageUrl: '/ai-exercises/overhead_tricep.png',
       detailedSteps: [
@@ -747,57 +856,76 @@ const saturday: DailyPlan = {
       id: 'sat-5',
       name: 'Plank',
       targetSets: 3,
-      targetRepsString: '45s hold',
+      targetRepsString: '45–60 sec',
       restTimerSeconds: 45,
-      instructions: 'Forearms and toes on ground, body in straight line from head to heels. Hold tight.',
-      proTip: 'Squeeze glutes & brace abs.',
-      targetMuscle: 'Full Core · Deep Stability',
+      instructions: 'Forearms and toes on ground, body in straight line from head to heels. Squeeze glutes and abs.',
+      proTip: 'Brace like you are preparing for a punch to the gut; maintain neutral neck.',
+      targetMuscle: 'Transverse Abdominis · Deep Core',
       sets: genSets(3, 1),
       imageUrl: '/exercises/plank.jpg',
       aiImageUrl: '/ai-exercises/plank.png',
       detailedSteps: [
-        "Place forearms on floor with elbows under shoulders.",
-        "Extend legs back on toes.",
-        "Keep body in straight line and brace core.",
-        "Hold for target duration."
+        "Place forearms on floor with elbows directly under shoulders.",
+        "Extend legs back on toes in a straight line.",
+        "Squeeze glutes, quads, and brace abdominal wall.",
+        "Hold steady for 45–60 seconds while breathing rhythmically."
       ]
     },
     {
       id: 'sat-6',
-      name: 'Crunches',
+      name: 'Hanging Leg Raise',
       targetSets: 3,
-      targetRepsString: '20',
-      restTimerSeconds: 30,
-      instructions: 'Lie on back, knees bent. Exhale and lift shoulder blades off floor using abs.',
-      proTip: 'Control the lower.',
-      targetMuscle: 'Upper Abs',
-      sets: genSets(3, 20),
-      imageUrl: '/exercises/crunches.jpg',
-      aiImageUrl: '/ai-exercises/crunches.png',
+      targetRepsString: '10–15',
+      restTimerSeconds: 45,
+      instructions: 'Hang from pull-up bar. Raise legs to 90 degrees flexing lower abs. Lower without momentum.',
+      proTip: 'Avoid body swing; pause at bottom to reset momentum if needed.',
+      targetMuscle: 'Lower Abs · Hip Flexors',
+      sets: genSets(3, 12),
+      imageUrl: '/exercises/reverse crunches.jpg',
+      aiImageUrl: '/ai-exercises/reverse_crunches.png',
       detailedSteps: [
-        "Lie on back with knees bent.",
-        "Lift shoulder blades off floor flexing upper abs.",
-        "Exhale at top contraction.",
-        "Lower slowly."
+        "Hang from pull-up bar with overhand grip.",
+        "Lift legs upward toward 90 degrees using lower abs.",
+        "Pause briefly at top contraction.",
+        "Lower legs slowly back down without swinging."
       ]
     },
     {
       id: 'sat-7',
-      name: 'Hanging Leg Raise',
+      name: 'Pallof Press',
       targetSets: 3,
-      targetRepsString: '15',
+      targetRepsString: '10–15 each side',
       restTimerSeconds: 45,
-      instructions: 'Hang from pull-up bar. Raise legs to 90 degrees flexing lower abs. Lower without momentum.',
-      proTip: 'Avoid body swing.',
-      targetMuscle: 'Lower Abs · Hip Flexors',
-      sets: genSets(3, 15),
-      imageUrl: '/exercises/reverse crunches.jpg',
-      aiImageUrl: '/ai-exercises/reverse_crunc.png',
+      instructions: 'Stand sideways to cable machine holding handle at sternum. Press straight out, resist rotation.',
+      proTip: 'Hold each rep extended for 2 seconds to maximize core anti-rotation strength.',
+      targetMuscle: 'Anti-Rotation Core · Obliques',
+      sets: genSets(3, 12),
+      imageUrl: '/exercises/cable woodchopper.jpg',
+      aiImageUrl: '/ai-exercises/pallof_press.png',
       detailedSteps: [
-        "Hang from pull-up bar with overhand grip.",
-        "Lift legs upward toward 90 degrees using lower abs.",
-        "Pause briefly at top.",
-        "Lower legs slowly back down without swinging."
+        "Stand perpendicular to cable machine holding handle against sternum with both hands.",
+        "Set feet shoulder-width and brace core firmly.",
+        "Press handle straight out in front of chest, resisting rotational pull.",
+        "Hold for 1–2 seconds, bring back to chest, and complete reps per side."
+      ]
+    },
+    {
+      id: 'sat-8',
+      name: 'Running',
+      targetSets: 1,
+      targetRepsString: '3–4 km',
+      restTimerSeconds: 60,
+      instructions: 'Run 3–4 km at a comfortable, moderate pace. Keep cadence steady and breathing rhythmic.',
+      proTip: 'Focus on aerobic conditioning and sustained fat burn rather than an all-out sprint.',
+      targetMuscle: 'Cardiovascular Endurance · Calorie Burn',
+      sets: genSets(1, 1),
+      imageUrl: '/exercises/brisk walk.jpg',
+      aiImageUrl: '/exercises/brisk walk.jpg',
+      detailedSteps: [
+        "Warm up with a 2-minute brisk walk and dynamic leg swings.",
+        "Settle into a comfortable, sustainable running pace.",
+        "Maintain upright posture with relaxed shoulders.",
+        "Complete 3–4 km distance and cool down with a brief walk."
       ]
     }
   ],
@@ -810,7 +938,7 @@ const saturday: DailyPlan = {
   ],
 };
 
-/* ─────────────────────── SUNDAY ─────────────────────── */
+/* ─────────────────────── SUNDAY: REST + RECOVERY ─────────────────────── */
 const sunday: DailyPlan = {
   id: 'sun',
   dayName: 'Sunday',

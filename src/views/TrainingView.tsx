@@ -674,11 +674,15 @@ export default function TrainingView() {
 
   const { logWorkout, checkAndUpdatePRs } = useWorkoutHistory();
 
-  // Sync state if the workout plan changes (e.g. new day)
+  // Sync state if the workout plan changes (e.g. new day or updated routine)
   useEffect(() => {
     const isNewWorkout = exercises.length > 0 && exercises[0].id.split('-')[0] !== plan.exercises[0]?.id.split('-')[0];
+    const isPlanStructureChanged = exercises.length > 0 && plan.exercises.length > 0 && (
+      exercises.length !== plan.exercises.length ||
+      exercises.some((ex, idx) => ex.id !== plan.exercises[idx]?.id || ex.name !== plan.exercises[idx]?.name)
+    );
     
-    if (isNewWorkout || (exercises.length === 0 && plan.exercises.length > 0)) {
+    if (isNewWorkout || isPlanStructureChanged || (exercises.length === 0 && plan.exercises.length > 0)) {
       setExercises(plan.exercises);
       celebratedRef.current = false;
     }
