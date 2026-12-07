@@ -132,8 +132,8 @@ const tuesday: DailyPlan = {
   id: 'tue',
   dayName: 'Tuesday',
   workoutTitle: 'Back + Biceps',
-  workoutDuration: '65–75 min',
-  primaryFocus: 'Back, Lats, Biceps',
+  workoutDuration: '75–85 min',
+  primaryFocus: 'Back, Lats, Biceps, Traps, Forearms',
   cardio: [
     { name: 'Brisk Walk', duration: '20 min', detail: 'Pre or post session aerobic flush', imageUrl: '/exercises/brisk walk.jpg' }
   ],
@@ -232,6 +232,44 @@ const tuesday: DailyPlan = {
         "Squeeze outer arm and forearms at the top.",
         "Lower dumbbells under strict control."
       ]
+    },
+    {
+      id: 'tue-6',
+      name: 'Dumbbell Shrug',
+      targetSets: 3,
+      targetRepsString: '10–12',
+      restTimerSeconds: 60,
+      instructions: 'Hold heavy dumbbells at sides. Elevate shoulders straight up toward ears without rolling, pause for 1 second, and lower fully.',
+      proTip: 'Avoid rolling shoulders in circles; pull straight vertically and control the stretch.',
+      targetMuscle: 'Upper Traps · Neck & Shoulder Stability',
+      sets: genSets(3, 10),
+      imageUrl: '/exercises/Hammer Curl (neutral grip).jpg',
+      aiImageUrl: '/ai-exercises/one_arm_row.png',
+      detailedSteps: [
+        "Stand tall holding dumbbells at your sides with palms facing torso.",
+        "Keep arms straight and core braced.",
+        "Shrug shoulders straight up toward your ears as high as possible.",
+        "Hold the top squeeze for 1 second, then lower under control for a full stretch."
+      ]
+    },
+    {
+      id: 'tue-7',
+      name: 'Wrist Curl',
+      targetSets: 2,
+      targetRepsString: '12–15',
+      restTimerSeconds: 45,
+      instructions: 'Rest forearms on bench or thighs with palms facing up. Let barbell or dumbbells roll toward fingertips, then curl wrists upward.',
+      proTip: 'Keep forearms pinned flat and maximize range of motion through the fingers and wrist.',
+      targetMuscle: 'Forearm Flexors · Grip',
+      sets: genSets(2, 12),
+      imageUrl: '/exercises/Hammer Curl (neutral grip).jpg',
+      aiImageUrl: '/ai-exercises/hammer_curl.png',
+      detailedSteps: [
+        "Sit on a bench with forearms resting flat on thighs or bench pad, palms up.",
+        "Allow wrists to extend downward so weight rolls slightly into fingers.",
+        "Curl fingers and wrists upward as high as possible.",
+        "Squeeze forearm flexors at top and lower slowly."
+      ]
     }
   ],
   meals: [
@@ -248,8 +286,8 @@ const wednesday: DailyPlan = {
   id: 'wed',
   dayName: 'Wednesday',
   workoutTitle: 'Legs + Core',
-  workoutDuration: '60–75 min',
-  primaryFocus: 'Quads, Hamstrings, Calves, Core',
+  workoutDuration: '75–90 min',
+  primaryFocus: 'Quads, Hamstrings, Glutes, Calves, Core',
   cardio: [
     { name: 'Brisk Walk', duration: '20 min', detail: 'Pre or post session · Protect leg recovery', imageUrl: '/exercises/brisk walk.jpg' }
   ],
@@ -313,6 +351,25 @@ const wednesday: DailyPlan = {
     },
     {
       id: 'wed-4',
+      name: 'Hip Thrust',
+      targetSets: 3,
+      targetRepsString: '8–12',
+      restTimerSeconds: 75,
+      instructions: 'Upper back on bench, barbell or pad over hips. Drive through heels, lift hips until torso is parallel, squeeze glutes for 2s.',
+      proTip: 'Keep chin tucked toward chest and ribs down for pure glute extension without lower-back arch.',
+      targetMuscle: 'Gluteus Maximus · Glutes · Hamstrings',
+      sets: genSets(3, 10),
+      imageUrl: '/exercises/Smith Machine Hip Thrust.jpg',
+      aiImageUrl: '/ai-exercises/smith_machine_hip_thrust.png',
+      detailedSteps: [
+        "Sit on floor with upper back braced against bench edge and padded weight over hips.",
+        "Plant feet flat hip-width apart so shins are vertical at top.",
+        "Drive through heels to lift hips until thighs and torso form a straight line.",
+        "Squeeze glutes hard for 1–2 seconds, then lower under control."
+      ]
+    },
+    {
+      id: 'wed-5',
       name: 'Standing Calf Raise',
       targetSets: 3,
       targetRepsString: '10–15',
@@ -331,7 +388,7 @@ const wednesday: DailyPlan = {
       ]
     },
     {
-      id: 'wed-5',
+      id: 'wed-6',
       name: 'Cable Crunch',
       targetSets: 3,
       targetRepsString: '12–15',
@@ -347,6 +404,25 @@ const wednesday: DailyPlan = {
         "Lock hips in place; do not sit back on heels.",
         "Curl spine downward bringing elbows toward knees using abs.",
         "Exhale and squeeze core hard, then control return to start."
+      ]
+    },
+    {
+      id: 'wed-7',
+      name: 'Cable Woodchop',
+      targetSets: 2,
+      targetRepsString: '12 each side',
+      restTimerSeconds: 45,
+      instructions: 'Cable at high or shoulder height. Rotate torso diagonally downward across hips with arms extended.',
+      proTip: 'Pivot rear foot and initiate twist strictly through core obliques rather than pulling with arms.',
+      targetMuscle: 'Obliques · Rotational Core',
+      sets: genSets(2, 12),
+      imageUrl: '/exercises/cable woodchopper.jpg',
+      aiImageUrl: '/ai-exercises/cable_woodchopper.png',
+      detailedSteps: [
+        "Stand sideways to high pulley, gripping handle with both hands.",
+        "Pull diagonally across body down toward opposite hip/knee.",
+        "Rotate torso and pivot back foot as handle crosses midline.",
+        "Control the handle back to starting position, then complete opposite side."
       ]
     }
   ],
@@ -364,8 +440,8 @@ const thursday: DailyPlan = {
   id: 'thu',
   dayName: 'Thursday',
   workoutTitle: 'Chest + Triceps',
-  workoutDuration: '70–80 min',
-  primaryFocus: 'Chest, Triceps, Delts',
+  workoutDuration: '75–85 min',
+  primaryFocus: 'Chest, Triceps, Delts, Forearms',
   cardio: [
     { name: 'Stationary Cycling', duration: '20 min', detail: 'Moderate resistance aerobic flush', imageUrl: '/exercises/cycling.jpg' }
   ],
@@ -483,6 +559,25 @@ const thursday: DailyPlan = {
         "Pause for a brief fraction of a second at shoulder height.",
         "Lower slowly back down under full muscular control."
       ]
+    },
+    {
+      id: 'thu-7',
+      name: "Farmer's Carry",
+      targetSets: 3,
+      targetRepsString: '30–40 sec',
+      restTimerSeconds: 60,
+      instructions: 'Pick up heavy dumbbells or kettlebells at sides. Walk with tall posture, packed shoulders, and braced core for 30–40 seconds.',
+      proTip: 'Keep chest proud and avoid letting weights bang against legs; crush the handles with your grip.',
+      targetMuscle: 'Grip · Forearms · Upper Traps · Core',
+      sets: genSets(3, 35),
+      imageUrl: '/exercises/Hammer Curl (neutral grip).jpg',
+      aiImageUrl: '/ai-exercises/hammer_curl.png',
+      detailedSteps: [
+        "Pick up a heavy pair of dumbbells using a hinge/squat pattern.",
+        "Stand tall with shoulder blades pulled slightly back and down.",
+        "Brace core tightly and walk forward with brisk, controlled steps for 30–40 seconds.",
+        "Set weights down safely under control and rest before next carry."
+      ]
     }
   ],
   meals: [
@@ -499,8 +594,8 @@ const friday: DailyPlan = {
   id: 'fri',
   dayName: 'Friday',
   workoutTitle: 'Back + Biceps + Core',
-  workoutDuration: '65–80 min',
-  primaryFocus: 'Back, Biceps, Core',
+  workoutDuration: '75–90 min',
+  primaryFocus: 'Back, Biceps, Core, Forearms',
   cardio: [
     { name: 'Brisk Walk', duration: '20 min', detail: 'Pre or post session aerobic flush', imageUrl: '/exercises/brisk walk.jpg' }
   ],
@@ -583,6 +678,44 @@ const friday: DailyPlan = {
     },
     {
       id: 'fri-5',
+      name: 'Reverse Wrist Curl',
+      targetSets: 2,
+      targetRepsString: '12–15',
+      restTimerSeconds: 45,
+      instructions: 'Rest forearms on bench or thighs with palms facing down (overhand grip). Extend wrists upward and lower slowly.',
+      proTip: 'Use light weight and strict wrist isolation to build forearm extensors and elbow resilience.',
+      targetMuscle: 'Forearm Extensors · Grip · Arms',
+      sets: genSets(2, 12),
+      imageUrl: '/exercises/Hammer Curl (neutral grip).jpg',
+      aiImageUrl: '/ai-exercises/hammer_curl.png',
+      detailedSteps: [
+        "Sit with forearms supported on thighs or flat bench, palms facing down.",
+        "Grip light barbell or dumbbells with thumbs wrapped over.",
+        "Extend backs of hands upward toward the ceiling using forearms.",
+        "Lower wrists slowly under control for a full extensor stretch."
+      ]
+    },
+    {
+      id: 'fri-6',
+      name: 'Back Extension',
+      targetSets: 3,
+      targetRepsString: '10–15',
+      restTimerSeconds: 60,
+      instructions: 'Position hips over 45° hyperextension pad. Hinge forward at hips with flat back, then squeeze glutes and lower back to raise torso to neutral.',
+      proTip: 'Avoid hyperextending past a straight body line at the top; initiate the lift by squeezing glutes and erectors.',
+      targetMuscle: 'Lower Back · Spinal Erectors · Glutes',
+      sets: genSets(3, 12),
+      imageUrl: '/exercises/romanian deadlift.jpg',
+      aiImageUrl: '/ai-exercises/rdl.png',
+      detailedSteps: [
+        "Set thigh pad just below hip crease so your torso can hinge freely.",
+        "Cross arms over chest or hold a light plate, keeping spine neutral.",
+        "Lower torso toward floor until you feel a stretch in hamstrings and glutes.",
+        "Extend hips to raise back up to a straight line without over-arching."
+      ]
+    },
+    {
+      id: 'fri-7',
       name: 'Pallof Press',
       targetSets: 2,
       targetRepsString: '12 each side',
@@ -601,7 +734,7 @@ const friday: DailyPlan = {
       ]
     },
     {
-      id: 'fri-6',
+      id: 'fri-8',
       name: 'Reverse Crunch',
       targetSets: 3,
       targetRepsString: '10–15',
@@ -620,7 +753,7 @@ const friday: DailyPlan = {
       ]
     },
     {
-      id: 'fri-7',
+      id: 'fri-9',
       name: 'Dead Bug',
       targetSets: 2,
       targetRepsString: '8–10 each side',
